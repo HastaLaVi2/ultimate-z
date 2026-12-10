@@ -80,7 +80,7 @@ JavaScript / CSS:
 | Package | Version | Used for |
 |---|---|---|
 | jQuery | 3.6.4 | admin and front-end scripts |
-| simple-datatables | 5.15.1 | admin list tables (`.zTable`) |
+| simple-datatables | 7.2.0 | admin list tables (`.zTable`) |
 | Summernote | 0.8.18 | rich text editor |
 | FilePond | 4.28.2 | file uploads |
 | ApexCharts | 3.23.1 | dashboard charts |

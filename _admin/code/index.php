@@ -618,47 +618,53 @@ $cm = "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16";
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Code editor · ultimate Z</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<?php /* the admin panel's own stylesheet: a static file, so it loads even when PHP of the site is broken */ ?>
+<link rel="stylesheet" href="../../_scripts/ultimate-z/z.min.css">
 <style>
+/* colors, radii and form styles come from the admin panel (z.css variables, zButton / zInput / zSelect) */
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2633; background: #f2f7ff; }
-button, input, select { font: inherit; }
-.btn { border: 1px solid #d3d9e4; background: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
-.btn:hover { background: #eef2f8; }
-.btn.primary { background: #435ebe; border-color: #435ebe; color: #fff; }
-.btn.danger { color: #b3261e; }
-.btn:disabled { opacity: .5; cursor: default; }
-.login { max-width: 420px; margin: 12vh auto; background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 8px 30px rgba(30, 50, 90, .08); }
-.login h1 { font-size: 20px; margin: 0 0 6px; }
-.login p { color: #5b6478; margin: 0 0 16px; }
-.login form .btn { margin: 0 6px 6px 0; }
-.login input[type=password], .login input[type=text] { width: 100%; padding: 10px; border: 1px solid #d3d9e4; border-radius: 6px; margin-bottom: 12px; }
-.err { background: #fdecea; color: #8a1f11; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
-.hash { word-break: break-all; background: #f6f8fb; padding: 10px; border-radius: 6px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
-code { background: #eef2f8; padding: 1px 5px; border-radius: 4px; }
-.app { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: 48px 1fr; height: 100vh; }
-.top { grid-column: 1 / 3; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #fff; border-bottom: 1px solid #e3e8f0; }
-.top .path { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: #435ebe; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html, body { margin: 0; height: 100%; font-family: var(--textFamily, "Nunito", system-ui, sans-serif); font-size: 15px; line-height: 1.45; color: var(--gray4, #555); background: var(--color7, #f2f7ff); }
+h1, h2 { font-family: var(--headFamily, inherit); color: var(--color4, #25396f); font-weight: 800; }
+.zButton { margin: 0; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.zButton:disabled { opacity: .5; cursor: default; }
+a.zButton { text-decoration: none; }
+.ze-danger.secondary { color: var(--alertColor, #f3616d); border-color: var(--alertColor, #f3616d); }
+.ze-danger.secondary:hover { color: #fff; background-color: var(--alertColor, #f3616d); border-color: var(--alertColor, #f3616d); }
+select.zSelect.ze-select { width: auto; padding: 9px 12px; border-width: 1px; border-radius: var(--radiusSmall, 4px); font: inherit; }
+.login { max-width: 460px; margin: 12vh auto; background: #fff; border-radius: var(--radiusBig, 20px); padding: 32px; }
+.login h1 { font-size: 22px; margin: 0 0 8px; }
+.login p { color: var(--color6, #7c8db5); margin: 0 0 16px; }
+.login form .zButton { margin: 0 6px 8px 0; }
+.login input.zInput { margin: 0 0 12px; border-width: 1px; border-radius: var(--radiusSmall, 4px); font: inherit; }
+.err { background: #fdecea; color: var(--alertColor, #f3616d); padding: 12px; border-radius: var(--radiusMiddle, 10px); margin-bottom: 12px; font-weight: 700; }
+.hash { word-break: break-all; background: var(--color7, #f2f7ff); padding: 12px; border-radius: var(--radiusMiddle, 10px); font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+code { background: var(--color7, #f2f7ff); padding: 1px 5px; border-radius: var(--radiusSmall, 4px); }
+.app { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: 60px 1fr; height: 100vh; }
+.top { grid-column: 1 / 3; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #fff; border-bottom: 1px solid var(--zFormBorderColor, #dce7f1); }
+.top .path { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--color5, #435ebe); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top .grow { flex: 1; }
-.status { font-size: 12px; color: #5b6478; white-space: nowrap; }
-.tree { overflow: auto; background: #fff; border-right: 1px solid #e3e8f0; padding: 6px 0; font-size: 13px; }
+.status { font-size: 13px; color: var(--color6, #7c8db5); white-space: nowrap; }
+.tree { overflow: auto; background: #fff; border-right: 1px solid var(--zFormBorderColor, #dce7f1); padding: 6px; font-size: 14px; }
 .tree ul { list-style: none; margin: 0; padding-left: 14px; }
-.tree > ul { padding-left: 4px; }
-.tree li > div { padding: 3px 6px; border-radius: 4px; cursor: pointer; white-space: nowrap; display: flex; gap: 6px; align-items: center; }
-.tree li > div:hover { background: #eef2f8; }
-.tree li > div.active { background: #435ebe; color: #fff; }
+.tree > ul { padding-left: 0; }
+.tree li > div { padding: 4px 8px; border-radius: var(--radiusSmall, 4px); cursor: pointer; white-space: nowrap; display: flex; gap: 6px; align-items: center; color: var(--color4, #25396f); }
+.tree li > div:hover { background: var(--color7, #f2f7ff); }
+.tree li > div.active { background: var(--color5, #435ebe); color: #fff; }
 .tree .ico { width: 14px; text-align: center; opacity: .7; }
 .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .main .CodeMirror, .main textarea.plain { flex: 1; height: auto; min-height: 0; font-size: 13px; }
 textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospace, Consolas, monospace; resize: none; }
-.empty { margin: auto; color: #8a93a6; }
+.empty { margin: auto; color: var(--color6, #7c8db5); }
 .CodeMirror { border-top: 0; }
-.overlay { position: fixed; inset: 0; background: rgba(20, 30, 50, .45); display: flex; align-items: center; justify-content: center; z-index: 50; }
-.panel { background: #fff; border-radius: 12px; width: min(760px, 94vw); max-height: 86vh; display: flex; flex-direction: column; padding: 20px; gap: 10px; }
-.panel h2 { margin: 0; font-size: 18px; }
-.panel p { margin: 0; color: #5b6478; }
-.panel .list { overflow: auto; border: 1px solid #e3e8f0; border-radius: 6px; padding: 6px 10px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; min-height: 60px; }
+.overlay { position: fixed; inset: 0; background: var(--modalBack, rgba(50, 65, 97, .5)); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.panel { background: #fff; border-radius: var(--radiusBig, 20px); width: min(760px, 94vw); max-height: 86vh; display: flex; flex-direction: column; padding: 24px; gap: 12px; }
+.panel h2 { margin: 0; font-size: 19px; }
+.panel p { margin: 0; color: var(--color6, #7c8db5); }
+.panel .list { overflow: auto; border: 1px solid var(--zFormBorderColor, #dce7f1); border-radius: var(--radiusMiddle, 10px); padding: 8px 12px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; min-height: 60px; }
 .panel .list label { display: block; padding: 2px 0; cursor: pointer; }
-.panel .tag { font-family: system-ui, sans-serif; font-size: 11px; color: #b3261e; margin-left: 6px; }
+.panel .tag { font-family: inherit; font-size: 11px; color: var(--alertColor, #f3616d); margin-left: 6px; }
 .panel .row { display: flex; gap: 8px; justify-content: flex-end; }
 </style>
 <?php if ($loggedIn): ?>
@@ -680,11 +686,11 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
         <?php else: ?>
             <form method="post" autocomplete="off">
                 <input type="hidden" name="action" value="hash">
-                <input type="password" id="newPassword" name="password" placeholder="New password (at least 12 characters)" required minlength="12" autofocus>
+                <input type="password" class="zInput" id="newPassword" name="password" placeholder="New password (at least 12 characters)" required minlength="12" autofocus>
                 <p id="pwNote" style="display:none;font-size:13px">Save this password now (password manager): it is not shown again.</p>
-                <button class="btn primary" type="submit">Create hash</button>
-                <button class="btn" type="button" id="randomPw">Generate random password</button>
-                <button class="btn" type="button" id="copyPw" style="display:none">Copy</button>
+                <button class="zButton primary sweet" type="submit">Create hash</button>
+                <button class="zButton secondary sweet" type="button" id="randomPw">Generate random password</button>
+                <button class="zButton secondary sweet" type="button" id="copyPw" style="display:none">Copy</button>
             </form>
             <script>
             (function() {
@@ -716,27 +722,27 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
         <?php if ($loginError): ?><div class="err"><?= htmlspecialchars($loginError) ?></div><?php endif; ?>
         <form method="post" autocomplete="off">
             <input type="hidden" name="action" value="login">
-            <input type="password" name="password" placeholder="Editor password" required autofocus>
-            <button class="btn primary" type="submit">Log in</button>
+            <input type="password" class="zInput" name="password" placeholder="Editor password" required autofocus>
+            <button class="zButton primary sweet" type="submit">Log in</button>
         </form>
     </div>
 <?php else: ?>
     <div class="app">
         <div class="top">
-            <a class="btn" href="../" title="Admin panel">&larr; Panel</a>
+            <a class="zButton secondary sweet" href="../" title="Admin panel">&larr; Panel</a>
             <span class="path" id="path">—</span>
             <span class="grow"></span>
             <span class="status" id="status"></span>
-            <select id="backups" class="btn" disabled><option value="">Versions</option></select>
-            <button class="btn primary" id="save" disabled title="Ctrl + S">Save</button>
-            <button class="btn" id="newFile" title="New file in the selected folder">+ File</button>
-            <button class="btn" id="newDir" title="New folder in the selected folder">+ Folder</button>
-            <button class="btn danger" id="del" disabled>Delete</button>
-            <button class="btn" id="factory" title="Compare the core with the factory originals and restore">Factory</button>
+            <select id="backups" class="zSelect ze-select" disabled><option value="">Versions</option></select>
+            <button class="zButton primary sweet" id="save" disabled title="Ctrl + S">Save</button>
+            <button class="zButton secondary sweet" id="newFile" title="New file in the selected folder">+ File</button>
+            <button class="zButton secondary sweet" id="newDir" title="New folder in the selected folder">+ Folder</button>
+            <button class="zButton secondary sweet ze-danger" id="del" disabled>Delete</button>
+            <button class="zButton secondary sweet" id="factory" title="Compare the core with the factory originals and restore">Factory</button>
             <form method="post" style="margin:0">
                 <input type="hidden" name="action" value="logout">
                 <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrf) ?>">
-                <button class="btn" type="submit">Log out</button>
+                <button class="zButton secondary sweet" type="submit">Log out</button>
             </form>
         </div>
         <div class="tree" id="tree"></div>
@@ -982,10 +988,10 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
                 var row = document.createElement("div");
                 row.className = "row";
                 var close = document.createElement("button");
-                close.className = "btn"; close.textContent = "Close";
+                close.className = "zButton secondary sweet"; close.textContent = "Close";
                 close.onclick = function() { ov.remove(); };
                 var go = document.createElement("button");
-                go.className = "btn primary"; go.textContent = "Restore selected"; go.disabled = !all.length;
+                go.className = "zButton primary sweet"; go.textContent = "Restore selected"; go.disabled = !all.length;
                 go.onclick = function() {
                     var paths = Array.prototype.map.call(list.querySelectorAll("input:checked"), function(c) { return c.value; });
                     if (!paths.length || !confirm("Restore " + paths.length + " file(s) to the factory original?")) { return; }

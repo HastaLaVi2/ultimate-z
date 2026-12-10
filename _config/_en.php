@@ -510,3 +510,4 @@ $lang["Code"] = "Code";
 $lang["Main Layout"] = "Main Layout";
 $lang["Edit Code"] = "Edit Code";
 $lang["file not found"] = "file not found";
+$lang["Only the first rows are listed:"] = "Only the first rows are listed:";

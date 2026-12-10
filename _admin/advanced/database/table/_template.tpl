@@ -35,21 +35,12 @@
         <div class="whiteBack rad-big pad-20 font-16"><div class="zdb-error">{zThis z="Table not found."}</div></div>
     {else}
         <div class="whiteBack rad-big pad-20 font-16">
-            <div class="zdb-bar bottom-10">
-                <input type="search" class="back-white pad-10 top-0 bottom-0 borderForm boldMin-1 rad-mid font-16 zdb-inline" id="zdbSearch" placeholder="{zThis z="Search..."}">
-                <select class="zSelect pad-10 top-0 bottom-0 font-16 zdb-inline" id="zdbPer">
-                    <option value="25">25</option>
-                    <option value="50" selected>50</option>
-                    <option value="100">100</option>
-                    <option value="250">250</option>
-                </select>
-                <button type="button" id="zdbAdd" class="zButton primary">{zThis z="Add Row"}</button>
-                <span id="zdbInfo" class="zdb-meta"></span>
-                <span style="flex:1"></span>
-                <button type="button" id="zdbPrev" class="zButton primary sweet">&lsaquo;</button>
-                <span id="zdbPage" class="zdb-meta"></span>
-                <button type="button" id="zdbNext" class="zButton primary sweet">&rsaquo;</button>
-            </div>
+            {* same layout as the other list pages: title, add button, then a zTable *}
+            <h4 class="font-19 top-0 text4 boldText index-3">{$dbTable|escape:'html'} · <span id="zdbInfo"></span></h4>
+            <a href="#" id="zdbAdd" class="zButton index-3 zHov-zShadow5 primary sweet font-16">
+                <i class="fas fa-plus-square right-10"></i>{zThis z="Add Row"}
+            </a>
+            <div class="top-20"></div>
             {if !$dbPrimaryKey}
                 <div class="zdb-meta bottom-10">{zThis z="This table has no primary key: a row is matched by all of its values, and only the first match is changed."}</div>
             {/if}
@@ -66,7 +57,7 @@
         var colsEl = document.getElementById("zdbColumns");
         if (!colsEl) { return; }
         var columns = JSON.parse(colsEl.textContent);
-        var state = { page: 1, per: 50, sort: "", dir: "asc", q: "", rows: [], total: 0 };
+        var state = { rows: [] };
         var t = {
             edit: "{zThis z="Edit"}", del: "{zThis z="Delete"}", save: "{zThis z="Save"}", close: "{zThis z="Close"}",
             editRow: "{zThis z="Edit Row"}", addRow: "{zThis z="Add Row"}", rows: "{zThis z="rows"}",
@@ -74,44 +65,32 @@
             readonly: "{zThis z="binary, not editable"}", noRows: "{zThis z="No rows."}"
         };
 
-        function load() {
-            $("#zdbInfo").text("…");
-            zDB.post({ "do": "rows", page: state.page, per: state.per, sort: state.sort, dir: state.dir, q: state.q }).then(function(r) {
-                if (!r.ok) { zDB.toast(r.error, true); return; }
-                state.rows = r.rows;
-                state.total = r.total;
-                draw();
-            }, function(message) { zDB.toast(message, true); });
-        }
+        // zTable look; each page, search and sort is asked from the server (only that page is loaded)
+        var headers = columns.map(function(c) {
+            return { label: c.name + (c.key === "PRI" ? " 🔑" : ""), key: c.binary ? null : c.name, title: c.type };
+        }).concat([{ label: t.edit, key: null }, { label: t.del, key: null }]);
 
-        function draw() {
-            var pages = Math.max(1, Math.ceil(state.total / state.per));
-            var html = '<table class="zTable zdb-cells"><thead><tr><th></th>';
-            columns.forEach(function(c) {
-                var arrow = state.sort === c.name ? (state.dir === "asc" ? " ▲" : " ▼") : "";
-                html += '<th class="zdb-sortable" data-col="' + zDB.esc(c.name) + '" title="' + zDB.esc(c.type) + '">' + zDB.esc(c.name) + (c.key === "PRI" ? " 🔑" : "") + arrow + "</th>";
-            });
-            html += "</tr></thead><tbody>";
-            state.rows.forEach(function(row, i) {
-                html += '<tr><td class="zdb-actions"><button type="button" class="zButton primary sweet zdbEdit" data-i="' + i + '">' + t.edit + '</button><button type="button" class="zButton primary sweet zdb-danger zdbDel" data-i="' + i + '">' + t.del + "</button></td>";
-                columns.forEach(function(c) {
-                    var v = row[c.name];
-                    html += '<td title="' + (v === null ? "NULL" : zDB.esc(String(v).substr(0, 500))) + '">' + zDB.cell(v, 120) + "</td>";
-                });
-                html += "</tr>";
-            });
-            $("#zdbGrid").html(html + "</tbody></table>");
-            if (state.rows.length) {
-                // the framework table look; paging, search and sorting stay on the server (bar above)
-                zDB.dataTable($("#zdbGrid table")[0], { paging: false, searchable: false, sortable: false, perPage: state.per });
-            } else {
-                $("#zdbGrid").append('<div class="zdb-meta top-10">' + t.noRows + "</div>");
-            }
-            $("#zdbInfo").text(state.total + " " + t.rows);
-            $("#zdbPage").text(state.page + " / " + pages);
-            $("#zdbPrev").prop("disabled", state.page <= 1);
-            $("#zdbNext").prop("disabled", state.page >= pages);
-        }
+        var grid = zDB.serverTable("#zdbGrid", headers, function(p) {
+            return zDB.post({ "do": "rows", page: p.page, per: p.per, sort: p.sort, dir: p.dir, q: p.q }).then(function(r) {
+                if (!r.ok) { zDB.toast(r.error, true); return { rows: [], total: 0 }; }
+                state.rows = r.rows;
+                $("#zdbInfo").text(r.total + " " + t.rows);
+                return {
+                    total: r.total,
+                    rows: r.rows.map(function(row, i) {
+                        var html = "<tr>";
+                        columns.forEach(function(c) {
+                            var v = row[c.name];
+                            html += '<td title="' + (v === null ? "NULL" : zDB.esc(String(v).substr(0, 500))) + '">' + zDB.cell(v, 120) + "</td>";
+                        });
+                        html += '<td class="zdb-actions"><button type="button" class="zButton primary sweet zdbEdit" data-i="' + i + '">' + t.edit + "</button></td>";
+                        html += '<td class="zdb-actions"><button type="button" class="zButton primary sweet zdbDel" data-i="' + i + '">' + t.del + "</button></td>";
+                        return html + "</tr>";
+                    })
+                };
+            }, function(message) { zDB.toast(message, true); return { rows: [], total: 0 }; });
+        }, 10);
+        function load() { return grid.refresh(); }
 
         // edit / add dialog; row = null means a new row
         function dialog(row) {
@@ -134,7 +113,7 @@
                 }
                 html += "</div>";
             });
-            html += '<div class="zdb-bar" style="justify-content:flex-end"><button type="button" class="zButton primary sweet zdbClose">' + t.close + '</button><button type="submit" class="zButton primary">' + t.save + "</button></div></form></div></div>";
+            html += '<div class="zdb-bar" style="justify-content:flex-end"><button type="button" class="zButton primary sweet zdbClose">' + t.close + '</button><button type="submit" class="zButton primary sweet">' + t.save + "</button></div></form></div></div>";
 
             var $d = $(html).appendTo("body");
             $d.find("[data-null]").each(function() {
@@ -169,13 +148,7 @@
             });
         }
 
-        $("#zdbGrid").off("click").on("click", ".zdb-sortable", function() {
-            var col = $(this).attr("data-col");
-            state.dir = state.sort === col && state.dir === "asc" ? "desc" : "asc";
-            state.sort = col;
-            state.page = 1;
-            load();
-        }).on("click", ".zdbEdit", function() {
+        $("#zdbGrid").off("click").on("click", ".zdbEdit", function() {
             dialog(state.rows[$(this).attr("data-i")]);
         }).on("click", ".zdbDel", function() {
             var row = state.rows[$(this).attr("data-i")];
@@ -186,17 +159,7 @@
                 if (r.ok) { zDB.toast(r.message); load(); } else { zDB.toast(r.error, true); }
             }, function(message) { zDB.toast(message, true); });
         });
-        $("#zdbAdd").off("click").on("click", function() { dialog(null); });
-        $("#zdbPrev").off("click").on("click", function() { if (state.page > 1) { state.page--; load(); } });
-        $("#zdbNext").off("click").on("click", function() { state.page++; load(); });
-        $("#zdbPer").off("change").on("change", function() { state.per = parseInt(this.value, 10); state.page = 1; load(); });
-        var timer;
-        $("#zdbSearch").off("input").on("input", function() {
-            var value = this.value;
-            clearTimeout(timer);
-            timer = setTimeout(function() { state.q = value; state.page = 1; load(); }, 300);
-        });
-        load();
+        $("#zdbAdd").off("click").on("click", function(e) { e.preventDefault(); dialog(null); });
     }
     </script>
 {/block}

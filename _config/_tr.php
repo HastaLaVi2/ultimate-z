@@ -510,3 +510,4 @@ $lang["Code"] = "Kod";
 $lang["Main Layout"] = "Ana İskelet";
 $lang["Edit Code"] = "Kodu Düzenle";
 $lang["file not found"] = "dosya bulunamadı";
+$lang["Only the first rows are listed:"] = "Yalnızca ilk satırlar listeleniyor:";

@@ -45,8 +45,8 @@ class zPageStarter extends zPage {
             if (!$exists || mysqli_num_rows($exists)) {
                 continue;
             }
-            $stmt = mysqli_prepare($conn, "INSERT INTO zPages (id_page, url, area, id_template, subpage, status, sort, creation_date)
-                VALUES (?, ?, 'back', 0, ?, 1, 0, CURRENT_TIMESTAMP)");
+            $stmt = mysqli_prepare($conn, "INSERT INTO zPages (id_page, url, area, id_template, subpage, status, sort, creation_date, is_product, is_all, all_options)
+                VALUES (?, ?, 'back', 0, ?, 1, 0, CURRENT_TIMESTAMP, 0, 0, 'null')");
             // never break the page: if the page cannot be added now, it is tried again next time
             if (!$stmt) {
                 continue;

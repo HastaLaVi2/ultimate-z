@@ -31,7 +31,7 @@
         </a>
         <div class="top-20"></div>
         <div>
-            <table class="zTable" id="zdbTables" per_page="50" no_sort="5">
+            <table class="zTable" id="zdbTables" per_page="50" no_sort="5-6-7">
                 <thead>
                     <tr>
                         <th>{zThis z="Table"}</th>
@@ -39,7 +39,9 @@
                         <th>{zThis z="Size"}</th>
                         <th>{zThis z="Engine"}</th>
                         <th>{zThis z="Collation"}</th>
-                        <th></th>
+                        <th>{zThis z="View / Edit"}</th>
+                        <th>{zThis z="Query"}</th>
+                        <th>{zThis z="Delete"}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -52,9 +54,13 @@
                             <td>{$t.collation|escape:'html'}</td>
                             <td class="zdb-actions">
                                 <a href="{$tableUrl}{$t.name|escape:'url'}" class="zButton zHov-zShadow5 primary sweet">{zThis z="View / Edit"}</a>
+                            </td>
+                            <td class="zdb-actions">
                                 <a href="{$queryUrl}{('SELECT * FROM `'|cat:$t.name|cat:'` LIMIT 100;')|escape:'url'}" class="zButton zHov-zShadow5 primary sweet">{zThis z="Query"}</a>
+                            </td>
+                            <td class="zdb-actions">
                                 {if !in_array($t.name, $defaultTables)}
-                                    <button type="button" class="zButton zHov-zShadow5 primary sweet zdb-danger zdbDrop" data-table="{$t.name|escape:'html'}">{zThis z="Delete"}</button>
+                                    <button type="button" class="zButton zHov-zShadow5 primary sweet zdbDrop" data-table="{$t.name|escape:'html'}">{zThis z="Delete"}</button>
                                 {/if}
                             </td>
                         </tr>

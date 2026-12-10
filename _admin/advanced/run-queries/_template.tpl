@@ -33,10 +33,10 @@
             </select>
             <span class="zdb-meta">{zThis z="Ctrl + Enter runs the query. Separate several statements with ;"}</span>
         </div>
-        <textarea id="zdbSql" class="zdb-sql zdb-mono back-white borderForm boldMin-1 rad-mid" spellcheck="false" placeholder="SELECT * FROM zPages LIMIT 50;">{$presetSql|escape:'html'}</textarea>
+        <textarea id="zdbSql" class="zTextarea zdb-sql zdb-mono" spellcheck="false" placeholder="SELECT * FROM zPages LIMIT 50;">{$presetSql|escape:'html'}</textarea>
         <div class="zdb-bar top-10">
-            <button type="button" id="zdbRun" class="zButton zHov-zShadow5 primary font-16">{zThis z="Run"}</button>
-            <button type="button" id="zdbClear" class="zButton zHov-zShadow5 primary sweet font-14">{zThis z="Clear"}</button>
+            <button type="button" id="zdbRun" class="zButton zHov-zShadow5 primary sweet font-16">{zThis z="Run"}</button>
+            <button type="button" id="zdbClear" class="zButton zHov-zShadow5 primary sweet font-16">{zThis z="Clear"}</button>
             <span id="zdbStatus" class="zdb-meta"></span>
         </div>
     </div>

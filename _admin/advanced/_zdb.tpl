@@ -16,8 +16,9 @@
 {* shared styles + helpers for advanced/database, advanced/database/table and advanced/run-queries *}
 <style>
 .zdb-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.zdb-sql { width: 100%; min-height: 180px; font-size: 14px; line-height: 1.5; padding: 12px; box-sizing: border-box; resize: vertical; outline: none; }
+.zdb-sql { min-height: 180px; font-size: 14px; line-height: 1.5; box-sizing: border-box; resize: vertical; border-width: 1px; border-radius: var(--radiusSmall); }
 .zdb-scroll { overflow-x: auto; }
+.zdb-plain .dataTable-top, .zdb-plain .dataTable-bottom { display: none; }
 .zdb-cells td { max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; }
 .zdb-cells th { white-space: nowrap; }
 .zdb-cells th.zdb-sortable { cursor: pointer; }
@@ -28,16 +29,14 @@
 .zdb-grid tbody tr:hover { background: #f9fbff; }
 .zdb-null { color: #9aa3b2; font-style: italic; }
 .zdb-actions { white-space: nowrap; width: 1%; }
-.zdb-actions button { margin-right: 4px; }
 .zdb-btn { border: 1px solid #d7dce5; background: #fff; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 13px; }
 .zdb-btn:hover { background: #f2f5fa; }
 .zdb-btn.primary { background: #435ebe; border-color: #435ebe; color: #fff; }
 .zdb-btn.danger { color: #c0392b; border-color: #f0c4be; }
 .zdb-btn:disabled { opacity: .5; cursor: default; }
 .zdb-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.zdb-inline { width: auto !important; min-width: 220px; display: inline-block; }
+.zdb-inline { width: auto !important; min-width: 220px; display: inline-block; height: 48px; box-sizing: border-box; }
 .zdb-bar .zButton, .zdb-actions .zButton { margin: 0; }
-.zdb-danger { color: #c0392b !important; }
 .zdb-meta { color: #6b7385; font-size: 13px; }
 .zdb-error { background: #fdecea; color: #8a1f11; border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; }
 .zdb-dialog { position: fixed; inset: 0; background: rgba(20, 24, 33, .45); display: flex; align-items: flex-start; justify-content: center; z-index: 9999; overflow: auto; padding: 40px 12px; }
@@ -48,7 +47,7 @@
 .zdb-field input[type=text], .zdb-field textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--zdb-border, #dce7f1); border-radius: 8px; font-size: 15px; background: #fff; }
 .zdb-field textarea { min-height: 120px; }
 </style>
-<script>
+<script>{literal}
 window.zDB = {
     xsrf: function() {
         var m = document.cookie.match("(^|; )_z_xsrf=([^;]*)");
@@ -77,6 +76,94 @@ window.zDB = {
                 var message = (xhr.responseJSON && xhr.responseJSON.error) || (xhr.status + " " + xhr.statusText);
                 return $.Deferred().reject(message);
             });
+    },
+    // zTable look (simple-datatables markup and labels from _holders/footer.tpl), but every page,
+    // search and sort comes from the server: only the rows of the current page are loaded.
+    //   headers: [{ label, key (null = not sortable), title }]
+    //   load({ page, per, q, sort, dir }) -> promise of { rows: [ "<tr>…</tr>", … ], total }
+    serverTable: function(container, headers, load, perPage) {
+        var st = { page: 1, per: perPage || 10, q: "", sort: "", dir: "asc", total: 0 };
+        var labels = {
+            perPage: window.entriesPerPage || "entries per page",
+            search: window.searchOn || "Search...",
+            info: window.showingOf || "Showing {start} to {end} of {rows} entries",
+            none: window.noRowFound || "No entries found"
+        };
+        var $c = $(container);
+        var options = [5, 10, 15, 20, 25, 50, 100].map(function(n) {
+            return "<option value='" + n + "'" + (n === st.per ? " selected" : "") + ">" + n + "</option>";
+        }).join("");
+        var head = headers.map(function(h, i) {
+            var title = h.title ? " title='" + zDB.esc(h.title) + "'" : "";
+            return h.key
+                ? "<th data-sortable='true' data-i='" + i + "'" + title + "><a href='#' class='datatable-sorter'>" + zDB.esc(h.label) + "</a></th>"
+                : "<th" + title + ">" + zDB.esc(h.label) + "</th>";
+        }).join("");
+
+        $c.html("<div class='datatable-wrapper no-footer sortable searchable fixed-columns'>"
+            + "<div class='datatable-top'><div class='datatable-dropdown'><label><select class='datatable-selector'>" + options + "</select> " + zDB.esc(labels.perPage) + "</label></div>"
+            + "<div class='datatable-search'><input class='datatable-input' placeholder='" + zDB.esc(labels.search) + "' type='search'></div></div>"
+            + "<div class='datatable-container'><table class='datatable-table zdb-cells'><thead><tr>" + head + "</tr></thead><tbody></tbody></table></div>"
+            + "<div class='datatable-bottom'><div class='datatable-info'></div><nav class='datatable-pagination'><ul class='datatable-pagination-list'></ul></nav></div>"
+            + "</div>");
+
+        function pager(pages) {
+            if (pages <= 1) { return ""; }
+            var item = function(page, text, cls) {
+                return "<li class='datatable-pagination-list-item" + (cls ? " " + cls : "") + "'><a data-page='" + page + "' class='datatable-pagination-list-item-link'>" + text + "</a></li>";
+            };
+            var html = st.page > 1 ? item(st.page - 1, "‹") : "";
+            var last = 0;
+            for (var p = 1; p <= pages; p++) {
+                // first, last and two pages around the current one, like zTable
+                if (p === 1 || p === pages || Math.abs(p - st.page) <= 2) {
+                    if (last && p - last > 1) { html += "<li class='datatable-pagination-list-item datatable-ellipsis datatable-disabled'><a>…</a></li>"; }
+                    html += item(p, p, p === st.page ? "datatable-active" : "");
+                    last = p;
+                }
+            }
+            return html + (st.page < pages ? item(st.page + 1, "›") : "");
+        }
+
+        function refresh() {
+            $c.find(".datatable-wrapper").addClass("datatable-loading");
+            return load({ page: st.page, per: st.per, q: st.q, sort: st.sort, dir: st.dir }).then(function(r) {
+                st.total = r.total;
+                var pages = Math.max(1, Math.ceil(r.total / st.per));
+                if (st.page > pages) { st.page = pages; return refresh(); }
+                $c.find("tbody").html(r.rows.length ? r.rows.join("")
+                    : "<tr><td class='datatable-empty' colspan='" + headers.length + "'>" + zDB.esc(labels.none) + "</td></tr>");
+                var start = r.total ? (st.page - 1) * st.per + 1 : 0;
+                $c.find(".datatable-info").text(r.total ? labels.info.replace("{start}", start).replace("{end}", start + r.rows.length - 1)
+                    .replace("{rows}", r.total).replace("{page}", st.page).replace("{pages}", pages) : "");
+                $c.find(".datatable-pagination-list").html(pager(pages));
+            }).always(function() {
+                $c.find(".datatable-wrapper").removeClass("datatable-loading");
+            });
+        }
+
+        var timer;
+        $c.off(".zdbst")
+            .on("change.zdbst", ".datatable-selector", function() { st.per = parseInt(this.value, 10); st.page = 1; refresh(); })
+            .on("input.zdbst", ".datatable-input", function() {
+                var value = this.value;
+                clearTimeout(timer);
+                timer = setTimeout(function() { st.q = value; st.page = 1; refresh(); }, 300);
+            })
+            .on("click.zdbst", "a[data-page]", function(e) { e.preventDefault(); st.page = parseInt($(this).attr("data-page"), 10); refresh(); })
+            .on("click.zdbst", ".datatable-sorter", function(e) {
+                e.preventDefault();
+                var $th = $(this).closest("th"), key = headers[$th.attr("data-i")].key;
+                st.dir = st.sort === key && st.dir === "asc" ? "desc" : "asc";
+                st.sort = key;
+                st.page = 1;
+                $c.find("th").removeClass("datatable-ascending datatable-descending").removeAttr("aria-sort");
+                $th.addClass(st.dir === "asc" ? "datatable-ascending" : "datatable-descending").attr("aria-sort", st.dir === "asc" ? "ascending" : "descending");
+                refresh();
+            });
+
+        refresh();
+        return { refresh: refresh, state: st };
     },
     // the same table component as the other list pages (simple-datatables, see _holders/footer.tpl)
     dataTable: function(table, options) {
@@ -113,4 +200,4 @@ window.zDB = {
         return html + "</tbody></table>";
     }
 };
-</script>
+{/literal}</script>
