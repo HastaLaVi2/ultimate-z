@@ -429,7 +429,8 @@ class zUserTools {
                 $data = $result[0];
                 $favorites = explode(";", $data["favorites"]);
             } else {
-                $favorites = isset($_COOKIE["zFavorites-" . $key]) ? explode(";", $_COOKIE["zFavorites-" . $key]) : array();
+                // page ids from the cookie: integers only (they go into queries)
+                $favorites = isset($_COOKIE["zFavorites-" . $key]) ? array_filter(array_map("intval", explode(";", (string) $_COOKIE["zFavorites-" . $key]))) : array();
             }
 
             if (!empty($favorites)) {
@@ -541,12 +542,34 @@ class zUserTools {
         if (isset($_COOKIE["zUser-" . $key])) {
             $user = json_decode($_COOKIE["zUser-" . $key], true);
 
-            # do the stuff to check if there is a user with $user['username'] and $user['password'] in the database, then if there is one, do as below :
+            # the cookie is written by the browser, so it can be forged:
+            # only accept it if its user id and password hash match the database.
+            $row = $this->zUserVerifyCookie($user);
+            if (!$row) {
+                setcookie("zUser-" . $key, "", time() - 3600, "/");
+                return;
+            }
+
             $_SESSION["zLogged-" . $key] = true;
             if (!isset($_SESSION["zUser-" . $key])) {
-                $_SESSION["zUser-" . $key] = $user;
+                $_SESSION["zUser-" . $key] = $row;
             }
         }
+    }
+
+    # returns the database row of the user in the "keep me logged in" cookie, or null if it does not match.
+    private function zUserVerifyCookie($user) {
+        if (!is_array($user) || !isset($user["id_user"]) || !isset($user["password"])
+            || !ctype_digit((string) $user["id_user"]) || !is_string($user["password"]) || $user["password"] === "") {
+            return null;
+        }
+
+        $rows = zDB::get()->select("SELECT * FROM zUsers WHERE id_user = '" . (int) $user["id_user"] . "'");
+        if (empty($rows) || !hash_equals((string) $rows[0]["password"], $user["password"])) {
+            return null;
+        }
+
+        return $rows[0];
     }
 
     # get all users names and surnames from database
@@ -693,7 +716,8 @@ class zUserTools {
     }
 
     public function zUserGetCookieFavorites($id_lang = 1, $key = NULL) {
-        $page_ids = isset($_COOKIE["zFavorites-" . $key]) ? explode(";", $_COOKIE["zFavorites-" . $key]) : array();
+        // page ids from the cookie: integers only (they go into queries)
+        $page_ids = isset($_COOKIE["zFavorites-" . $key]) ? array_filter(array_map("intval", explode(";", (string) $_COOKIE["zFavorites-" . $key]))) : array();
         $result = array();
 
         if (!empty($page_ids)) {

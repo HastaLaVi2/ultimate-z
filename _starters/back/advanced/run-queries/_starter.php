@@ -14,18 +14,33 @@
  *
  */
 
+
 class zPageStarter extends zPage {
     public function __construct($id_page = NULL, $id_lang = NULL) {
         parent::__construct($id_page, $id_lang);
     }
 
     public function _zStarter(array $data = NULL, $zSmarty = NULL) {
-        $zThis = zThis::get()->table;
-        $zUser = $zSmarty->tpl_vars["zUser"]->value;
+        $zUser = isset($zSmarty->tpl_vars["zUser"]) ? $zSmarty->tpl_vars["zUser"]->value : null;
         $zContent = $zSmarty->tpl_vars["zContent"]->value;
+        $isAjax = !empty($data) && isset($data["do"]);
 
-        if ($zUser->id_rank !== "1") {
-            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
+        zDBAdmin::requireAdmin($zUser, $zContent, $isAjax);
+
+        // a query can be opened from the database pages: ?sql=...
+        $zSmarty->assign("presetSql", isset($_GET["sql"]) ? (string) $_GET["sql"] : "");
+        $zSmarty->assign("dbTables", zDBAdmin::tables());
+
+        if ($isAjax && $data["do"] === "run") {
+            zDBAdmin::checkXsrf($data);
+
+            $sql = isset($data["sql"]) ? trim((string) $data["sql"]) : "";
+            if ($sql === "") {
+                zDBAdmin::json(array("ok" => false, "error" => zThis::get()->value("The information is missing.")));
+            }
+
+            $run = zDBAdmin::run($sql);
+            zDBAdmin::json(array("ok" => $run["error"] === null) + $run);
         }
     }
 }
