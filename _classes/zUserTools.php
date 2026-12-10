@@ -92,7 +92,7 @@ class zUserTools {
             $passw = md5($passw);
 
             # run the query
-            $query = zDB::get()->execute("INSERT INTO `zUsers` (username, name, surname, national_id, email, password, id_rank, id_picture, id_lang, favorites, register_date, ip_user) VALUES ('$username', '$name', '$surname', '$national_id', '$email', '$passw', '$id_rank', '$id_picture', '$id_lang', '', CURRENT_TIMESTAMP, '$ip_user')");
+            $query = zDB::get()->execute("INSERT INTO `zUsers` (username, name, surname, national_id, email, password, id_rank, id_picture, id_lang, favorites, register_date, ip_user, token) VALUES ('$username', '$name', '$surname', '" . (int) $national_id . "', '$email', '$passw', '$id_rank', '$id_picture', '$id_lang', '', CURRENT_TIMESTAMP, '$ip_user', '')");
 
             if ($query) {
                 return true;
@@ -122,7 +122,7 @@ class zUserTools {
                 $username = $db->trim($trimmedData["username"]);
             }
             $passw = $db->trim($trimmedData["password"]);
-            $keep_loged_in = $trimmedData["keepLoggedIn"];
+            $keep_loged_in = isset($trimmedData["keepLoggedIn"]) ? $trimmedData["keepLoggedIn"] : "";
 
             # turn the password into md5
             $passw = md5($passw);

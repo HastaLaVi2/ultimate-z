@@ -38,21 +38,25 @@ error_reporting(E_ALL ^ E_NOTICE);
 /*
     CONNECTION
 */
-include "_config/z.php";
+// not installed yet (no _config/z.php, or "SETUP" is false): open the setup wizard (_setup/index.php)
+if (is_file(__DIR__ . "/_config/z.php")) {
+    include __DIR__ . "/_config/z.php";
+}
+if (!defined("SETUP") || !SETUP) {
+    // address of the site root: the running script (e.g. "/_admin/index.php") relative to this folder
+    $zScript = str_replace("\\", "/", (string) realpath($_SERVER["SCRIPT_FILENAME"]));
+    $zRoot = str_replace("\\", "/", __DIR__);
+    $zRelative = substr($zScript, 0, strlen($zRoot)) === $zRoot ? substr($zScript, strlen($zRoot)) : "/index.php";
+    $zBase = substr($_SERVER["SCRIPT_NAME"], -strlen($zRelative)) === $zRelative
+        ? substr($_SERVER["SCRIPT_NAME"], 0, -strlen($zRelative)) : "";
+    header("Location: " . $zBase . "/_setup/");
+    exit;
+}
 
 if (isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] === "on") {
     $http = "https";
 } else {
     $http = "http";
-}
-
-// is ultimate Z set up?
-$checkSetup = SETUP;
-
-if ($checkSetup == false) {
-    if (!isset($_GET["view"])) {
-        $_GET["view"] = "setup/1";
-    }
 }
 
 // check if the .htaccess file is written or not?
@@ -93,10 +97,6 @@ if ($checkWritten == false) {
     }
 
     file_put_contents("__start.php", $contents2);
-}
-
-if (isset($_GET["view"]) && strpos($_GET["view"], "setup/") == false) {
-    $setup = explode("/", $_GET["view"]);
 }
 
 /*
@@ -521,14 +521,12 @@ if (isset($_SERVER["REQUEST_URI"])) {
                 $skippingBuildPages &&
                 $zPage->id !== "2" &&
                 $zPage->id !== "3" &&
-                !isset($_GET["view"]) &&
-                $checkSetup == true && (!file_exists($root . "_setup") && !is_dir($root . "_setup"));
+                !isset($_GET["view"]);
         } else {
             $controlRed = isset($zPage) &&
                 $zPage->id !== "2" &&
                 $zPage->id !== "3" &&
-                !isset($_GET["view"]) &&
-                $checkSetup == true && (!file_exists($root . "_setup") && !is_dir($root . "_setup"));
+                !isset($_GET["view"]);
         }
 
         // redirect to login page
@@ -581,13 +579,8 @@ if (isset($_SERVER["REQUEST_URI"])) {
         // get template file directory for the current page
         $tempDirectory = $zPage->zPageGetTemplateDir($root, $z);
     } else {
-        if (isset($setup) && !empty($setup) && $setup[0] == "setup") {
-            // if we are on an ultimate Z setup
-            $tempDirectory = "_setup/" . $setup[1] . "/";
-        } else {
-            // if we are on an error page
-            $tempDirectory = "_templates/error/" . $_GET["view"] . "/";
-        }
+        // if we are on an error page
+        $tempDirectory = "_templates/error/" . $_GET["view"] . "/";
     }
 
     // first, we need to define a language array to store data inside
@@ -756,23 +749,9 @@ if (isset($_SERVER["REQUEST_URI"])) {
         }
     }
 
-    // if we have a "starter" for a setup page
-    if (!empty($setup)) {
-        if (isset($setup[1]) && file_exists("_starters/setup/" . $setup[1] . "/_starter.php")) {
-            include_once ("_starters/setup/" . $setup[1] . "/_starter.php");
-
-            $zStarter = new zPageStarter(0, $zContent->language->id);
-            $zStarter->_zStarter($_POST, $zSmarty);
-        }
-    }
-
     // and if we have a template file to show on the page, include it
     if (file_exists($tempDirectory . "_template.tpl")) {
-        if ($zAdmin == true && empty($setup) && (file_exists($root . "_setup") && is_dir($root . "_setup"))) {
-            $zSmarty->display($root . "_setup/_template.tpl");
-        } else {
-            $zSmarty->display($tempDirectory . "_template.tpl");
-        }
+        $zSmarty->display($tempDirectory . "_template.tpl");
     }
 
     if (isset($zPage) && isset($zPage->id)) {

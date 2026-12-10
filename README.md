@@ -40,12 +40,27 @@ PHP extensions:
 ## Installation
 
 1. Copy the files to the web root.
-2. Copy `_config/z.sample.php` to `_config/z.php`. Leave `SETUP` as `false`.
-3. Open the site in the browser. The setup wizard asks for the database details and writes them to
-   `_config/z.php`. It can create the database for you. It then creates the tables and the first admin
-   user, and sets `SETUP` to `true`.
-4. Make these folders writable by PHP: `_config`, `_media/uploads`, `_media/user`, `_favicon`,
-   `_templates/cache`, `_scripts/smarty/cache`.
+2. Make these folders writable by PHP: `_config`, `_media`, `_favicon`, `_templates`,
+   `_scripts/smarty`.
+3. Open the site in the browser. Every address leads to the setup wizard (`/_setup/`) until it is done:
+   1. **Database.** Host, user, password and database name. The wizard can create the database. It
+      writes these values to `_config/z.php`, which it creates from `_config/z.sample.php`.
+   2. **Site.** Site name, the administrator (name, surname, e-mail, password) and, optionally, a code
+      editor password. The wizard then:
+      - creates every table, with all admin pages (Pages, Categories, Products, Design with Site Icon,
+        Templates and Holders, Media, Users, Preferences, E-commerce, Builds, Database, Run Queries),
+        the member pages (`/signup`, `/login`, `/account`…), the default holders and template,
+        English and Turkish, the Administrator / Editor / Member ranks, five currencies and two payment methods;
+      - creates the administrator and the `z` row (site settings), and `_config/editor.php` if a code
+        editor password was given;
+      - creates the runtime folders (`_media/cache`, `_media/hidden_drive`, `_templates/cache`…);
+      - sets `SETUP` to `true`. From then on `/_setup/` answers 404.
+4. Log in at `/_admin/` with your name, surname and password.
+
+If tables of ultimate Z already exist in the database, the wizard lists them and installs only after you
+confirm that they will be deleted.
+
+The tables and default rows are in `_setup/schema.php`. When you add an admin page, add it there too.
 
 `_config/z.php` holds passwords. It is in `.gitignore`: never commit it.
 
@@ -59,6 +74,7 @@ PHP extensions:
 | `_classes/` | core classes (`zPage`, `zHolder`, `zContent`, `zTools`, `zUser`…), auto-loaded |
 | `_templates/` | front-end themes: `_templates/<id>/_template.tpl`; `_main.tpl` is the layout they share |
 | `_holders/` | content blocks used inside templates: `_holders/<id>/_holder.tpl`, plus `head.tpl`, `footer.tpl` and `favicon.tpl` |
+| `_setup/` | the setup wizard (`index.php`) and the database of a new installation (`schema.php`) |
 | `_config/` | `z.php` (site settings), `zDB.php`, the admin language files `_en.php` / `_tr.php` |
 | `_media/` | uploaded images and videos; `upload.php` / `delete.php` are for admins only |
 | `_favicon/` | generated site icons |
@@ -115,9 +131,11 @@ The code editor loads CodeMirror 5 from cdnjs. Without internet access it falls 
 `/_admin/code/` edits any file of the site in the browser. It does not use the database, Smarty or any
 class of ultimate Z, so it still opens after a change has broken the site.
 
-- **Password.** The editor has its own password and stays closed until it is set:
-  - On the first visit, the page offers a form that creates a password hash. It can also generate a random password.
-  - Copy `_config/editor.sample.php` to `_config/editor.php` and put the hash in it, using FTP or the hosting file manager.
+- **Login.** Administrators (rank 1) who are logged in to the admin panel open the editor directly.
+- **Password.** The editor also has its own password, for when the site is broken and the panel does not open:
+  - The setup wizard can set it.
+  - Otherwise, the editor page offers a form that creates a password hash. It can also generate a random password.
+    Copy `_config/editor.sample.php` to `_config/editor.php` and put the hash in it, using FTP or the hosting file manager.
 - **Lockout.** Five wrong passwords lock the IP address for 15 minutes. A session ends after 30 minutes without use.
 - **Versions.** Every save and delete keeps the previous version: the last 20 per file, in
   `_config/editor-backups/`. Old versions can be loaded from the **Versions** menu.
@@ -134,13 +152,8 @@ class of ultimate Z, so it still opens after a change has broken the site.
 - The stand-alone scripts in `_media/` and `_favicon/` check the admin session through `_classes/zGate.php`.
   New stand-alone scripts should do the same.
 - Admin starters send users without the right rank to the 403 page and stop there.
-
-## Known issues
-
-- The setup wizard (`_starters/setup/3/tables.php`) creates admin pages 1–18 only. The later pages
-  (19–34: Builds, Holders and the e-commerce pages, among others) have to be added to `zPages` /
-  `zPages_tr` by hand on a new installation. The Templates page (35) adds itself the first time
-  **Design** is opened.
+- The setup wizard only works while `SETUP` is `false`.
+- Admin passwords are stored as MD5 hashes (as the login expects). Use long passwords.
 
 ## License
 

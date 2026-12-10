@@ -29,6 +29,9 @@ class zDB {
         if ($connection == true) {
             $this->conn = mysqli_connect(HOST, USER, PASS, DABASE);
             if(mysqli_connect_error()) echo $zThis["Cannot connect to database."] . mysqli_connect_error();
+            // the queries of ultimate Z leave out columns that have no default value:
+            // that only works without strict mode (MySQL 5.7+ and MariaDB 10.2+ are strict by default)
+            if ($this->conn) mysqli_query($this->conn, "SET SESSION sql_mode = 'NO_ENGINE_SUBSTITUTION'");
         }
 
         self::$instance = $this;

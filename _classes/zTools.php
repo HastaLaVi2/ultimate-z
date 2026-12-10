@@ -385,37 +385,6 @@ class zTools {
         return $randomString;
     }
 
-    public function zToolsCreate($data) {
-        $db = zDB::get();
-        $zThis = zThis::get()->table;
-
-        if(!empty($data)) {
-            # getting the data first
-            $trimmedData = array_map("trim", $data);
-
-            # seperate each data
-            $name = $db->trim($trimmedData["site_name"]);
-            $cookie_key = $this->generateRandomString();
-
-            if((!$name)) {
-				throw new Exception($zThis["The information is missing."]);
-			}
-
-            # check if the site already exists
-            $check = $db->select("SELECT id_z FROM z WHERE name = '$name'");
-
-            if($check[0]["id_z"]) {
-                throw new Exception($zThis["A site with the exact name provided already exists."]);
-            }
-            $query = $db->execute("INSERT INTO `z` (name, cookie_key, status, error) VALUES ('$name', '$cookie_key', 'enabled', 'enabled')");
-            if($query) {} else {
-                throw new Exception($zThis["Cannot connect to database."]);
-            }
-        } else {
-            throw new Exception($zThis["The information is missing."]);
-        }
-    }
-
     public function zToolsGetAllHolders($id_lang) {
         $db = zDB::get();
 
