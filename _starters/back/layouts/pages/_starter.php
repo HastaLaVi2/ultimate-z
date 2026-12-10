@@ -26,7 +26,7 @@ class zPageStarter extends zPage {
         $zUser = $zSmarty->tpl_vars["zUser"]->value;
 
         if ($zUser->id_rank !== "1" && $zUser->id_rank !== "2") {
-            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
+            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403"); exit;
         }
 
         $allPagesCount = zDB::get()->select("SELECT * FROM zPages WHERE area = 'front' AND id_page > 1000");

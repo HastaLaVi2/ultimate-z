@@ -26,7 +26,7 @@ class zPageStarter extends zPage {
         $zThis = $zSmarty->tpl_vars["zThis"]->value;
 
         if ($zUser->id_rank !== "1") {
-            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
+            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403"); exit;
         }
 
         $scripts = array();

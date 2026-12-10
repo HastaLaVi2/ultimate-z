@@ -14,11 +14,16 @@
  *
  */
 
-if (isset($_POST["file_name"])) {
-    unlink($_POST["file_name"]);
-} else {
+// only logged-in admins may delete, and only uploaded media files
+include __DIR__ . "/../_classes/zGate.php";
+zGate::admin();
+
+$file = isset($_POST["file_name"]) ? zGate::path(__DIR__, $_POST["file_name"]) : null;
+$allowed = array("jpg", "bmp", "xbm", "wbmp", "webp", "png", "jpeg", "gif", "mp4", "m4v");
+
+if ($file === null || !in_array(strtolower(pathinfo($file, PATHINFO_EXTENSION)), $allowed, true) || !is_file($file)) {
     header("Content-Type: application/json; charset=UTF-8");
     die();
 }
 
-?>
+unlink($file);

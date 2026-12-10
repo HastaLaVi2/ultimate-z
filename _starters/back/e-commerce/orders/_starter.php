@@ -27,7 +27,7 @@ class zPageStarter extends zPage {
         $zOrderTools = $zSmarty->tpl_vars["zOrderTools"]->value;
 
         if ($zUser->id_rank !== "1" && $zUser->id_rank !== "2") {
-            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
+            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403"); exit;
         }
 
         if ($z->eCommerce !== "enabled") {

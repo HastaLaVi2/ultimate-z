@@ -14,4 +14,12 @@
  *
  */
 
-unlink($_POST["file_name"]);
+// only logged-in admins; only generated icon files inside _favicon/
+include __DIR__ . "/../_classes/zGate.php";
+zGate::admin();
+
+$name = isset($_POST["file_name"]) ? basename(str_replace("\\", "/", (string) $_POST["file_name"])) : "";
+
+if (preg_match('/^[A-Za-z0-9._-]+\.(png|ico|svg|xml|webmanifest)$/', $name) && is_file(__DIR__ . "/" . $name)) {
+    unlink(__DIR__ . "/" . $name);
+}

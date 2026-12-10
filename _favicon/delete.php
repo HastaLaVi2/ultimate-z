@@ -14,32 +14,19 @@
  *
  */
 
-$images = glob("*.png");
+// removes the site icon and resets its settings (admins only)
+include __DIR__ . "/../_classes/zGate.php";
+zGate::admin();
+include __DIR__ . "/../_classes/zFavicon.php";
 
-foreach ($images as $image){
+foreach (glob(__DIR__ . "/*.png") ?: array() as $image) {
     unlink($image);
 }
-unlink("favicon.ico");
-unlink("safari-pinned-tab.svg");
-unlink("white.svg");
-
-$vars = array();
-$vars["desktopType"] = "same";
-$vars["desktopDiffer_bg"] = "#ffffff";
-$vars["desktopDiffer_rad"] = "0";
-$vars["desktopDiffer_size"] = "100";
-$vars["iosType"] = "same";
-$vars["iosDiffer_bg"] = "#ffffff";
-$vars["iosDiffer_size"] = "100";
-$vars["androidType"] = "same";
-$vars["androidDiffer_bg"] = "#ffffff";
-$vars["androidDiffer_size"] = "100";
-$vars["winType"] = "same";
-$vars["winDiffer_bg"] = "#2d89ef";
-$vars["macDiffer_bg"] = "#2d89ef";
-
-foreach ($vars as $key => $value) {
-    $contents = file_get_contents("../" . $_POST["pathToHere"] . "_template.tpl");
-    $contents = preg_replace('/\{assign var\='.$key.' value\="(.+?)"\}/s', '{assign var='.$key.' value="'.$value.'"}', $contents);
-    file_put_contents("../" . $_POST["pathToHere"] . "_template.tpl", $contents);
+foreach (array("favicon.ico", "safari-pinned-tab.svg", "white.svg") as $file) {
+    if (is_file(__DIR__ . "/" . $file)) {
+        unlink(__DIR__ . "/" . $file);
+    }
 }
+
+// the settings template is fixed: "pathToHere" from the browser is no longer used
+zFavicon::saveSettings(zFavicon::$defaults);

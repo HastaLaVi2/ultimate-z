@@ -687,17 +687,7 @@
                 
                 var post_data = $(this).serialize();
 
-                $.ajax({
-                    url: "{$zContent->srcFull["favicon"]}/configure.php",
-                    cache: false,
-                    contentType: false,
-                    processData: false,
-                    data: post_data,
-                    type: "GET",
-                    success: function(data) {
-                    }
-                });
-
+                // the starter generates the icons and then writes the settings, browserconfig.xml and site.webmanifest
                 ajax_request("POST", "{$zContent->base_uri}", post_data, function() {
                     window.location.assign("#");
                     $("body").css("overflow", "auto");

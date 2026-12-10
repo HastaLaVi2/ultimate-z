@@ -29,7 +29,10 @@ function smarty_function_zBlock($params, Smarty_Internal_Template $template) {
         foreach ($holder->partials as $key => $partial) {
             $template->smarty->assign("_" . ($key + 1), $partial["content"]);
         }
-        $result = $result . $template->smarty->display("_holders/" . $holder->id . "/_holder.tpl");
+        // a holder without its code file shows nothing instead of breaking the whole page
+        if (is_file(__DIR__ . "/../../../../_holders/" . (int) $holder->id . "/_holder.tpl")) {
+            $result = $result . $template->smarty->display("_holders/" . $holder->id . "/_holder.tpl");
+        }
     }
 
     return $result;

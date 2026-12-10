@@ -181,6 +181,15 @@
                             </li>
                         </ul>
                     </li>
+
+                    <li class="top-0_5rem padTB-5">
+                        {* stand-alone page (no SPA): it still opens when the site itself is broken *}
+                        <a href="{$zContent->srcFull["_main"]}_admin/code/" target="_blank" rel="noopener"
+                            class="pad-13 rad-mid blockThis forceLink">
+                            <i class="fas fa-code"></i>
+                            <span class="padL-15">{zThis z="Code Editor"}</span>
+                        </a>
+                    </li>
                 {/if}
             </ul>
         </div>

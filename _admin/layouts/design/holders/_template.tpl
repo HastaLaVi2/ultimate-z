@@ -39,12 +39,13 @@
         <div class="top-20"></div>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="holderTable">
-            <table class="zTable" no_sort="2-3">
+            <table class="zTable" no_sort="2-4">
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>{zThis z="Name"}</th>
                         <th>{zThis z="Edit"}</th>
+                        <th>{zThis z="Code"}</th>
                         <th>{zThis z="Delete"}</th>
                     </tr>
                 </thead>
@@ -66,6 +67,12 @@
                             <td>
                                 <a href="#modalNewHolder" class="zButton holderClick zHov-zShadow5 primary sweet">
                                     {zThis z="Edit"}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{$zContent->srcFull["_main"]}_admin/code/?open=_holders/{$holder->id}/_holder.tpl" target="_blank" rel="noopener"
+                                    class="zButton forceLink zHov-zShadow5 primary sweet">
+                                    <i class="fas fa-code right-5"></i>{zThis z="Edit Code"}
                                 </a>
                             </td>
                             <td>
@@ -222,7 +229,7 @@
 
         {foreach from=$zTools->zToolsGetAllLangs(true) item=l}
             partials[{$l->id}].forEach(function(item, i) {
-                $("#partialType-"+(Number(i)+1)).change().val(item.type);
+                $("#partialType-"+(Number(i)+1)).val(item.type).change();
                 $("#partial_names{$l->id}-"+(Number(i)+1)).val(item.name);
 
                 if (item.multiple) {

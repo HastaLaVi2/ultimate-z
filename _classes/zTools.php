@@ -148,6 +148,26 @@ class zTools {
         }
     }
 
+    # templates with their names and code files, for the design page
+    public function zToolsGetTemplateList($id_lang = NULL) {
+        $result = array();
+        $query = zDB::get()->select("SELECT id_template FROM zTemplates ORDER BY id_template");
+
+        foreach ($query ?: array() as $row) {
+            $template = new zTemplate((int) $row["id_template"], (int) $id_lang);
+            $file = "_templates/" . (int) $row["id_template"] . "/_template.tpl";
+            $result[] = (object) array(
+                "id" => (int) $row["id_template"],
+                "name" => $template->name,
+                "blocks" => $template->blocks,
+                "file" => $file,
+                "exists" => is_file(__DIR__ . "/../" . $file),
+            );
+        }
+
+        return $result;
+    }
+
     # get ranks and their names from database
     public function zToolsGetRanks($id_lang = NULL, $id_rank = NULL) {
         $db = zDB::get();
@@ -416,85 +436,98 @@ class zTools {
         $db = zDB::get();
         $zThis = zThis::get();
 
-        if (!empty($data)) {
-            # getting the data first
-            $id_holder = $data["id_holder"];
-            $prepare = $data["id_lang"];
-            $partials = implode(";", $data["partial_types"]);
-            $multiple = array();
-
-            foreach ($data["partial_types"] as $key => $type) {
-                if (isset($data["multiple-".($key+1)])) {
-                    array_push($multiple, $type);
-                }
-            }
-
-            $multiple = implode(";", $multiple);
-
-            if (isset($id_holder) && $id_holder != "") {
-                $query .= "UPDATE `zHolders` SET `partials` = '$partials', `multiple` = '$multiple' WHERE id_holder = '$id_holder';";
-
-                foreach ($prepare as $id_lang) {
-                    $holder_name = $data["holder_name"][$id_lang];
-                    $names = implode(";", $data["partial_names"][$id_lang]);
-                    $options = array();
-
-                    foreach ($data["partial_types"] as $key => $type) {
-                        $opt = $data["options-" . ($key+1) . "-"][$id_lang];
-                        if (!empty(array_filter($opt))) {
-                            array_push($options, "[" . implode(";", $opt) . "]");
-                        }
-                    }
-
-                    $options = implode("", $options);
-                    $names = str_replace("'", "\'", $names);
-                    $options = str_replace("'", "\'", $options);
-
-                    $query .= "UPDATE `zHolders_tr` SET
-                        `value` = '$holder_name',
-                        `names` = '$names',
-                        `options` = '$options'
-                        WHERE id_holder = '$id_holder' AND id_lang = '$id_lang';";
-                }
-            } else {
-                $check_id_holder = $db->select("SELECT * FROM zHolders WHERE id_holder ORDER BY id_holder");
-                if (!empty($check_id_holder)) {
-                    foreach ($check_id_holder as $ch) {
-                        $check = $ch["id_holder"];
-                    }
-                }
-
-                $id_holder = $check + 1;
-                $query .= "INSERT INTO `zHolders` (id_holder, partials, multiple) VALUES ('$id_holder', '$partials', '$multiple');";
-
-                foreach ($prepare as $id_lang) {
-                    $holder_name = $data["holder_name"][$id_lang];
-                    $names = implode(";", $data["partial_names"][$id_lang]);
-                    $options = array();
-
-                    foreach ($data["partial_types"] as $key => $type) {
-                        $opt = $data["options-" . ($key+1) . "-"][$id_lang];
-                        if (!empty(array_filter($opt))) {
-                            array_push($options, "[" . implode(";", $opt) . "]");
-                        }
-                    }
-
-                    $options = implode("", $options);
-
-                    $query .= "INSERT INTO `zHolders_tr` (`id_holder`, `id_lang`, `value`, `names`, `options`)
-                            VALUES ('$id_holder', '$id_lang', '$holder_name', '$names', '$options');";
-                }
-            }
-
-            $result = $db->execute($query);
-
-            if ($result) {
-                return true;
-            } else {
-                throw new Exception($zThis->value("Cannot connect to database."));
-            }
-        } else {
+        $types = isset($data["partial_types"]) && is_array($data["partial_types"]) ? array_values($data["partial_types"]) : array();
+        $langs = isset($data["id_lang"]) && is_array($data["id_lang"]) ? $data["id_lang"] : array();
+        if (empty($types) || empty($langs)) {
             throw new Exception($zThis->value("The information is missing."));
+        }
+
+        $allowed = array("input", "text", "image", "images", "categorylist", "option", "link", "checklist", "feature", "featurelist", "no");
+        $multiple = array();
+        foreach ($types as $key => $type) {
+            if (!in_array($type, $allowed, true)) {
+                throw new Exception($zThis->value("The information is missing."));
+            }
+            if (isset($data["multiple-" . ($key + 1)])) {
+                $multiple[] = $type;
+            }
+        }
+
+        $conn = $db->conn;
+        $esc = function ($value) use ($conn) { return mysqli_real_escape_string($conn, (string) $value); };
+        $id_holder = isset($data["id_holder"]) ? trim((string) $data["id_holder"]) : "";
+        $isNew = $id_holder === "";
+
+        if (!$isNew && !ctype_digit($id_holder)) {
+            throw new Exception($zThis->value("The information is missing."));
+        }
+
+        // one statement at a time, in a transaction: every failure is reported, nothing is half saved
+        mysqli_query($conn, "SET NAMES utf8mb4");
+        mysqli_begin_transaction($conn);
+        try {
+            if ($isNew) {
+                $max = mysqli_fetch_row(mysqli_query($conn, "SELECT COALESCE(MAX(id_holder), 0) FROM zHolders FOR UPDATE"));
+                $id_holder = (string) ((int) $max[0] + 1);
+                $ok = mysqli_query($conn, "INSERT INTO `zHolders` (id_holder, partials, multiple) VALUES ("
+                    . (int) $id_holder . ", '" . $esc(implode(";", $types)) . "', '" . $esc(implode(";", $multiple)) . "')");
+            } else {
+                $ok = mysqli_query($conn, "UPDATE `zHolders` SET partials = '" . $esc(implode(";", $types)) . "', multiple = '"
+                    . $esc(implode(";", $multiple)) . "' WHERE id_holder = " . (int) $id_holder);
+            }
+            if (!$ok) {
+                throw new Exception(mysqli_error($conn));
+            }
+
+            foreach ($langs as $id_lang) {
+                $id_lang = (int) $id_lang;
+                $holder_name = isset($data["holder_name"][$id_lang]) ? (string) $data["holder_name"][$id_lang] : "";
+                $names = isset($data["partial_names"][$id_lang]) && is_array($data["partial_names"][$id_lang]) ? $data["partial_names"][$id_lang] : array();
+                $options = "";
+
+                foreach ($types as $key => $type) {
+                    $opt = isset($data["options-" . ($key + 1) . "-"][$id_lang]) && is_array($data["options-" . ($key + 1) . "-"][$id_lang])
+                        ? $data["options-" . ($key + 1) . "-"][$id_lang] : array();
+                    if (!empty(array_filter($opt, "strlen"))) {
+                        $options .= "[" . implode(";", $opt) . "]";
+                    }
+                }
+
+                $values = "`value` = '" . $esc($holder_name) . "', `names` = '" . $esc(implode(";", $names)) . "', `options` = '" . $esc($options) . "'";
+                $exists = mysqli_query($conn, "SELECT 1 FROM zHolders_tr WHERE id_holder = " . (int) $id_holder . " AND id_lang = " . $id_lang);
+                // a language added after the holder was created gets its row here
+                $ok = $exists && mysqli_num_rows($exists)
+                    ? mysqli_query($conn, "UPDATE `zHolders_tr` SET " . $values . " WHERE id_holder = " . (int) $id_holder . " AND id_lang = " . $id_lang)
+                    : mysqli_query($conn, "INSERT INTO `zHolders_tr` SET id_holder = " . (int) $id_holder . ", id_lang = " . $id_lang . ", " . $values);
+                if (!$ok) {
+                    throw new Exception(mysqli_error($conn));
+                }
+            }
+
+            mysqli_commit($conn);
+        } catch (Exception $e) {
+            mysqli_rollback($conn);
+            throw new Exception($zThis->value("Cannot connect to database.") . " " . $e->getMessage());
+        }
+
+        // a new holder needs its code file, or every page that shows it fails
+        self::zToolsHolderFile((int) $id_holder);
+
+        return true;
+    }
+
+    # creates "_holders/<id>/_holder.tpl" (and index.php) when it is missing
+    public static function zToolsHolderFile($id_holder) {
+        $dir = __DIR__ . "/../_holders/" . (int) $id_holder;
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0755, true);
+        }
+        if (!is_file($dir . "/index.php")) {
+            @file_put_contents($dir . "/index.php", "<?php\nheader(\"Location: ../../\");\nexit;\n");
+        }
+        if (!is_file($dir . "/_holder.tpl")) {
+            @file_put_contents($dir . "/_holder.tpl", "{* holder " . (int) $id_holder . ": write its HTML here (admin > design > holders > edit code) *}\n"
+                . "<div class=\"zHolder-" . (int) $id_holder . "\"></div>\n");
         }
     }
 

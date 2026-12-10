@@ -1,6 +1,12 @@
 # site-specific secrets: copy _config/z.sample.php to _config/z.php
 _config/z.php
 
+# code editor: password hash, login attempts and file versions
+_config/editor.php
+_config/editor-attempts.php
+_config/editor-backups/
+_config/editor-factory/
+
 # runtime caches
 _templates/cache/*.php
 _scripts/smarty/cache/*.php

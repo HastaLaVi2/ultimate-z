@@ -14,6 +14,14 @@
  *
  */
 
+// only logged-in admins may upload
+include __DIR__ . "/../_classes/zGate.php";
+zGate::admin();
+
+if (isset($_POST["zPage"]) && !preg_match('/^[A-Za-z0-9_-]{1,64}$/', (string) $_POST["zPage"])) {
+    zGate::deny(400);
+}
+
 if (isset($_POST["zPage"])) {
     $target_dir = "uploads/" . $_POST["zPage"] . "/";
 } else {
@@ -22,15 +30,10 @@ if (isset($_POST["zPage"])) {
 
 $allowed_formats = array("jpg", "bmp", "xbm", "wbmp", "webp", "png", "jpeg", "gif", "mp4", "m4v");
 
-$target_file = $target_dir . htmlspecialchars(basename($_FILES["fileToUpload"]["name"]));
+$target_file = $target_dir . preg_replace('/[^A-Za-z0-9._-]+/', "_", basename((string) $_FILES["fileToUpload"]["name"]));
 $uploadOk = 1;
 $imageFileType = pathinfo($target_file,PATHINFO_EXTENSION);
-if (isset($_POST["langcode"])) {
-    $pathForThis = "../_config/_" . $_POST["langcode"] . ".php";
-    if(!file_exists($pathForThis))$pathForThis="../_config/_en.php";
-} else {
-    $pathForThis = "../_config/_en.php";
-}
+$pathForThis = zGate::langFile(__DIR__ . "/..", isset($_POST["langcode"]) ? $_POST["langcode"] : "en");
 include($pathForThis);
 
 // check if the folder exists
@@ -84,12 +87,12 @@ if (strtolower($imageFileType) == "jpg" || strtolower($imageFileType) == "png" |
 }
 
 // Allow certain file formats
-if (!isset($_POST["filepond"])) {
-    if (!in_array(strtolower($imageFileType), $allowed_formats)) {
-        $error = $lang["Sorry, only JPG, JPEG, PNG, GIF, MP4 & M4V files are allowed."];
-        $uploadOk = 0;
-    }
+// file types are checked for every upload (filepond too)
+if (!in_array(strtolower($imageFileType), $allowed_formats)) {
+    $error = $lang["Sorry, only JPG, JPEG, PNG, GIF, MP4 & M4V files are allowed."];
+    $uploadOk = 0;
 }
+
 
 // copied from: https://stackoverflow.com/questions/26314508/convert-jpg-to-webp-using-imagewebp
 function webpConvert2($file, $type, $compression_quality = 80) {
