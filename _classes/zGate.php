@@ -22,6 +22,7 @@
         include __DIR__ . "/../_classes/zGate.php";
         zGate::admin();            // ranks 1 and 2
         zGate::admin(array("1"));  // only rank 1
+        zGate::isAdmin(array("1"));  // true / false, does not stop the script
 
     zGate::path($base, $relative) keeps file names inside a folder.
 */
@@ -36,23 +37,51 @@ class zGate {
         exit("Forbidden");
     }
 
+    // stops the script unless an admin with one of these ranks is logged in to the panel
     public static function admin(array $ranks = array("1", "2")) {
+        $status = self::check($ranks);
+        if ($status !== 200) {
+            self::deny($status);
+        }
+    }
+
+    // true if an admin with one of these ranks is logged in to the panel; never stops the script
+    public static function isAdmin(array $ranks = array("1", "2")) {
+        return self::check($ranks) === 200;
+    }
+
+    // 200 = allowed, 403 = not logged in / wrong rank, 503 = no database
+    private static function check(array $ranks) {
+        $started = false;
         if (session_status() == PHP_SESSION_NONE) {
+            // the panel's session (default session name), opened only to read it
+            if (!isset($_COOKIE[session_name()])) {
+                return 403;
+            }
             session_start();
+            $started = true;
+        }
+        $session = $_SESSION;
+        if ($started || session_status() == PHP_SESSION_ACTIVE) {
+            // the callers do not need the session any more: release its lock
+            session_write_close();
         }
 
         $root = dirname(__DIR__);
         if (!defined("HOST")) {
+            if (!is_file($root . "/_config/z.php")) {
+                return 503;
+            }
             include $root . "/_config/z.php";
         }
         if (!defined("CONNECTION") || !CONNECTION || (defined("SETUP") && !SETUP)) {
-            self::deny();
+            return 403;
         }
 
         mysqli_report(MYSQLI_REPORT_OFF);
         $db = @mysqli_connect(HOST, USER, PASS, DABASE);
         if (!$db) {
-            self::deny(503);
+            return 503;
         }
 
         $key = "";
@@ -61,26 +90,26 @@ class zGate {
             $key = (string) $row["cookie_key"];
         }
 
-        $user = isset($_SESSION["zUser-" . $key]) ? $_SESSION["zUser-" . $key] : null;
-        if ($key === "" || empty($_SESSION["zLogged-" . $key]) || !is_array($user) || !isset($user["id_user"])) {
-            self::deny();
+        $user = isset($session["zUser-" . $key]) ? $session["zUser-" . $key] : null;
+        if ($key === "" || empty($session["zLogged-" . $key]) || !is_array($user) || !isset($user["id_user"])) {
+            mysqli_close($db);
+            return 403;
         }
 
+        $rank = null;
+        $found = false;
         $stmt = mysqli_prepare($db, "SELECT id_rank FROM zUsers WHERE id_user = ?");
-        $id = (int) $user["id_user"];
-        mysqli_stmt_bind_param($stmt, "i", $id);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_bind_result($stmt, $rank);
-        $found = mysqli_stmt_fetch($stmt);
-        mysqli_stmt_close($stmt);
+        if ($stmt) {
+            $id = (int) $user["id_user"];
+            mysqli_stmt_bind_param($stmt, "i", $id);
+            mysqli_stmt_execute($stmt);
+            mysqli_stmt_bind_result($stmt, $rank);
+            $found = mysqli_stmt_fetch($stmt);
+            mysqli_stmt_close($stmt);
+        }
         mysqli_close($db);
 
-        if (!$found || !in_array((string) $rank, $ranks, true)) {
-            self::deny();
-        }
-
-        // the scripts below do not need the session any more: release its lock
-        session_write_close();
+        return $found && in_array((string) $rank, $ranks, true) ? 200 : 403;
     }
 
     // "$base/$relative" if it stays inside $base (no "..", no absolute paths), else null

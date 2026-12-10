@@ -66,7 +66,26 @@ header("Referrer-Policy: no-referrer");
 header("Cache-Control: no-store");
 
 $https = (!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off") || (isset($_SERVER["SERVER_PORT"]) && $_SERVER["SERVER_PORT"] == 443);
+// logged in to the admin panel as an administrator (rank 1)? Then no separate password is needed.
+// The check is skipped quietly when the site itself is broken (missing or broken files, no database):
+// then the editor password still works.
+$panelAdmin = false;
+$zeGate = ZE_ROOT . DIRECTORY_SEPARATOR . "_classes" . DIRECTORY_SEPARATOR . "zGate.php";
+if (is_file($zeGate)) {
+    try {
+        include_once $zeGate;
+        $panelAdmin = class_exists("zGate") && zGate::isAdmin(array("1"));
+    } catch (Throwable $e) {
+        $panelAdmin = false;
+    }
+}
+
+$panelSessionWasOpened = session_id() !== "";
 session_name("zEditor");
+if ($panelSessionWasOpened) {
+    // the panel session was opened (and closed) above: continue with the editor's own session id
+    session_id(isset($_COOKIE["zEditor"]) && preg_match('/^[A-Za-z0-9,-]{20,256}$/', $_COOKIE["zEditor"]) ? $_COOKIE["zEditor"] : session_create_id());
+}
 session_set_cookie_params(array("lifetime" => 0, "path" => "/", "secure" => $https, "httponly" => true, "samesite" => "Strict"));
 session_start();
 
@@ -412,6 +431,21 @@ function ze_write($abs, $content) {
     return true;
 }
 
+/* ---------- panel login ---------- */
+
+if ($panelAdmin && empty($_SESSION["ze_ok"])) {
+    session_regenerate_id(true);
+    $_SESSION = array("ze_ok" => true, "ze_seen" => time(), "ze_panel" => true);
+    ze_csrf();
+    ze_factory_ensure();
+} elseif ($panelAdmin) {
+    // the panel session is still alive: the editor does not time out on its own
+    $_SESSION["ze_seen"] = time();
+} elseif (!$panelAdmin && !empty($_SESSION["ze_panel"])) {
+    // logged out of the panel: the editor session that came from it ends too
+    $_SESSION = array();
+}
+
 /* ---------- requests ---------- */
 
 $action = isset($_POST["action"]) ? (string) $_POST["action"] : "";
@@ -454,7 +488,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $action === "hash") {
     exit;
 } elseif ($_SERVER["REQUEST_METHOD"] === "POST" && $action !== "") {
     // editor API
-    if ($zeHash === "" || !ze_logged_in()) {
+    if (!ze_logged_in()) {
         ze_json(array("ok" => false, "error" => "Session expired. Log in again.", "login" => true), 401);
     }
     ze_check_csrf();
@@ -607,7 +641,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $action === "hash") {
     ze_json(array("ok" => false, "error" => "Unknown action."), 400);
 }
 
-$loggedIn = $zeHash !== "" && ze_logged_in();
+$loggedIn = ze_logged_in();
 $csrf = $loggedIn ? ze_csrf() : "";
 $self = htmlspecialchars(strtok($_SERVER["REQUEST_URI"], "?"), ENT_QUOTES);
 $cm = "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16";
@@ -673,7 +707,7 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
 <?php endif; ?>
 </head>
 <body>
-<?php if ($zeHash === ""): ?>
+<?php if (!$loggedIn && $zeHash === ""): ?>
     <div class="login">
         <h1>Code editor is not set up</h1>
         <p>Create a password hash below, then put it in <code>_config/editor.php</code>
@@ -718,7 +752,7 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
 <?php elseif (!$loggedIn): ?>
     <div class="login">
         <h1>Code editor</h1>
-        <p>This page works even when the site is broken. Every save keeps the previous version.</p>
+        <p>Administrators logged in to the admin panel are let in automatically. When the site is broken, log in with the editor password. Every save keeps the previous version.</p>
         <?php if ($loginError): ?><div class="err"><?= htmlspecialchars($loginError) ?></div><?php endif; ?>
         <form method="post" autocomplete="off">
             <input type="hidden" name="action" value="login">

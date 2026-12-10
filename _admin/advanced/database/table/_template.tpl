@@ -148,9 +148,9 @@
             });
         }
 
-        $("#zdbGrid").off("click").on("click", ".zdbEdit", function() {
+        $("#zdbGrid").off("click.zdbRow").on("click.zdbRow", ".zdbEdit", function() {
             dialog(state.rows[$(this).attr("data-i")]);
-        }).on("click", ".zdbDel", function() {
+        }).on("click.zdbRow", ".zdbDel", function() {
             var row = state.rows[$(this).attr("data-i")];
             if (!confirm(t.confirmDelete)) { return; }
             var payload = { "do": "delete" };
