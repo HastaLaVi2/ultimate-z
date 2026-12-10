@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -13,7 +14,6 @@
  * to license@theultimatez.com so we can send you a copy immediately.
  *
  */
-
 if (strpos("$_SERVER[REQUEST_URI]", "zPage.php") !== false) {
     header("location: index.php");
 }
@@ -21,6 +21,7 @@ if (strpos("$_SERVER[REQUEST_URI]", "zPage.php") !== false) {
 class zPage {
     # id of the zPage.
     public $id;
+    public $language;
 
     # name of the zPage in the given zLanguage.
     public $name;
@@ -43,41 +44,63 @@ class zPage {
     # is this zPage a subpage?
     # DEFAULT: false
     public $isSubpage;
+
     # if so, which zPage that this zPage belongs to.
     public $subpageOf;
 
     # is this zPage accessible?
     public $status;
 
+    # the sort order of the zPage.
+    public $sort;
+
+    # creation date of the zPage.
+    public $creation;
+
     # is this zPage a product?
     public $is_product;
 
+    # is this zPage contains a product-list content?
+    public $is_all;
+    public $all_options;
+
     # construct the object.
-    public function __construct($id_page = NULL, $id_lang = NULL) {
+    public function __construct($id_page = NULL, $id_lang = 1) {
         $db = zDB::get();
+        $z = new z(1);
 
         $this->id = $id_page;
+
+        $this->language = new zLanguage($id_lang);
+        $id_lang = $this->language->id;
 
         # get the name.
         $query_tr = $db->select("SELECT * FROM zPages_tr WHERE id_page = '$this->id' AND id_lang = '$id_lang'");
         if (!empty($query_tr)) {
             $this->name = $query_tr[0]["value"];
             $this->meta = $query_tr[0]["meta"];
-        } else {
-            $query_tr = $db->select("SELECT * FROM zPages_tr WHERE id_page = '$this->id' AND id_lang = '1'");
-            $this->name = $query_tr[0]["value"];
-            $this->meta = $query_tr[0]["meta"];
+        }
+
+        if ($this->id == 20 || $this->id == 24 || $this->id == 25 || $this->id == 30 || $this->id == 32) {
+            $exploded = explode(";", $this->name);
+            $this->name = $z->eCommerce_type == "reservation" ? $exploded[1] : $exploded[0];
         }
 
         # get template id.
-		$query = $db->select("SELECT * FROM zPages WHERE id_page = '$this->id'");
-        if($query[0])$this->id_template=$query[0]["id_template"];
+        $query = $db->select("SELECT * FROM zPages WHERE id_page = '$this->id'");
 
-        if($query[0])$this->url=$query[0]["url"];
-        if($query[0])$this->area=$query[0]["area"];
-        if($query[0])$this->subpageOf=$query[0]["subpage"];
-        if($query[0])$this->status=$query[0]["status"];
-        if($query[0])$this->is_product=$query[0]["is_product"];
+        if (!empty($query) && $query[0]) {
+            $this->id_template = $query[0]["id_template"];
+            $this->url = $query[0]["url"];
+            $this->area = $query[0]["area"];
+            $this->subpageOf = $query[0]["subpage"];
+            $this->status = $query[0]["status"];
+            $this->sort = $query[0]["sort"];
+            $this->creation = $query[0]["creation_date"];
+            $this->is_product = $query[0]["is_product"];
+            $this->is_all = $query[0]["is_all"];
+            $this->all_options = $query[0]["all_options"] ? json_decode($query[0]["all_options"], true) : null;
+        }
 
         if ($this->subpageOf > 0) {
             $this->isSubpage = true;
@@ -89,13 +112,31 @@ class zPage {
     }
 
     /*
+        what does it do   : get the parent page of the current zPage.
+        returns           : PHP OBJECT
+    */
+    public function zPageGetParent($id_lang = NULL) {
+        $db = zDB::get();
+        $subpageOf = $this->subpageOf;
+
+        $value = NULL;
+        $id_lang = $id_lang ? $id_lang : $this->language->id;
+        
+        if ($subpageOf) {
+            $value = new zPage($subpageOf, $id_lang);
+        }
+
+        return $value;
+    }
+
+    /*
         used on files     : {
             "__start.php"
         }
         what does it do   : returns the directory for the zTemplate of the zPage in question.
         returns           : STRING
     */
-    public function zPageGetTemplateDir($slash = NULL) {
+    public function zPageGetTemplateDir($slash = NULL, $z = NULL) {
         $tree = $this->zPageGetTree();
         $finalDir = "";
 
@@ -105,7 +146,11 @@ class zPage {
                 $finalDir .= $dir . "/";
             }
         } else {
-            $finalDir .= "_templates/" . $this->id_template . "/";
+            if ($this->id < 1000 && isset($z)) {
+                $finalDir .= "_templates/" . $z->main_template . $this->url . "/";
+            } else {
+                $finalDir .= "_templates/" . $this->id_template . "/";
+            }
         }
 
         return $finalDir;
@@ -151,16 +196,16 @@ class zPage {
     public function zPageGetHolder($id_lang = NULL, $id_holder = NULL, $id_block = NULL, $order = NULL) {
         $db = zDB::get();
 
-        if (!$id_lang) {
-            $id_lang = 1;
-        }
+        $id_lang = $id_lang ? $id_lang : $this->language->id;
         $zHolder = "";
 
         if ($id_holder && $order && $id_block) {
             $zHolder = new zHolder($id_holder, $id_lang, $this->id, $id_block, $order);
-        } else if ($id_holder) {
-            $zHolder = new zHolder($id_holder, $id_lang, $this->id);
         }
+        else
+            if ($id_holder) {
+                $zHolder = new zHolder($id_holder, $id_lang, $this->id);
+            }
 
         return $zHolder;
     }
@@ -175,9 +220,7 @@ class zPage {
     public function zPageGetHolders($id_lang = NULL, $id_block = NULL) {
         $db = zDB::get();
 
-        if (!$id_lang) {
-            $id_lang = 1;
-        }
+        $id_lang = $id_lang ? $id_lang : $this->language->id;
 
         if (isset($id_block)) {
             $query = $db->select("SELECT * FROM zPagesHolders WHERE id_page = '$this->id' AND id_block = '$id_block' ORDER BY `order`");
@@ -228,6 +271,7 @@ class zPage {
     public function zPageGetCategories($id_lang = NULL) {
         $db = zDB::get();
 
+        $id_lang = $id_lang ? $id_lang : $this->language->id;
         $total = $db->select("SELECT * FROM zPagesCategories WHERE id_page = '$this->id'");
 
         $value = array();
@@ -254,7 +298,8 @@ class zPage {
     public function zPageGetSubpages($id_lang = NULL) {
         $db = zDB::get();
 
-        $total = $db->select("SELECT * FROM zPages WHERE subpage = '$this->id' ORDER BY id_page");
+        $id_lang = $id_lang ? $id_lang : $this->language->id;
+        $total = $db->select("SELECT * FROM zPages WHERE subpage = '$this->id' ORDER BY `sort`");
 
         $value = array();
 
@@ -266,6 +311,195 @@ class zPage {
         }
 
         return $value;
+    }
+
+    /*
+        used on files     : {
+        }
+        what does it do   : get the features that belongs to the current zPage.
+        returns           : PHP ARRAY
+    */
+    public function zPageGetFeatures($id_lang = NULL) {
+        $db = zDB::get();
+
+        $id_page = $this->id;
+        $id_lang = $id_lang ? $id_lang : $this->language->id;
+        $total = $db->select("SELECT * FROM zProductFeatures WHERE id_page = '$id_page'");
+
+        $value = array();
+
+        if (!empty($total)) {
+            foreach ($total as $i) {
+                $zFeature = new zFeature($i["id_feature"], $id_lang, $id_page);
+                array_push($value, $zFeature);
+            }            
+            usort($value, function($a, $b) {
+                return $a->sort <=> $b->sort;
+            });
+        }
+
+        return $value;
+    }
+
+    /*
+        used on files     : {
+        }
+        what does it do   : get a feature from its id that belongs to the current zPage.
+        returns           : PHP OBJECT
+    */
+    public function zPageGetFeature($id_lang = NULL, $id_feature = NULL) {
+        $db = zDB::get();
+
+        $id_page = $this->id;
+        $id_lang = $id_lang ? $id_lang : $this->language->id;
+        $total = $db->select("SELECT * FROM zProductFeatures WHERE id_page = '$id_page' AND id_feature = '$id_feature'");
+
+        $value = array();
+
+        $zFeature = NULL;
+        if (!empty($total)) {
+            $zFeature = new zFeature($id_feature, $id_lang, $id_page);
+        }
+
+        return $zFeature;
+    }
+
+    /*
+        used on files     : {
+        }
+        what does it do   : get the orders that belongs to the current zPage.
+        returns           : PHP ARRAY
+    */
+    public function zPageGetOrders($onlyAvailable = NULL, $id_lang = NULL) {
+        $db = zDB::get();
+
+        $id_page = $this->id;
+        $id_lang = $id_lang ? $id_lang : $this->language->id;
+        $total = $db->select("SELECT * FROM zOrders WHERE id_page = '$id_page'");
+
+        $orders = array();
+
+        if (!empty($total)) {
+            foreach ($total as $o) {
+                $id_order = $o["id_order"];
+                $order = new zOrder($id_order, $id_lang);
+
+                if (isset($onlyAvailable)) {
+                    if ($onlyAvailable == true && $order->zOrderGetStatus()->available) {
+                        array_push($orders, $order);
+                    } else if ($onlyAvailable == false && !$order->zOrderGetStatus()->available) {
+                        array_push($orders, $order);
+                    }
+                } else {
+                    array_push($orders, $order);
+                }
+            }
+        }
+
+        return $orders;
+    }
+
+    public function zPageGetVaritionFromData($data = NULL, $id_feature = NULL) {
+        $variations = $this->zPageGetVariations();
+        $z = new z(1);
+
+        $variation = null;
+        if (!empty($variations)) {
+            foreach ($variations as $var) {
+                $features = $var->zPageGetVariationFeatures();
+    
+                foreach ($features as $f) {
+                    if ($f->type == "daterange") {
+                        $date_range = $this->dateRange($f->data[0], $f->data[1], "+1 day", $z->eCommerce_date_format_php);
+
+                        if (in_array($data, $date_range)) {
+                            $variation = $var;
+                        }
+                    } else {
+                        if ($data == $f->data) {
+                            $variation = $var;
+                        }
+                    }
+                }
+            }
+        }
+
+        return $variation;
+    }
+
+    public function zPageGetVariations() {
+        $db = zDB::get();
+
+        $features = $this->zPageGetFeatures();
+        $store_data = array();
+        $store_id = array();
+
+        //$variation = new zVariation($key, $f->id);
+        foreach ($features as $f) {
+            if ($f->multiple) {
+                $newData = array();
+
+                if ($f->type == "daterange") {
+                    $dates = array();
+                    $state = "odd";
+
+                    foreach ($f->data as $k => $v) {
+                        if ($state == "odd") {
+                            array_push($dates, array($v, $f->data[$k+1]));
+                        }
+                        $state = ($state == "even" ? "odd" : "even");
+                    }
+                }
+                array_push($store_id, $f->id);
+                array_push($store_data, $f->type == "daterange" ? $dates : $f->data);
+            }
+        }
+        
+        $multiple = [];
+        if (!empty($store_data)) {
+            for ($i = 0; $i < count($store_data[0]); $i++) {
+                $now = [];
+                $now["id_variation"] = $i+1;
+
+                foreach ($store_data as $k => $v) {
+                    $fet = [];
+                    $fet["id_feature"] = $store_id[$k];
+                    $fet["data"] = $store_data[$k][$i];
+                    $now[] = $fet;
+                }
+
+                $multiple[] = $now;
+            }
+        }
+
+        $variants = [];
+        foreach ($multiple as $var) {
+            $variant = new zPageVariation($this->id, $this->language->id, $var);
+            array_push($variants, $variant);
+        }
+
+        return $variants;
+    }
+
+    public function zPageGetFeatureByDaterange($id_lang = 1, $id_feature_date = NULL, $id_feature = NULL, $currency = NULL) {
+        $z = new z(1);
+        $result = array();
+
+        $variations = $this->zPageGetVariations();
+
+        if (!empty($variations)) {
+            foreach ($variations as $var) {
+                $date = $var->zPageGetVariationFeature($id_feature_date);
+                $date_range = $this->dateRange($date->data[0], $date->data[1], "+1 day", $z->eCommerce_date_format_php);
+                $feature = $var->zPageGetVariationFeature($id_feature);
+                
+                foreach ($date_range as $item) {
+                    $result[$item] = $currency ? $feature->dataWithCurrency : $feature->data;
+                }
+            }
+        }
+
+        return $result;
     }
 
     #
@@ -292,4 +526,17 @@ class zPage {
 
         return $result;
     }
- }
+
+    private function dateRange($first, $last, $step = "+1 day", $format = "m/d/Y") {
+        $dates = [];
+        $current = strtotime($first);
+        $last = strtotime($last);
+    
+        while ($current <= $last) {
+            $dates[] = date($format, $current);
+            $current = strtotime($step, $current);
+        }
+    
+        return $dates;
+    }
+}

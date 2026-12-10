@@ -13,7 +13,7 @@
  *
  *}
 
-<div class="whiteBack rad-15 pad-20">
+<div class="whiteBack rad-big pad-20">
     <div class="font0 padB-20">
         <div class="width-70">
             <img src="{$zContent->srcFull["images"]}/user/profile/{$zUser->id_picture}.jpg" class="widthAll rad-half">
@@ -25,7 +25,7 @@
     </div>
 
     <a href="{$zContent->srcFull["_main"]}_admin/logout/" class="forceLink weight-400">
-        <div class="back5 zHov-back2 animation font-16 centerText whiteText bottom--20 left--20 right--20 pad-8 rad-c3-15 rad-c4-15 zShadow5">
+        <div class="back5 zHov-back2 animation font-16 centerText whiteText bottom--20 left--20 right--20 pad-8 rad-c3-big rad-c4-big zShadow5">
             <i class="fas fa-sign-out-alt"></i>
             {zThis z="Log out"}
         </div>

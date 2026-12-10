@@ -14,5 +14,5 @@
  *
  */
 
-header("Location: ../../");
+header("Location: ../../../");
 exit;

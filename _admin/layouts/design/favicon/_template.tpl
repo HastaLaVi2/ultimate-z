@@ -22,13 +22,13 @@
 {assign var=desktopDiffer_size value="100"}
 {assign var=iosType value="differ"}
 {assign var=iosDiffer_bg value="#ffffff"}
-{assign var=iosDiffer_size value="100"}
-{assign var=androidType value="same"}
+{assign var=iosDiffer_size value="80"}
+{assign var=androidType value="differ"}
 {assign var=androidDiffer_bg value="#ffffff"}
-{assign var=androidDiffer_size value="100"}
+{assign var=androidDiffer_size value="70"}
 {assign var=winType value="white"}
-{assign var=winDiffer_bg value="#99154e"}
-{assign var=macDiffer_bg value="#99154e"}
+{assign var=winDiffer_bg value="#35512f"}
+{assign var=macDiffer_bg value="#35512f"}
 <!-- variables end -->
 
 {block name="zTop" append}
@@ -55,6 +55,8 @@
                 <input type="file" class="filepond">
             </div>
             <form id="zPage-favicon-form" class="zForm favSettings displayNone" method="POST" role="form" action="">
+                <input name="z" type="hidden" value="{$z->name}">
+                <input name="pathToHere" type="hidden" value="{ltrim(ltrim(ltrim($zContent->current, "https://"), "http://"), "{$zContent->srcFull["_main"]}")}">
                 <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR padB-15"></div>
                 {$zTools->zToolsFormWarning($success, $error)}
                 <!-- DESKTOP -->
@@ -102,7 +104,7 @@
                             <div class="desktopIcon inLine hideRest verMid font-0 width-18 height-18 centerText index-10">
                                 <img src="{$zContent->srcFull["favicon"]}/favicon.png" class="widthAll hollyMid">
                             </div>
-                            {$zContent->srcFull["_main"]|@ltrim:"https://"|@ltrim:"http://"}
+                            {ltrim(ltrim($zContent->srcFull["_main"], "https://"), "http://")}
                         </div>
                         <div class="text5 boldText">{$z->name}</div>
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce ut iaculis ante. Nullam tempor laoreet orci, id efficitur augue interdum convallis. Maecenas...
@@ -291,7 +293,7 @@
                         <img src="{$zContent->srcFull["media"]}/user/macos3.png" class="widthAll rad-5 back-black">
                         <div class="floatingSpace">
                             <div class="macIcon verMid font-0 top-7 left-74 width-73 rad-8 height-36 centerText index-10" style="background:#2d89ef;">
-                                <div class="width-20 height-20 hollyMid horMid" style="-webkit-mask-image:url({$zContent->srcFull["favicon"]}/favicon.png);mask-image:url({$zContent->srcFull["favicon"]}/favicon.png);mask-mode:alpha;-webkit-mask-mode:alpha;-webkit-mask-size:20px;mask-size:30px;background:white;"></div>
+                                <div class="width-20 height-20 hollyMid horMid" style="-webkit-mask-image:url({$zContent->srcFull["favicon"]}/favicon.png);mask-image:url({$zContent->srcFull["favicon"]}/favicon.png);mask-mode:alpha;-webkit-mask-mode:alpha;-webkit-mask-size:20px;mask-size:20px;background:white;"></div>
                             </div>
                         </div>
                     </div>
@@ -304,6 +306,7 @@
                         <input type="text" class="pad-10 top-0 bottom-0 minW-150" value="{$macDiffer_bg}" name="macDiffer_bg">
                     </div>
                 </div>
+                <div class="font-16 rightText">(RealFaviconGenerator.net)</div>
                 <!-- macOS SAFARI -->
                 <button class="zButton primary widthAll zShadow top-20">{zThis z="Create"}</button>
             </form>
@@ -324,23 +327,6 @@
 {/block}
 
 {block name="zBottom" append}
-    <div class="winSet displayNone">
-        <div class="winIcon inLine colTop hideRest font-0 centerText width-70 height-70" size="70">
-            <img src="{$zContent->srcFull["favicon"]}/favicon.png" class="hollyMid" style="width:70%;{if $winType == "white"}-webkit-filter: brightness(0) invert(1);filter: brightness(0) invert(1);{/if}">
-        </div>
-        <div class="winIcon inLine colTop hideRest font-0 centerText width-144 height-144" size="144">
-            <img src="{$zContent->srcFull["favicon"]}/favicon.png" class="hollyMid" style="height:100%;{if $winType == "white"}-webkit-filter: brightness(0) invert(1);filter: brightness(0) invert(1);{/if}">
-        </div>
-        <div class="winIcon inLine colTop hideRest font-0 centerText width-150 height-150" size="150">
-            <img src="{$zContent->srcFull["favicon"]}/favicon.png" class="hollyMid padT-25 padB-50" style="height:100%;{if $winType == "white"}-webkit-filter: brightness(0) invert(1);filter: brightness(0) invert(1);{/if}">
-        </div>
-        <div class="winIcon inLine colTop hideRest font-0 centerText width-310 height-310" size="310">
-            <img src="{$zContent->srcFull["favicon"]}/favicon.png" class="hollyMid padT-70 padB-95" style="height:100%;{if $winType == "white"}-webkit-filter: brightness(0) invert(1);filter: brightness(0) invert(1);{/if}">
-        </div>
-        <div class="winIcon inLine colTop hideRest font-0 centerText width-310 height-150" size="310x150">
-            <img src="{$zContent->srcFull["favicon"]}/favicon.png" class="hollyMid padT-28 padB-52" style="height:100%;{if $winType == "white"}-webkit-filter: brightness(0) invert(1);filter: brightness(0) invert(1);{/if}">
-        </div>
-    </div>
     <!-- filepond plugins -->
     <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-file-validate-size.js"></script>
     <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-file-validate-type.js"></script>
@@ -557,7 +543,7 @@
             var data = new FormData();
             data.set("langcode", "{$zContent->language->iso_code}");
             data.set("filename", name);
-            data.set("pathToHere", '{$zContent->current|@ltrim:"https://"|@ltrim:"http://"|@ltrim:{$zContent->srcFull["_main"]}}');
+            data.set("pathToHere", '{ltrim(ltrim(ltrim($zContent->current, "https://"), "http://"), "{$zContent->srcFull["_main"]}")}');
             // send the file to server
             data.append("fileToUpload", image);
             $.ajax({
@@ -576,141 +562,8 @@
                 error: function(data) {
                     // if upload gives an error,
                     // woke the modalForUpload
-                    $("#modalForUpload").find(".zInside").text(data.responseText);
-                    window.location.assign("#modalForUpload");
-                }
-            });
-        }
-
-        // catch hidden images to favicon folder
-        function dataURLtoFile(dataurl, filename) {
-           var arr = dataurl.split(','),
-               mime = arr[0].match(/:(.*?);/)[1],
-               bstr = atob(arr[1]),
-               n = bstr.length,
-               u8arr = new Uint8Array(n);
-
-           while (n--) {
-               u8arr[n] = bstr.charCodeAt(n);
-           }
-           return new File([u8arr], filename, {
-               type:mime});
-        }
-
-        function uploadForWin(size) {
-            if (typeof(size) == "object") {
-                swidth = size[0];
-                sheight = size[1];
-            } else {
-                swidth = size;
-                sheight = size;
-            }
-            let filename = "mstile-" + swidth + "x" + sheight;
-
-            ImageTracer.imageToSVG(
-                "{$zContent->srcFull["favicon"]}/"+filename+".png", /* input filename / URL */
-                function(svgstr){
-                    var black = svgstr.replaceAll(/rgb\(([^)]+)\)/gi, "white");
-                    var blackF = new File([black], filename+".svg", {
-                        type: "image/svg+xml",
-                    });
-                    uploadImage(blackF, filename);
-                } /* callback function to run on SVG string result */
-            );
-
-            setTimeout(function (){
-                $.get("{$zContent->srcFull["favicon"]}/"+filename+".svg", function(data) {
-                    var svgString = new XMLSerializer().serializeToString(data.documentElement);
-
-                    var canvas = document.createElement("canvas");
-                    var ctx = canvas.getContext("2d");
-                    var img = new Image();
-                    var svg = new Blob([svgString], { type: "image/svg+xml;charset=utf-8"});
-                    img.onload = function() {
-                        canvas.height = filename.replace("mstile-", "").split("x")[1];
-                        canvas.width = filename.replace("mstile-", "").split("x")[0];
-                        ctx.drawImage(img, 0, 0);
-                        var png = canvas.toDataURL("image/png");
-                        let file = dataURLtoFile(png, filename+".png");
-                        uploadImage(file, filename);
-                        deleteImage(filename+".svg");
-                    };
-                    img.src = "{$zContent->srcFull["favicon"]}/"+filename+".svg";
-                });
-            }, 3000);
-        }
-
-        function createFinalImg(element, prefix, suffix, sizes, back) {
-            html2canvas(element, {
-              scale: 10,
-              backgroundColor: (back ? back : "rgba(0, 0, 0, 0)"), removeContainer: true
-            }).then(canvas => {
-                (function(next) {
-                    var favicon = new Image;
-                    favicon.src = "{$zContent->srcFull["favicon"]}/favicon.png";
-                    favicon.onload = function() {
-                        let newC = document.createElement("canvas");
-                        $.each(sizes, function(unn, size) {
-                            let type = (prefix == "favicon" && size == "48") ? "ico" : "png";
-                            if (typeof(size) == "object") {
-                                sw = size[0];
-                                sh = size[1];
-                            } else {
-                                sw = size;
-                                sh = size;
-                            }
-                            if (sw <= favicon.width && sh <= favicon.height) {
-                                let filename = prefix + (type == "ico" ? "" : "-" + sw + "x" + sh) + (suffix ? "-" + suffix : "");
-                                newC.width = sw;
-                                newC.height = sh;
-                                newC.getContext("2d").fillStyle = "white";
-                                newC.getContext("2d").drawImage(canvas, 0, 0, sw, sh);
-                                let img = newC.toDataURL("image/" + type);
-                                let file = dataURLtoFile(img, filename + "." + type);
-                                uploadImage(file, filename);
-                                if (prefix == "apple-touch-icon" && !sizes[unn+1]) {
-                                    uploadImage(file, "apple-touch-icon" + (suffix ? "-" + suffix : ""));
-                                }
-                            }
-                        });
-                        next();
-                    };
-                }(function() {
-                    if (prefix == "mstile" && $("#winWhite").is(":checked")) {
-                        setTimeout(function (){
-                            $.each(sizes, function(unn, size) {
-                                uploadForWin(size);
-                            });
-                        }, 3000);
-                    }
-                }));
-            });
-        }
-
-        function renderEverything() {
-            let sets = [];
-            sets[0] = [$(".desktopIcon")[0], "favicon", [16, 32, 48]];
-            sets[1] = [$(".iosIcon")[0], "apple-touch-icon", [57, 60, 72, 76, 114, 120, 144, 152, 180]];
-            sets[2] = [$(".androidIcon")[0], "android-chrome", [36, 48, 72, 96, 144, 192, 256, 384, 512]];
-            sets[3] = [$(".winIcon")[0], "mstile", [70, 144, 150, 310, [310, 150] ]];
-
-            $.each(sets, function (i, v) {
-                // for iOS, we have precomposed versions
-                if (i == 1) {
-                    let back = $(v[0]).clone().css("background-color");
-                    createFinalImg(v[0], v[1], null, v[2], back);
-                    createFinalImg(v[0], v[1], "precomposed", v[2]);
-                } else if (i == 3) {
-                    let winset = $(".winSet");
-                    winset.removeClass("displayNone");
-                    winset.children().each(function(i) {
-                        let sizes = [];
-                        sizes[0] = v[2][i];
-                        createFinalImg($(this)[0], v[1], null, sizes);
-                    });
-                    winset.addClass("displayNone");
-                } else {
-                    createFinalImg(v[0], v[1], null, v[2]);
+                    $("#modalupload").find(".zInside").text(data.responseText);
+                    window.location.assign("#modalupload");
                 }
             });
         }
@@ -787,17 +640,6 @@
                 });
 
                 $(this).on("FilePond:processfile", function(e) {
-                    // Loading an image, tracing with the 'posterized2' option preset, and appending the SVG to an element with id="svgcontainer"
-                    ImageTracer.imageToSVG(
-                    	"{$zContent->srcFull["favicon"]}/favicon.png", /* input filename / URL */
-                    	function(svgstr){
-                            var black = svgstr.replaceAll(/rgb\(([^)]+)\)/gi, "black");
-                            var blackF = new File([black], "safari-pinned-tab.svg", {
-                                type: "image/svg+xml",
-                            });
-                            uploadImage(blackF, "safari-pinned-tab");
-                        } /* callback function to run on SVG string result */
-                    );
                     proceed();
                 });
             });
@@ -808,7 +650,7 @@
                 // create a new formdata
                 var data = new FormData();
                 data.set("file_name", $(this).find(".file_name").val());
-                data.set("pathToHere", '{$zContent->current|@ltrim:"https://"|@ltrim:"http://"|@ltrim:{$zContent->srcFull["_main"]}}');
+                data.set("pathToHere", '{ltrim(ltrim(ltrim($zContent->current, "https://"), "http://"), "{$zContent->srcFull["_main"]}")}');
                 $.ajax({
                     url: "{$zContent->srcFull["favicon"]}/delete.php",
                     cache: false,
@@ -838,42 +680,28 @@
             // submit form functions
             $("#zPage-favicon-form").submit(function(e) {
                 e.preventDefault();
-                var form = $(this).clone();
-                var pathToHere = $("<input>")
-                    .attr("type", "hidden")
-                    .attr("name", "pathToHere").val('{$zContent->current|@ltrim:"https://"|@ltrim:"http://"|@ltrim:{$zContent->srcFull["_main"]}}');
-                var z = $("<input>")
-                    .attr("type", "hidden")
-                    .attr("name", "z").val('{$z->name}');
-                form.append(pathToHere);
-                form.append(z);
-                var post_data = form.serialize();
+
+                $("#modalupload").find(".zInside").text("{zThis z="Wait until your files created..."}");
                 window.location.assign("#modalupload");
                 $("body").css("overflow", "hidden");
+                
+                var post_data = $(this).serialize();
 
-                setTimeout(function (){
-                    renderEverything();
+                $.ajax({
+                    url: "{$zContent->srcFull["favicon"]}/configure.php",
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    data: post_data,
+                    type: "GET",
+                    success: function(data) {
+                    }
+                });
 
+                ajax_request("POST", "{$zContent->base_uri}", post_data, function() {
                     window.location.assign("#");
                     $("body").css("overflow", "auto");
-
-                    Toastify({
-                        callback: function() {
-                            $.ajax({
-                                url: "{$zContent->srcFull["favicon"]}/configure.php",
-                                cache: false,
-                                contentType: false,
-                                processData: false,
-                                data: post_data,
-                                type: "GET",
-                                success: function(data) {
-                                }
-                            });
-                        },
-                        text: "{zThis z="Change has been made."}",
-                        duration: 3000
-                    }).showToast();
-                }, 301);
+                });
             });
         }
     </script>

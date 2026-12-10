@@ -13,41 +13,53 @@
  *
  *}
 
-{if $_mButton}
-<a href="#modal{$_mLabel}" class="zButton zHov-zShadow5 primary sweet font-16">{$_mButton}</a>
+{if isset($_mButton)}
+    <a href="#modal{if isset($_mLabel)}{$_mLabel}{/if}" class="zButton zHov-zShadow5 primary sweet font-16">{$_mButton}</a>
 {/if}
 
-<div class="zModal" id="modal{$_mLabel}">
-    <a class="zCancel" href="#"></a>
-    <div class="zModalContent rad-15" zMob-768="zCol-11">
+<div class="zModal" id="modal{if isset($_mLabel)}{$_mLabel}{/if}">
+    <div class="zCancel" href="#"></div>
+    <div class="zModalContent rad-big" zMob-768="zCol-11">
         <div class="pad-20">
-            {if $_mForm}
-            <form {if $_mFormId}id="{$_mFormId}"{/if} class="zForm" method="POST" role="form" action="{$_mForm}">
-            {/if}
+            {if isset($_mForm)}
+                <form {if isset($_mFormId)}id="{$_mFormId}" {/if} class="zForm" method="POST" role="form"
+                    action="{$_mForm}">
+                {/if}
                 <div class="modal-header bg-primary">
                     <h5 class="top-0 bottom-0 font-18">
-                        {$_mTitle}
+                        {if isset($_mTitle)}{$_mTitle}{/if}
                     </h5>
                 </div>
                 <div class="zInside gray2 font-15 padTB-20">
-                    <div class="displayNone">{$_mHidden}</div>
-                    {$_mContent}
+                    <div class="displayNone">{if isset($_mHidden)}{$_mHidden}{/if}</div>
+                    {if isset($_mContent)}{$_mContent}{/if}
                 </div>
                 <div class="rightText">
-                    {if !$_noClose}
-                    <a class="zButton backTrans boldMin-0 sweet font-16" href="#">
-                        {zThis z="Close"}
-                    </a>
+                    {if !isset($_noClose)}
+                        <span class="zButton pointThis boldText backTrans boldMin-0 sweet font-16" href="#">
+                            {zThis z="Close"}
+                        </span>
                     {/if}
-                    {if $_mForm}
-                    <button type="submit" class="zButton zHov-zShadow5 primary sweet font-16">
-                        <span>{if $_mSubmit}{$_mSubmit}{else}{zThis z="Accept"}{/if}</span>
-                    </button>
+                    {if isset($_mForm)}
+                        <button type="submit" class="zButton zHov-zShadow5 primary sweet font-16">
+                            <span>{if isset($_mSubmit)}{$_mSubmit}{else}{zThis z="Accept"}{/if}</span>
+                        </button>
                     {/if}
                 </div>
-            {if $_mForm}
-            </form>
+                {if isset($_mForm)}
+                </form>
             {/if}
         </div>
     </div>
 </div>
+<script>
+$("#modal{if isset($_mLabel)}{$_mLabel}{/if} .backTrans, #modal{if isset($_mLabel)}{$_mLabel}{/if} .zCancel").on("click", function(event) {
+    var scroll = document.documentElement.scrollTop;
+    window.location.replace("#");
+    window.scrollTo({
+        top: scroll,
+        left: 0,
+        behavior: "instant",
+    });
+});
+</script>

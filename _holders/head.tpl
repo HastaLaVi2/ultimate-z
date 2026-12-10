@@ -14,74 +14,198 @@
  *}
 
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1, shrink-to-fit=no">
+<meta name="viewport"
+    content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1, shrink-to-fit=no">
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 {if $zPage->meta && $zPage->meta !== ""}
-<meta name="description" content="{$zPage->meta}" />
+    <meta name="description" content="{$zPage->meta}" />
 {/if}
 
-<!-- alternate links -->
-<link rel="alternate" href="{$zContent->current}" />
-{foreach from=$zTools->zToolsGetAllLangs() item=l}
-<link rel="alternate" hreflang="{$l->iso_code}" href="{$zContent->srcFull["change_lang_{$l->iso_code}"]}" />
-{/foreach}
+<!-- canonical + language versions (set in __start.php for front pages only) -->
+{if isset($zCanonical) && $zCanonical}
+    <link rel="canonical" href="{$zCanonical}" />
+    {foreach from=$zAlternates key=code item=href}
+        <link rel="alternate" hreflang="{$code}" href="{$href}" />
+    {/foreach}
+{/if}
+{* account/login/payment pages (ids below 1000) should not appear in search results *}
+{if !$zAdmin && isset($zPage) && $zPage->id < 1000}
+    <meta name="robots" content="noindex, follow" />
+{/if}
 
 <!-- font libraries -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+{if $zAdmin}
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;400;800&display=swap" rel="stylesheet">
+{/if}
 
 <!-- jquery -->
-<script src="{$zContent->srcFull["scripts"]}/jquery/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
 
 <!-- font-awesome -->
-<link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/fontawesome/css/all.min.css"/>
+<script type="text/javascript">
+(function() {
+    var urls = [
+        "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css",
+        "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/v5-font-face.min.css"
+    ];
+    $(function() {
+        $("head").contents().filter(function() {
+            return this.nodeType == 8;
+        }).each(function(i, e) {
+            if ($.trim(e.nodeValue) == "font-awesome") {
+                urls.forEach(function(item) {
+                    $("<link>", {
+                        rel: "stylesheet",
+                        href: item
+                    }).insertAfter(e);
+                });
+                return false; // stop immediately - remove if f.ex. url is an array of css
+            }
+        });
+    });
+})();
+</script>
+
+<!-- datepicker -->
+<link rel="stylesheet" type="text/css" href="{$zContent->srcFull.scripts}/vanillajs-datepicker/datepicker.css">
+<script src="{$zContent->srcFull.scripts}/vanillajs-datepicker/datepicker-full.min.js"></script>
 
 <!-- the ultimate z -->
-<link rel="stylesheet" type="text/css" href="{$zContent->srcFull["scripts"]}/ultimate-z/z.min.css"/>
-<script defer src="{$zContent->srcFull["scripts"]}/ultimate-z/z.min.js"></script>
+<link rel="stylesheet" type="text/css" href="{$zContent->srcFull.scripts}/ultimate-z/z.min.css" />
+{* not deferred: zEarly() at the end of <body> runs zDetect/zMob before the first paint (prevents layout shift) *}
+<script src="{$zContent->srcFull.scripts}/ultimate-z/z.min.js?v=2"></script>
 
 <!-- owl.carousel -->
 {if file_exists("{$tempDirectory}assets/owl.carousel.css")}
-    <link rel="stylesheet" href="{$zContent->srcFull["_main"]}{$tempDirectory}assets/owl.carousel.css"/>
+    <link rel="stylesheet" href="{$zContent->srcFull["_main"]}{$tempDirectory}assets/owl.carousel.css" />
 {else}
-    <link href="{$zContent->srcFull["scripts"]}/owl.carousel/owl.carousel.css" rel="stylesheet"/>
+    <link href="{$zContent->srcFull.scripts}/owl.carousel/owl.carousel.css" rel="stylesheet" />
 {/if}
 {if file_exists("{$tempDirectory}assets/owl.theme.default.css")}
-    <link rel="stylesheet" href="{$zContent->srcFull["_main"]}{$tempDirectory}assets/owl.theme.default.css"/>
+    <link rel="stylesheet" href="{$zContent->srcFull["_main"]}{$tempDirectory}assets/owl.theme.default.css" />
 {else}
-    <link href="{$zContent->srcFull["scripts"]}/owl.carousel/owl.theme.default.css" rel="stylesheet"/>
+    <link href="{$zContent->srcFull.scripts}/owl.carousel/owl.theme.default.css" rel="stylesheet" />
 {/if}
 {if file_exists("{$tempDirectory}assets/owl.carousel.min.js")}
-    <script defer src="{$zContent->srcFull["_main"]}{$tempDirectory}assets/owl.carousel.min.js"></script>
+    <script defer src="{$zContent->srcFull["_main"]}{$tempDirectory}assets/owl.carousel.min.js">
+        
+    </script>
 {else}
-    <script defer src="{$zContent->srcFull["scripts"]}/owl.carousel/owl.carousel.min.js"></script>
+    <script defer src="{$zContent->srcFull.scripts}/owl.carousel/owl.carousel.min.js"></script>
 {/if}
 
-{if $zAdmin}
+{if isset($zAdmin) && $zAdmin && isset($zPage) && $zPage}
+    {if $zPage->id == 2 || $zPage->id == 3}
+        <meta name="theme-color" content="#ffffff">
+    {else}
+        <meta name="theme-color" content="#f2f7ff">
+    {/if}
     {include file="../_holders/favicon.tpl"}
 {else}
     {include file="_holders/favicon.tpl"}
 {/if}
 
 <!-- lazysizes -->
-<script defer src="{$zContent->srcFull["scripts"]}/lazysizes/lazysizes.min.js" async=""></script>
+<script defer src="{$zContent->srcFull.scripts}/lazysizes/lazysizes.min.js" async=""></script>
 
 <!-- single-page application functions -->
-{if $zAdmin}<script>window.zAdmin = true</script>{/if}
-<script defer src="{$zContent->srcFull["scripts"]}/spa_v1.js"></script>
+{if $zAdmin}<script>
+        window.zAdmin = true
+</script>{/if}
+<script defer src="{$zContent->srcFull.scripts}/spa_v1.js?v=2"></script>
 
 {if $zAdmin}
     <!-- dragula -->
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/dragula/dragula.min.css"/>
-    <script defer src="{$zContent->srcFull["scripts"]}/dragula/dragula.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.3/dragula.min.css" />
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.3/dragula.min.js"></script>
 
     <!-- toastify -->
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/toastify/toastify.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.9.3/toastify.min.css">
 
-    <!-- imagetracer -->
-    <script defer src="{$zContent->srcFull["scripts"]}/imagetracer/imagetracer_v1.2.6.js"></script>
+    <!-- common ajax requests -->
+    <script>
+        function ajax_request(type, url, send_data, callback) {
+            $.ajax({
+                type: type,
+                url: url,
+                data: send_data,
+                success: function(response) {
+                    console.log(response);
+                    var data = JSON.parse(response);
 
-    <!-- html2canvas -->
-    <script defer src="{$zContent->srcFull["scripts"]}/html2canvas/html2canvas.min.js"></script>
+                    if (data["type"] == "error") {
+                        var errorColor = "#f3616d";
+                    }
+
+                    if (callback && typeof callback === "function") {
+                        callback(data);
+                    }
+
+                    Toastify({
+                        text: data["message"],
+                        duration: 3000,
+                        backgroundColor: errorColor
+                    }).showToast();
+                }
+            });
+        }
+    </script>
 {/if}
+
+<!-- number_format -->
+<script>
+    function number_format(number) {
+        var decimals = {$z->eCommerce_currency_decimals};
+        var dec_point = "{$z->eCommerce_currency_decimal_point}";
+        var thousands_sep = "{$z->eCommerce_currency_thousands_separator}";
+        number = number * 1; //makes sure `number` is numeric value
+        var str = number.toFixed(decimals ? decimals : 0).toString().split('.');
+        var parts = [];
+        for (var i = str[0].length; i > 0; i -= 3) {
+            parts.unshift(str[0].substring(Math.max(0, i - 3), i));
+        }
+        str[0] = parts.join(thousands_sep ? thousands_sep : ',');
+        return str.join(dec_point ? dec_point : '.');
+    }
+
+    function update_url_param(url, param, paramVal) {
+        var TheAnchor = null;
+        var newAdditionalURL = "";
+        var tempArray = url.split("?");
+        var baseURL = tempArray[0];
+        var additionalURL = tempArray[1];
+        var temp = "";
+
+        if (additionalURL) {
+            var tmpAnchor = additionalURL.split("#");
+            var TheParams = tmpAnchor[0];
+            TheAnchor = tmpAnchor[1];
+            if (TheAnchor)
+                additionalURL = TheParams;
+
+            tempArray = additionalURL.split("&");
+
+            for (var i = 0; i < tempArray.length; i++) {
+                if (tempArray[i].split('=')[0] != param) {
+                    newAdditionalURL += temp + tempArray[i];
+                    temp = "&";
+                }
+            }
+        } else {
+            var tmpAnchor = baseURL.split("#");
+            var TheParams = tmpAnchor[0];
+            TheAnchor = tmpAnchor[1];
+
+            if (TheParams)
+                baseURL = TheParams;
+        }
+
+        if (TheAnchor)
+            paramVal += "#" + TheAnchor;
+
+        var rows_txt = temp + "" + param + "=" + paramVal;
+        return (baseURL.endsWith("/") ? baseURL.slice(0, -1) : baseURL) + "/?" + newAdditionalURL + rows_txt;
+    }
+</script>

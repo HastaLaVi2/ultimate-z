@@ -22,7 +22,7 @@
 {block name="zPageTitle" append}: {DABASE}{/block}
 
 {block name="zContent" append}
-    <div class="whiteBack rad-15 pad-20 font-16">
+    <div class="whiteBack rad-big pad-20 font-16">
         {assign var=all value=zDB::get()->all()}
         <table class="zTable" no_sort="2-3">
             <thead>

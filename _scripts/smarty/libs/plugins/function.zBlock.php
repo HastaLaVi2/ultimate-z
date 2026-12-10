@@ -8,8 +8,7 @@
  * Purpose:  outputs a random magic answer
  * -------------------------------------------------------------
  */
-function smarty_function_zBlock($params, Smarty_Internal_Template $template)
-{
+function smarty_function_zBlock($params, Smarty_Internal_Template $template) {
     $zPage = $template->smarty->tpl_vars["zPage"]->value;
     $zContent = $template->smarty->tpl_vars["zContent"]->value;
     $holders = $zPage->zPageGetHolders($zContent->language->id, $params["ID"]);
@@ -21,16 +20,16 @@ function smarty_function_zBlock($params, Smarty_Internal_Template $template)
         $template->smarty->assign("zHolder", $holder);
 
         for ($x = 0; $x <= 2; $x++) {
-            $val = $template->smarty->tpl_vars["_" . $x]->value;
+            $val = isset($template->smarty->tpl_vars["_" . $x]) ? $template->smarty->tpl_vars["_" . $x]->value : null;
 
             if (isset($val) && $val !== "") {
                 $template->smarty->assign("_" . $x, null);
             }
         }
         foreach ($holder->partials as $key => $partial) {
-            $template->smarty->assign("_" . ($key+1), $partial["content"]);
+            $template->smarty->assign("_" . ($key + 1), $partial["content"]);
         }
-        $result = $result . $template->smarty->display("_holders/".$holder->id."/_holder.tpl");
+        $result = $result . $template->smarty->display("_holders/" . $holder->id . "/_holder.tpl");
     }
 
     return $result;

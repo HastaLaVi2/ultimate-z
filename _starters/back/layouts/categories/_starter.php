@@ -20,22 +20,32 @@ class zPageStarter extends zPage {
     }
 
     public function _zStarter(array $data = NULL, $zSmarty = NULL) {
-        $zThis = zThis::get()->table;
         $zCategoryTools = $zSmarty->tpl_vars["zCategoryTools"]->value;
+        $zContent = $zSmarty->tpl_vars["zContent"]->value;
+        $zUser = $zSmarty->tpl_vars["zUser"]->value;
+        $zThis = $zSmarty->tpl_vars["zThis"]->value;
+
+        if ($zUser->id_rank !== "1" && $zUser->id_rank !== "2") {
+            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
+        }
 
         if(!empty($data)) {
+            $result = array();
+
             if (isset($data["id_category"])) {
                 try {
                     $data = $zCategoryTools->zCategoryDelete($data);
                     if ($data) {
-                        die($zThis["Category deleted."]);
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Category deleted.");
                     }
                 } catch(Exception $e) {
-                    $error = $e->getMessage();
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($error);
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
             }
+
+            die(json_encode($result));
         }
     }
 }

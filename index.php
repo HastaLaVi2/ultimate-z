@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -13,7 +14,5 @@
  * to license@theultimatez.com so we can send you a copy immediately.
  *
  */
-
-include_once("__start.php");
-
+include_once ("__start.php");
 ?>

@@ -30,13 +30,13 @@
         <link rel="stylesheet" type="text/css" href="{$zContent->srcFull["templates"]}/assets/styles.css"/>
     {/if}
     {if file_exists("{$zContent->srcFull["templates"]}/assets/javascript.js")}
-        <script src="{$zContent->srcFull["templates"]}/assets/javascript.js"></script>
+        <script defer src="{$zContent->srcFull["templates"]}/assets/javascript.js"></script>
     {/if}
     {if file_exists("{$tempDirectory}assets/styles.css")}
         <link rel="stylesheet" type="text/css" href="{$zContent->srcFull["_main"]}{$tempDirectory}assets/styles.css"/>
     {/if}
     {if file_exists("{$tempDirectory}assets/javascript.js")}
-        <script src="{$zContent->srcFull["_main"]}{$tempDirectory}assets/javascript.js"></script>
+        <script defer src="{$zContent->srcFull["_main"]}{$tempDirectory}assets/javascript.js"></script>
     {/if}
 </head>
 <body class="{block name='zBodyClasses'}{/block}">
@@ -65,5 +65,8 @@
         {block name="zBottom"}
         {/block}
     </div>
+
+    {* apply the generated utility/zMob classes before the first paint (prevents layout shift) *}
+    <script>if (typeof zEarly === "function") { zEarly(); }</script>
 </body>
 </html>

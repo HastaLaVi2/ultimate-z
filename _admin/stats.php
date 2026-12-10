@@ -23,6 +23,12 @@ include_once("../_classes/zTools.php");
 
 $zTools = new zTools();
 
-$result = json_encode($zTools->zToolsViewsTotalForPeriod("7", null, null, $_POST["barDate"]));
+$result = "";
+
+if ($_POST["type"] == "bar") {
+    $result = json_encode($zTools->zToolsViewsTotalForPeriod("7", null, null, $_POST["barDate"]));
+} else if ($_POST["type"] == "line") {
+    $result = json_encode($zTools->zToolsViewsTotalForPeriod("12", $_POST["id_page"]));
+}
 
 die("'" . $result . "'");

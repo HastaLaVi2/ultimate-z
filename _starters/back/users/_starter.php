@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -13,14 +14,13 @@
  * to license@theultimatez.com so we can send you a copy immediately.
  *
  */
-
 class zPageStarter extends zPage {
     public function __construct($id_page = NULL, $id_lang = NULL) {
         parent::__construct($id_page, $id_lang);
     }
 
     public function _zStarter(array $data = NULL, $zSmarty = NULL) {
-        $zThis = zThis::get()->table;
+        $zThis = zThis::get();
         $zUserTools = $zSmarty->tpl_vars["zUserTools"]->value;
         $zUser = $zSmarty->tpl_vars["zUser"]->value;
         $zContent = $zSmarty->tpl_vars["zContent"]->value;
@@ -29,26 +29,45 @@ class zPageStarter extends zPage {
             header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
         }
 
-		if(!empty($data)) {
+        if (!empty($data)) {
+            $result = array();
+            // check for user
+            $zUsers = $zUserTools->zUserGetUsers();
+            $zUsernames = $zUserTools->zUserGetUsernames();
+
+            if (isset($data["form_type"]) && $data["form_type"] == "alreadyexist" && $data["user"]) {
+                die (in_array($data["user"], $zUsernames) ? "false" : "true");
+            }
+            else
+                if (isset($data["form_type"]) && $data["form_type"] == "alreadyexist" && $data["name"] && $data["surname"]) {
+                    die (in_array($data["name"] . " " . $data["surname"], $zUsers) ? "false" : "true");
+                }
+
             if (isset($data["user_delete"]) && isset($data["id_user"])) {
                 try {
-                    $data = $zUserTools->zUserDelete($data);
-                    if ($data) {
-                        $zSmarty->assign("success", $zThis["Change has been made."]);
+                    $result_query = $zUserTools->zUserDelete($data);
+                    if ($result_query) {
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Change has been made.");
                     }
-                } catch(Exception $e) {
-                    $zSmarty->assign("error", $e->getMessage());
+                } catch (Exception $e) {
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
             } elseif (!empty($data)) {
                 try {
-                    $data = $zUserTools->zUserCreate($data);
-                    if ($data) {
-                        $zSmarty->assign("success", $zThis["Change has been made."]);
+                    $result_query = $zUserTools->zUserCreate($data);
+                    if ($result_query) {
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Change has been made.");
                     }
-                } catch(Exception $e) {
-                    $zSmarty->assign("error", $e->getMessage());
+                } catch (Exception $e) {
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
             }
-		}
+
+            die(json_encode($result));
+        }
     }
 }

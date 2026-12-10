@@ -20,9 +20,15 @@ class zPageStarter extends zPage {
     }
 
     public function _zStarter(array $data = NULL, $zSmarty = NULL) {
-        $zThis = zThis::get()->table;
         $zTools = $zSmarty->tpl_vars["zTools"]->value;
         $zCategoryTools = $zSmarty->tpl_vars["zCategoryTools"]->value;
+        $zContent = $zSmarty->tpl_vars["zContent"]->value;
+        $zUser = $zSmarty->tpl_vars["zUser"]->value;
+        $zThis = $zSmarty->tpl_vars["zThis"]->value;
+
+        if ($zUser->id_rank !== "1" && $zUser->id_rank !== "2") {
+            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
+        }
 
         $editPage = array();
         foreach ($zTools->zToolsGetAllLangs() as $l) {
@@ -31,18 +37,22 @@ class zPageStarter extends zPage {
         $zSmarty->assign("editPage", $editPage);
 
         if(!empty($data)) {
+            $result = array();
+            
             if (isset($data["id_lang"]) && isset($data["id_category"]) && isset($data["category_name"])) {
                 try {
                     $data = $zCategoryTools->zCategoryUpdate($data);
                     if ($data) {
-                        die($zThis["Change has been made."]);
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Change has been made.");
                     }
                 } catch(Exception $e) {
-                    $error = $e->getMessage();
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($error);
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
             }
+
+            die(json_encode($result));
         }
     }
 }

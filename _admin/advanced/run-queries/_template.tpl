@@ -16,8 +16,8 @@
 {extends file="_main.tpl"}
 
 {block name="zContent" append}
-    <div class="whiteBack rad-15 pad-20 font-16">
+    <div class="whiteBack rad-big pad-20 font-16">
     </div>
-    <div class="whiteBack rad-15 pad-20 font-16 top-20">
+    <div class="whiteBack rad-big pad-20 font-16 top-20">
     </div>
 {/block}

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -13,7 +14,6 @@
  * to license@theultimatez.com so we can send you a copy immediately.
  *
  */
-
 if (strpos("$_SERVER[REQUEST_URI]", "_en.php") !== false) {
     header("location: index.php");
 }
@@ -27,13 +27,16 @@ $lang["Passwords do not match."] = "Passwords do not match.";
 $lang["A user with the exact name provided already exists."] = "A user with the exact name provided already exists.";
 $lang["A site with the exact name provided already exists."] = "A site with the exact name provided already exists.";
 $lang["The user does not exists."] = "The user does not exists.";
+$lang["Please enter a username."] = "Please enter a username.";
 $lang["Please enter a name."] = "Please enter a name.";
 $lang["Please enter a surname."] = "Please enter a surname.";
 $lang["Please enter an email."] = "Please enter an email.";
 $lang["Please enter a password."] = "Please enter a password.";
 $lang["Please enter password again."] = "Please enter password again.";
 $lang["Please enter a site name."] = "Please enter a site name.";
+$lang["Please enter a date."] = "Please enter a date.";
 $lang["Please choose a rank."] = "Please choose a rank.";
+$lang["Please fill out the field."] = "Please fill out the field.";
 $lang["Wrong password."] = "Wrong password.";
 $lang["Your message was sent, we will be back to you on that shortly."] = "Your message was sent, we will be back to you on that shortly.";
 $lang["Change has failed."] = "Change has failed.";
@@ -41,9 +44,15 @@ $lang["Change has been made."] = "Change has been made.";
 $lang["Please refresh the page."] = "Please refresh the page.";
 $lang["Page created."] = "Page created.";
 $lang["Page deleted."] = "Page deleted.";
+$lang["Page sort updated."] = "Page sort updated.";
 $lang["Category created."] = "Category created.";
 $lang["Category deleted."] = "Category deleted.";
 $lang["Now go to the edit page."] = "Now go to the edit page.";
+$lang["Please fill in the fields."] = "Please fill in the fields.";
+$lang["Don't you have an account yet?"] = "Don't you have an account yet?";
+$lang["Your message has been sent."] = "Your message has been sent.";
+$lang["Your message could not been sent. Mailer Error: "] = "Your message could not been sent. Mailer Error: ";
+$lang["Your message could not been sent."] = "Your message could not been sent.";
 
 # MEDIA ISSUES
 $lang["File is not an image nor a video."] = "File is not an image nor a video.";
@@ -63,15 +72,25 @@ $lang["Layouts"] = "Layouts";
 $lang["Error"] = "Error";
 $lang["View"] = "View";
 $lang["Advanced"] = "Advanced";
+$lang["Develop"] = "Develop";
 $lang["Button"] = "Button";
 $lang["Link"] = "Link";
+$lang["to"] = "to";
+$lang["Copyright"] = "Copyright";
+$lang["All rights reserved."] = "All rights reserved.";
+$lang["Information"] = "Information";
+$lang["Warning!"] = "Warning!";
+$lang["See All"] = "See All";
+$lang["Copy"] = "Copy";
+$lang["Sort by"] = "Sort by";
+$lang["Load More"] = "Load More";
 
 # zSETUP
 $lang["or"] = "or";
 $lang["Setup."] = "Setup.";
 $lang["Choose a language to start."] = "Choose a language to start.";
 $lang["Input your data to create your own control panel."] = "Input your data to create your own control panel.";
-$lang["Choose..."] = "Choose...";
+$lang["Input your data to log in your own control panel."] = "Input your data to log in your own control panel.";
 $lang["Thanks for choosing"] = "Thanks for choosing";
 $lang["ultimate Z."] = "ultimate Z.";
 $lang["Test your database connection."] = "Test your database connection.";
@@ -90,6 +109,7 @@ $lang["Connection cannot be established with this user."] = "Connection cannot b
 $lang["Site created."] = "Site created.";
 
 # zFORM
+$lang["Username"] = "Username";
 $lang["Name"] = "Name";
 $lang["Surname"] = "Surname";
 $lang["Email"] = "Email";
@@ -102,6 +122,7 @@ $lang["Create"] = "Create";
 $lang["Keep me logged in"] = "Keep me logged in";
 $lang["Log in"] = "Log in";
 $lang["Log out"] = "Log out";
+$lang["Sign Up"] = "Sign Up";
 $lang["Site name"] = "Site name";
 $lang["Save"] = "Save";
 $lang["Send"] = "Send";
@@ -121,6 +142,22 @@ $lang["Database"] = "Database";
 $lang["New Database"] = "Database";
 $lang["Category"] = "Category";
 $lang["Update"] = "Update";
+$lang["Number"] = "Number";
+$lang["Option"] = "Option";
+$lang["Date"] = "Date";
+$lang["Dates"] = "Dates";
+$lang["Daterange"] = "Daterange";
+$lang["Value"] = "Value";
+$lang["Options"] = "Options";
+$lang["Multiple"] = "Multiple";
+$lang["Currency"] = "Currency";
+$lang["National ID"] = "National ID";
+$lang["Phone"] = "Phone";
+$lang["Cancel"] = "Cancel";
+$lang["Ok"] = "Ok";
+$lang["Clean dates"] = "Clean dates";
+$lang["Select all"] = "Select all";
+$lang["Deselect all"] = "Deselect all";
 
 # zLOGIN
 $lang["Log in with your data that you entered during installation."] = "Log in with your data that you entered during installation.";
@@ -150,6 +187,7 @@ $lang["Total Views by Period"] = "Total Views by Period";
 
 # zSETTINGS
 $lang["Change Rank"] = "Change Rank";
+$lang["Change Username"] = "Change Username";
 $lang["Change Name"] = "Change Name";
 $lang["Change Password"] = "Change Password";
 $lang["Change Language"] = "Change Language";
@@ -171,10 +209,35 @@ $lang["Please make sure you are accepting any possible errors when you update th
 $lang["Updating"] = "Updating";
 $lang["Please wait, your ultimate Z is upping..."] = "Please wait, your ultimate Z is upping...";
 $lang["Are you sure you want to update ultimate Z?"] = "Are you sure you want to update ultimate Z?";
+$lang["E-commerce Options"] = "E-commerce Options";
+$lang["If this is to be an e-commerce network, enable the switch."] = "If this is to be an e-commerce network, enable the switch.";
+$lang["Enable e-commerce settings"] = "Enable e-commerce settings";
+$lang["Disable e-commerce settings"] = "Disable e-commerce settings";
+$lang["Select Login Type for ultimate Z"] = "Select Login Type for ultimate Z";
+$lang["Select a Type"] = "Select a Type";
+$lang["Name and Surname"] = "Name and Surname";
+$lang["Date Format"] = "Date Format";
+$lang["European Format"] = "European Format";
+$lang["American Format"] = "American Format";
+$lang["E-commerce Type"] = "E-commerce Type";
+$lang["Form Settings"] = "Form Settings";
+$lang["Number Format"] = "Number Format";
+$lang["Thousands Separator"] = "Thousands Separator";
+$lang["Decimals"] = "Decimals";
+$lang["Decimal Point"] = "Decimal Point";
+$lang["Pagination Type"] = "Pagination Type";
+$lang["Infinite scroll"] = "Infinite scroll";
+$lang["Pagination"] = "Pagination";
+$lang["Caches have been cleared."] = "Caches have been cleared.";
+$lang["Clear Caches"] = "Clear Caches";
+$lang["This action will erase all caches from your website."] = "This action will erase all caches from your website.";
+$lang["Time & Number Options"] = "Time & Number Options";
 
 # zPAGE EDIT
 $lang["View Page"] = "View Page";
 $lang["Page List"] = "Page List";
+$lang["Sort by Category"] = "Sort by Category";
+$lang["Sort"] = "Sort";
 $lang["Template"] = "Template";
 $lang["Choose a Template"] = "Choose a Template";
 $lang["Edit"] = "Edit";
@@ -202,6 +265,11 @@ $lang["Page status"] = "Page status";
 $lang["Determine whether the page should active or not."] = "Determine whether the page should active or not.";
 $lang["Hide upload panel."] = "Hide upload panel.";
 $lang["Click to upload your media."] = "Click to upload your media.";
+$lang["Please enter a valid page url."] = "Please enter a valid page url.";
+$lang["A page with the same url already exists."] = "A page with the same url already exists.";
+$lang["Variations"] = "Variations";
+$lang["Save and edit the page"] = "Save and edit the page";
+$lang["Save and add a new page"] = "Save and add a new page";
 
 # zCATEGORY EDIT
 $lang["Category List"] = "Category List";
@@ -218,6 +286,18 @@ $lang["Number of Rows"] = "Number of Rows";
 $lang["Add a User"] = "Add a User";
 $lang["Delete User"] = "Delete User";
 $lang["Are you sure you want to delete this user?"] = "Are you sure you want to delete this user?";
+$lang["My Addresses"] = "My Addresses";
+$lang["Add New Address"] = "Add New Address";
+$lang["Edit Address"] = "Edit Address";
+$lang["Address Name"] = "Address Name";
+$lang["Address Line 1"] = "Address Line 1";
+$lang["Address Line 2"] = "Address Line 2";
+$lang["Country"] = "Country";
+$lang["City"] = "City";
+$lang["Zip Code"] = "Zip Code";
+$lang["Delete Address"] = "Delete Address";
+$lang["Are you sure you want to delete this address?"] = "Are you sure you want to delete this address?";
+$lang["Profile Settings"] = "Profile Settings";
 
 # zFAVICON
 $lang["Desktop Browsers"] = "Desktop Browsers";
@@ -247,7 +327,22 @@ $lang["Theme Color"] = "Theme Color";
 $lang["Creating Files"] = "Creating Files";
 $lang["Wait until your files created..."] = "Wait until your files created...";
 
-# zMedia
+# zHOLDERS
+$lang["Holders List"] = "Holders List";
+$lang["Add New Holder"] = "Add New Holder";
+$lang["Edit Holder"] = "Edit Holder";
+$lang["Partials"] = "Partials";
+$lang["Partial Type"] = "Partial Type";
+$lang["Partial Name"] = "Partial Name";
+$lang["Input"] = "Input";
+$lang["Image"] = "Image";
+$lang["Images"] = "Images";
+$lang["Checklist"] = "Checklist";
+$lang["Feature"] = "Feature";
+$lang["Feature List"] = "Feature List";
+$lang["Empty"] = "Empty";
+
+# zMEDIA
 $lang["Create New Folder"] = "Create New Folder";
 $lang["Size"] = "Size";
 $lang["Modified"] = "Modified";
@@ -271,8 +366,107 @@ $lang["Files of this type are not allowed."] = "Files of this type are not allow
 $lang["Enter a New Name"] = "Enter a New Name";
 $lang["Files successfully copied."] = "Files successfully copied.";
 $lang["Files successfully cut."] = "Files successfully cut.";
+$lang["Preview"] = "Preview";
+
+# zBUILDS
+$lang["Installed Builds"] = "Installed Builds";
+$lang["Install a Build"] = "Install a Build";
+$lang["Installed Scripts"] = "Installed Scripts";
+$lang["Please wait, do not close this window."] = "Please wait, do not close this window.";
+
+# zCOMMERCE
+if (isset($z) && isset($z->eCommerce_type)) {
+    $lang["Product"] = $z->eCommerce_type == "product" ? "Product" : "Reservation";
+    $lang["Products"] = $z->eCommerce_type == "product" ? "Products" : "Reservations";
+    $lang["product"] = $z->eCommerce_type == "product" ? "product" : "reservation";
+    $lang["products"] = $z->eCommerce_type == "product" ? "products" : "reservations";
+    $lang["Order"] = $z->eCommerce_type == "product" ? "Order" : "Reservation";
+    $lang["Orders"] = $z->eCommerce_type == "product" ? "Orders" : "Reservations";
+    $lang["order"] = $z->eCommerce_type == "product" ? "order" : "reservation";
+    $lang["orders"] = $z->eCommerce_type == "product" ? "orders" : "reservations";
+    $lang["This is a product page"] = "This is a " . $lang["product"] . " page";
+    $lang["Determine whether the page is a product page or not."] = "Determine whether the page is a " . $lang["product"] . " page or not.";
+    $lang["Product Features List"] = $lang["product"] . " Features List";
+    $lang["Check this, if you want your product to be available when its status set to this."] = "Check this, if you want your " . $lang["product"] . " to be available when its status set to this.";
+    $lang["This product is available."] = "This " . $lang["product"] . " is available.";
+    $lang["This product is not available."] = "This " . $lang["product"] . " is not available.";
+    $lang["Product Details"] = $lang["Product"] . " Details";
+    $lang["My Orders"] = "My " . ucfirst($lang["orders"]);
+    $lang["Order Date"] = $lang["Order"] . " Date";
+    $lang["Order Summary"] = $lang["Order"] . " Summary";
+    $lang["Your order has been made."] = "Your " . $lang["product"] . " has been made.";
+    $lang["Go to your orders."] = "Go to your " . $lang["orders"];
+    $lang["Make order"] = "Make " . $lang["Order"];
+    $lang["Product List"] = $lang["Product"] . " List";
+    $lang["Delete Order"] = "Delete " . $lang["Order"];
+    $lang["Are you sure you want to delete this order?"] = "Are you sure you want to delete this " . $lang["order"] . "?";
+    $lang["Order deleted."] = $lang["Order"] . " deleted.";
+    $lang["Maximum Products Per Page"] = "Maximum " . $lang["Product"] . " Per Page";
+    $lang["Total Orders"] = "Total " . ucfirst($lang["orders"]);
+    $lang["Total Orders by Day"] = "Total " . ucfirst($lang["orders"]) . " by Day";
+    $lang["Latest Orders"] = "Latest " . ucfirst($lang["orders"]);
+    $lang["This is an all-products page"] = "This is an all-" . $lang["products"] . " page";
+    $lang["Determine if the page has a list of products content, to get the necessary functions working from the serverside."] = "Determine if the page has a list of " . $lang["products"] . " content, to get the necessary functions working from the serverside.";
+}
+$lang["Product*"] = "Product";
+$lang["Reservation*"] = "Reservation";
+$lang["E-commerce"] = "E-commerce";
+$lang["Add New Feature"] = "Add New Feature";
+$lang["Edit Feature"] = "Edit Feature";
+$lang["Feature Type"] = "Feature Type";
+$lang["Delete Feature"] = "Delete Feature";
+$lang["Are you sure you want to delete this feature?"] = "Are you sure you want to delete this feature?";
+$lang["Feature created."] = "Feature created.";
+$lang["Feature deleted."] = "Feature deleted.";
+$lang["Feature sort updated."] = "Feature sort updated.";
+$lang["Currency Symbol"] = "Currency Symbol";
+$lang["Status List"] = "Status List";
+$lang["Add New Status"] = "Add New Status";
+$lang["Edit Status"] = "Edit Status";
+$lang["Delete Status"] = "Delete Status";
+$lang["Are you sure you want to delete this status?"] = "Are you sure you want to delete this status?";
+$lang["Status created."] = "Status created.";
+$lang["Status deleted."] = "Status deleted.";
+$lang["Payment Plan"] = "Payment Plan";
+$lang["Price Left on Entrance"] = "Price Left on Entrance";
+$lang["Night"] = "Night";
+$lang["Total Price"] = "Total Price";
+$lang["Proceed to Payment"] = "Proceed to Payment";
+$lang["Payment Date"] = "Payment Date";
+$lang["Visiting Dates"] = "Visiting Dates";
+$lang["Payment Details"] = "Payment Details";
+$lang["Your Address"] = "Your Address";
+$lang["Your E-mail"] = "Your E-mail";
+$lang["Your National ID"] = "Your National ID";
+$lang["Payment Method"] = "Payment Method";
+$lang["Successful"] = "Successful";
+$lang["View Details"] = "View Details";
+$lang["Filters"] = "Filters";
+$lang["Showing results for:"] = "Showing results for:";
+$lang["Customer"] = "Customer";
+$lang["Customer Information"] = "Customer Information";
+$lang["Price 1"] = "Total Price";
+$lang["Price 2"] = "Price Left";
+$lang["Card Number"] = "Card Number";
+$lang["Expiration"] = "Expiration";
+$lang["Security Code"] = "Security Code";
+$lang["Make Your Payment"] = "Make Your Payment";
+$lang["Edit Payment Method"] = "Edit Payment Method";
+$lang["Send Payment Information"] = "Send Payment Information";
+$lang["Link copied."] = "Link copied.";
+$lang["Mail has been sent."] = "Mail has been sent.";
+$lang["Thank you for your interest in us. Here's your down-payment information. If this is not your doing, you can dismiss this e-mail."] = "Thank you for your interest in us. Here's your down-payment information. If this is not your doing, you can dismiss this e-mail.";
+$lang["to make your payment"] = "to make your payment";
+$lang["Your Payment Information"] = "Your Payment Information";
+$lang["Select a Bank"] = "Select a Bank";
+$lang["Store Number"] = "Store Number";
+$lang["API User"] = "API User";
+$lang["API User Password"] = "API User Password";
+$lang["Payment Model"] = "Payment Model";
+$lang["Store Key"] = "Store Key";
+$lang["Bank Number"] = "Bank Number";
 
 # SCRIPT: simple-datatables
-$lang["entries per page"] = "entries per page";
+$lang["This is an all-products page"] = "entries per page";
 $lang["Showing [start] to [end] of [rows] entries"] = "Showing [start] to [end] of [rows] entries";
 $lang["No entries found"] = "No entries found";

@@ -24,7 +24,7 @@ $allowed_formats = array("jpg", "bmp", "xbm", "wbmp", "webp", "png", "jpeg", "gi
 
 $target_file = $target_dir . htmlspecialchars(basename($_FILES["fileToUpload"]["name"]));
 $uploadOk = 1;
-$imageFileType = strtolower(pathinfo($target_file,PATHINFO_EXTENSION));
+$imageFileType = pathinfo($target_file,PATHINFO_EXTENSION);
 if (isset($_POST["langcode"])) {
     $pathForThis = "../_config/_" . $_POST["langcode"] . ".php";
     if(!file_exists($pathForThis))$pathForThis="../_config/_en.php";
@@ -75,7 +75,7 @@ if ($_FILES["fileToUpload"]["size"] > 20000000) {
     $uploadOk = 0;
 }
 
-if ($imageFileType == "jpg" || $imageFileType == "png" || $imageFileType == "jpeg") {
+if (strtolower($imageFileType) == "jpg" || strtolower($imageFileType) == "png" || strtolower($imageFileType) == "jpeg") {
     if ($_FILES["fileToUpload"]["size"] > 1000000) {
         $quality = 50;
     } else {
@@ -85,7 +85,7 @@ if ($imageFileType == "jpg" || $imageFileType == "png" || $imageFileType == "jpe
 
 // Allow certain file formats
 if (!isset($_POST["filepond"])) {
-    if (!in_array($imageFileType, $allowed_formats)) {
+    if (!in_array(strtolower($imageFileType), $allowed_formats)) {
         $error = $lang["Sorry, only JPG, JPEG, PNG, GIF, MP4 & M4V files are allowed."];
         $uploadOk = 0;
     }
@@ -139,6 +139,15 @@ function webpConvert2($file, $type, $compression_quality = 80) {
             $image = imagescale($image, 2000);
         }
         if ($file_type != "1" && $file_type != "18") {
+            if (file_exists("watermark.png")) {
+                // Load the stamp and the photo to apply the watermark to
+                $stamp = imagecreatefrompng("watermark.png");
+    
+                // Copy the stamp image onto our photo using the margin offsets and the photo 
+                // width to calculate positioning of the stamp. 
+                $result = imagecopy($image, $stamp, round(imagesx($image)/2) - imagesx($stamp)/2, round(imagesy($image)/2) - imagesy($stamp)/2, 0, 0, imagesx($stamp), imagesy($stamp));    
+            }
+            
             // Save the image
             $result = imagewebp($image, $output_file, $compression_quality);
             if (false === $result) {

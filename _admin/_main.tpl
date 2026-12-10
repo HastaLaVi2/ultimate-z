@@ -23,23 +23,22 @@
     {include file="_partials/loading.tpl"}
 
     <div class="floatingTheSpace fixed index-11 height-100 widthAll">
-        <div class="height-70 widthAll back7" zMob-1200="height-100"></div>
-        <div class="height-30 widthAll specGrad" zMob-1200="height-40"></div>
+        <div class="height-80 widthAll back7" zMob-1200="height-120"></div>
     </div>
 
     <div id="zTop">{block name="zTop"}{/block}</div>
 
     {include file="_partials/sidebar.tpl"}
-    <div class="widthAll pad-32 padL-332" zMob-1200="padL-32">
+    <div class="widthAll pad-32 padT-32 padL-332" zMob-1200="padL-22 pad-22 padT-35">
         {block name="zHeader"}
             {include file="_partials/pageHeader.tpl"}
         {/block}
 
-        <div class="font-24 text4 index-20 fixed" zMob-1200="padT-30" id="zPageTitle">
-            <h3 class="boldText top-10">{block name="zPageTitle"}{$zPage->name}{/block}</h3>
+        <div class="font-24 text4 index-20 fixed" zMob-1200="padT-40" id="zPageTitle">
+            <h3 class="boldText top-0 bottom-0">{block name="zPageTitle"}{$zPage->name}{/block}</h3>
         </div>
 
-        <div class="font0 padT-100" zMob-1200="padT-130" id="zContent">
+        <div class="font0 padT-70" zMob-1200="padT-100" id="zContent">
             {block name="zContent"}
             {/block}
         </div>

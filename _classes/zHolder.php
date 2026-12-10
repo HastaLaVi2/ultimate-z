@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -13,7 +14,6 @@
  * to license@theultimatez.com so we can send you a copy immediately.
  *
  */
-
 if (strpos("$_SERVER[REQUEST_URI]", "zHolder.php") !== false) {
     header("location: index.php");
 }
@@ -57,7 +57,7 @@ class zHolder {
             foreach ($partials as $p) {
                 $new = array();
                 $new["type"] = $p;
-                if ($multiple[0] == $p) {
+                if (!empty($multiple) && $multiple[0] == $p) {
                     $new["multiple"] = true;
                     array_shift($multiple);
                 }
@@ -74,20 +74,22 @@ class zHolder {
             $query_n = $db->select("SELECT * FROM zHolders_tr WHERE id_holder = '$this->id' AND id_lang = '1'");
         }
 
-        # assign the properies.
-        $this->name = $query_n[0]["value"];
-
-        # assign the names of the partials.
-        $names = explode(";", $query_n[0]["names"]);
-        # collect the options data
-        $options = explode("][", ltrim(rtrim($query_n[0]["options"], "]"), "["));
+        if (isset($query_n[0])) {
+            # assign the properies.
+            $this->name = $query_n[0]["value"];
+    
+            # assign the names of the partials.
+            $names = explode(";", $query_n[0]["names"]);
+            # collect the options data
+            $options = explode("][", ltrim(rtrim($query_n[0]["options"], "]"), "["));
+        }
 
         if (!empty($this->partials)) {
             foreach ($this->partials as $key => &$p) {
-                $p["name"] = $names[$key] ? $names[$key] : "";
+                $p["name"] = isset($names[$key]) ? $names[$key] : "";
                 # if the type of the partial is option,
                 # let's store its options inside an array
-                if ($p["type"] == "option") {
+                if ($p["type"] == "option" || $p["type"] == "checklist") {
                     $p["options"] = explode(";", $options[0]);
                     array_shift($options);
                 }
@@ -109,7 +111,21 @@ class zHolder {
                     # if our contents array is empty, this means the class does not belong to a zPage.
                     # but we still need empty strings inside the contents array,
                     # that matchs with the partials array.
-                    $p["content"] = $query_p2[$key] ? $query_p2[$key]["value"] : "";
+                    $p["content"] = isset($query_p2[$key]) ? $query_p2[$key]["value"] : "";
+
+                    if ((isset($p["multiple"]) && $p["multiple"] == true) || $p["type"] == "link" || $p["type"] == "images" || $p["type"] == "featurelist" || $p["type"] == "checklist") {
+                        $p["content"] = explode(";", $p["content"]);
+                    }
+
+                    if ($p["type"] == "categorylist") {
+                        $category = new zCategory($p["content"], $id_lang);
+                        $p["content"] = $category;
+                    }
+
+                    if ($p["type"] == "feature") {
+                        $feature = new zFeature($p["content"], $id_lang, $id_page);
+                        $p["content"] = $feature;
+                    }
                 }
             }
 
@@ -117,4 +133,4 @@ class zHolder {
             $this->id_page_holder = $query_p1[0]["id_page_holder"];
         }
     }
- }
+}

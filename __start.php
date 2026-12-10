@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -18,15 +19,19 @@
     START SESSION
 */
 
-ob_start();
-if (version_compare(phpversion(), "5.4.0", "<")) {
-        if(session_id() == "") {
-            session_start();
-        }
-    } else {
-        if (session_status() == PHP_SESSION_NONE) {
-            session_start();
-        }
+if (!isset($_SERVER["HTTP_ACCEPT_ENCODING"])) {
+    ob_start();            
+} elseif (strpos(" " . $_SERVER["HTTP_ACCEPT_ENCODING"], "x-gzip") == false) {
+    if (strpos(" " . $_SERVER["HTTP_ACCEPT_ENCODING"], "gzip") == false) {
+        ob_start();
+    } elseif (!ob_start("ob_gzhandler")) {
+        ob_start();
+    }   
+} elseif (!ob_start("ob_gzhandler")) {
+    ob_start();
+}
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
 }
 error_reporting(E_ALL ^ E_NOTICE);
 
@@ -35,12 +40,13 @@ error_reporting(E_ALL ^ E_NOTICE);
 */
 include "_config/z.php";
 
-if (isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] === "on"){
+if (isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] === "on") {
     $http = "https";
 } else {
     $http = "http";
 }
 
+// is ultimate Z set up?
 $checkSetup = SETUP;
 
 if ($checkSetup == false) {
@@ -49,12 +55,14 @@ if ($checkSetup == false) {
     }
 }
 
+// check if the .htaccess file is written or not?
+// this is only false before ultimate z is set up
 $checkWritten = true;
 
 if ($checkWritten == false) {
     $url = $http . "://";
 
-    // append the host(domain name, ip) to the URL.
+    // append the host(domain name, ip) to the URL
     $url .= $_SERVER["HTTP_HOST"];
 
     // append the requested resource location to the URL
@@ -66,19 +74,19 @@ if ($checkWritten == false) {
         $subfolder = substr($subfolder, 0, strpos($subfolder, "index.php"));
     }
 
-    // wewrite ".htaccess" file
+    // rewrite ".htaccess" file
     $contents = file_get_contents(".htaccess");
-    $contents = preg_replace('/\}\/index.php\s\[NC\,L\]/s', "}" . $subfolder . "index.php [NC,L]", $contents);
-    $contents = preg_replace('/\}\/(.+?)\/index.php\s\[NC\,L\]/s', "}" . $subfolder . "index.php [NC,L]", $contents);
-    $contents = preg_replace('/([034])\s\/index.php/s', "$1 " . $subfolder . "index.php", $contents);
-    $contents = preg_replace('/([034])\s\/(.+?)\/index.php/s', "$1 " . $subfolder . "index.php", $contents);
+    $contents = preg_replace("/\}\/index.php\s\[NC\,L\]/s", "}" . $subfolder . "index.php [NC,L]", $contents);
+    $contents = preg_replace("/\}\/(.+?)\/index.php\s\[NC\,L\]/s", "}" . $subfolder . "index.php [NC,L]", $contents);
+    $contents = preg_replace("/([034])\s\/index.php/s", "$1 " . $subfolder . "index.php", $contents);
+    $contents = preg_replace("/([034])\s\/(.+?)\/index.php/s", "$1 " . $subfolder . "index.php", $contents);
     file_put_contents(".htaccess", $contents);
 
-    // wewrite subfolder parameter
+    // rewrite subfolder parameter
     $contents1 = file_get_contents("__start.php");
-    $contents2 = preg_replace('/define\("SUBFOLDER", "(.+?)"\)/s', "define(\"SUBFOLDER\", \"".$subfolder."\")", $contents1);
-    // wewrite checkWritten parameter
-    $contents2 = preg_replace('/\$checkWritten\s=\s(.+?)\;/s', "\$checkWritten = true;", $contents2);
+    $contents2 = preg_replace("/define\('SUBFOLDER', '(.+?)'\)/s", "define('SUBFOLDER', '" . $subfolder . "')", $contents1);
+    // rewrite checkWritten parameter
+    $contents2 = preg_replace("/\$checkWritten\s=\s(.+?)\;/s", "$checkWritten = true;", $contents2);
 
     if ($contents1 !== $contents2) {
         header("Refresh:0");
@@ -95,20 +103,20 @@ if (isset($_GET["view"]) && strpos($_GET["view"], "setup/") == false) {
     PARAMETERS
 */
 define("HTTP_HTTPS", $http);
-define("SUBFOLDER", "/ultimate-z/");
+define("SUBFOLDER", "/");
 
 /*
     CLASSES
 */
 include "_config/zDB.php";
 
-spl_autoload_register(function($class_name) {
-    // we do not want to load smarty class under "_classes" folder
-    // because it is located in "_scripts/smarty"
-    if ($class_name !== "Smarty_Autoloader" &&
-        substr($class_name, 0, 24) !== "Smarty_Internal_Compile_" &&
-        $class_name !== "zPageStarterSpecial") {
-        include "_classes/" . $class_name . ".php";
+spl_autoload_register(function ($class_name) {
+    // autoload the classes under "_classes" folder
+    $classFile = str_replace("\\", "/", $class_name) . ".php";
+    $classPath = realpath(__DIR__ . "/_classes/" . $classFile);
+
+    if ($classPath !== false) {
+        include $classPath;
     }
 });
 
@@ -117,6 +125,9 @@ $zTools = new zTools();
 $zUserTools = new zUserTools();
 $zPageTools = new zPageTools();
 $zCategoryTools = new zCategoryTools();
+$zFeatureTools = new zFeatureTools();
+$zOrderTools = new zOrderTools();
+$zLanguages = $zTools->zToolsGetAllLangs();
 
 // load PHPMailer
 require "_scripts/phpmailer/src/Exception.php";
@@ -137,13 +148,14 @@ $z = new z(1);
 $subfolder = SUBFOLDER;
 $zAdmin = false;
 
+// set character set
 zDB::get()->execute("SET NAMES 'utf8mb4'");
 zDB::get()->execute("SET CHARACTER SET 'utf8mb4'");
 
 /*
     URL PARSING
 */
-if(isset($_SERVER["REQUEST_URI"])) {
+if (isset($_SERVER["REQUEST_URI"])) {
     /*
         DEAL WITH DIRECT URL
     */
@@ -154,17 +166,18 @@ if(isset($_SERVER["REQUEST_URI"])) {
     // if we have parameters, we should parse them
     if (strpos($direct, ".php?") !== false) {
         $params = substr($direct, strpos($direct, "?") + 1);
-        $direct = str_replace("index.php?".$params, "", $direct);
+        $direct = str_replace("index.php?" . $params, "", $direct);
     }
 
-    // if direct ends with a question mark
-    if (strpos($direct, "/?") !== false) {
+    // the query string is not part of the page address
+    // (e.g. "/about?fbclid=..." must open "/about", not the 404 page)
+    if (strpos($direct, "?") !== false) {
         $direct = substr($direct, 0, strpos($direct, "?"));
     }
 
     // if direct includes a file name such as "index.php"
     if (strpos($direct, ".php") !== false) {
-        preg_match_all('#/([^/]*).php#', $direct, $mat);
+        preg_match_all("#/([^/]*).php#", $direct, $mat);
         $direct = str_replace($mat[0][0], "/", $direct);
     }
 
@@ -177,8 +190,8 @@ if(isset($_SERVER["REQUEST_URI"])) {
     // our base folder to there
     if (strlen($subfolder) > 1) {
         while (substr_count($subfolder, "/") > 1) {
-            $subfolder = substr($subfolder, strpos(substr($subfolder, 1), "/")+1);
-            $direct = substr($direct, strpos(substr($direct, 1), "/")+1);
+            $subfolder = substr($subfolder, strpos(substr($subfolder, 1), "/") + 1);
+            $direct = substr($direct, strpos(substr($direct, 1), "/") + 1);
         }
     }
 
@@ -186,9 +199,17 @@ if(isset($_SERVER["REQUEST_URI"])) {
         CHECK WHICH LANGUAGE SHOULD BE SEEN
     */
     // detect the server language (browser language)
-    $lang_server = $_SERVER["HTTP_ACCEPT_LANGUAGE"];
+    $lang_server = isset($_SERVER["HTTP_ACCEPT_LANGUAGE"]) ? $_SERVER["HTTP_ACCEPT_LANGUAGE"] : "";
 
-    foreach ($zTools->zToolsGetAllLangs() as $l) {
+    // iso codes of the enabled languages
+    $enabledLangCodes = array();
+    foreach ($zLanguages as $l) {
+        if (!$l->disabled) {
+            $enabledLangCodes[] = $l->iso_code;
+        }
+    }
+
+    foreach ($zLanguages as $l) {
         if (!$l->disabled) {
             // next, if we have a language code in the URL,
             // detect it
@@ -200,30 +221,34 @@ if(isset($_SERVER["REQUEST_URI"])) {
 
             # DEVELOP THIS "Z"
             // this is for checking the language code stored in the cookie
-            if (isset($_COOKIE["zLangcode-" . $z->key]) && !isset($langcode)) {
+            if (isset($_COOKIE["zLangcode-" . $z->key]) && !isset($langcode)
+                && in_array($_COOKIE["zLangcode-" . $z->key], $enabledLangCodes, true)) {
                 $langcode = $_COOKIE["zLangcode-" . $z->key];
             }
+        }
+    }
 
-            // we still don't have a language code?
-            if (!isset($langcode)) {
-                if (substr($lang_server, 0, 3) === $l->iso_code."-" || substr($lang_server, 0, 2) === $l->iso_code."$") {
-                    $langcode = $l->iso_code;
-                }
+    // we still don't have a language code? use the browser's preferred languages in order
+    if (!isset($langcode) && $lang_server) {
+        foreach (explode(",", $lang_server) as $part) {
+            $code = strtolower(substr(trim(explode(";", $part)[0]), 0, 2));
+            if (in_array($code, $enabledLangCodes, true)) {
+                $langcode = $code;
+                break;
             }
         }
     }
 
     // maybe we have a GET language code?
-    if (isset($_GET["lang"])) {
+    if (isset($_GET["lang"]) && in_array($_GET["lang"], $enabledLangCodes, true)) {
         $langcode = $_GET["lang"];
     }
 
     // yet still?..
     if (!isset($langcode)) {
-        $zLangs = $zTools->zToolsGetAllLangs();
-        for ($x = 0; $x < count($zLangs); $x++) {
-            if (!$zLangs[$x]->disabled) {
-                $langcode = $zLangs[$x]->iso_code;
+        for ($x = 0; $x < count($zLanguages); $x++) {
+            if (!$zLanguages[$x]->disabled) {
+                $langcode = $zLanguages[$x]->iso_code;
                 break;
             }
         }
@@ -256,31 +281,89 @@ if(isset($_SERVER["REQUEST_URI"])) {
     /*
         CREATE THE PAGE OBJECT
     */
-    $allPages = $zPageTools->zPageGetAll($zTools->zToolsGetLangByCode($langcode)->id);
 
     // language code for admin page
     $admin_langcode = $zUserTools->zUserCheckUserLanguage($zAdmin, $z->key);
     $prelangcode = $langcode;
-    $langcode = $zAdmin == true ? $admin_langcode : $langcode;
+    $langcode = $zAdmin == true && $admin_langcode ? $admin_langcode : $langcode;
 
+    $search_url = "/" . ltrim(rtrim($direct, "/"), "/");
+    // the url comes from the request: escape it before it goes into the query (SQL injection)
+    $search_url_sql = mysqli_real_escape_string(zDB::get()->conn, $search_url);
+    $searchForUrl = zDB::get()->select("SELECT * FROM zPages WHERE url = '$search_url_sql'");
+
+    // if we do not have any error code stored, create the zPage object
     if (!isset($_GET["view"])) {
-        foreach ($allPages as $page) {
-            if (ltrim(rtrim($direct, "/"), "/") == ltrim(rtrim($page->url, "/"), "/")) {
-                $zPage = new zPage($page->id, $zTools->zToolsGetLangByCode($langcode)->id);
-                break;
-            }
+        if (!empty($searchForUrl)) {
+            $zPage = new zPage($searchForUrl[0]["id_page"], $zTools->zToolsGetLangByCode($langcode)->id);
         }
     }
 
+    // if this is the main page, detect it
     if ($direct == "/" && !isset($_GET["view"])) {
         $zPage = new zPage(1001, $zTools->zToolsGetLangByCode($langcode)->id);
     } elseif (!isset($zPage)) {
+        // we still do not recognise the url, then this page does not exist
         $direct = "/";
         if (!isset($_GET["view"])) {
             $_GET["view"] = "404";
         }
     }
 
+    // if the page is inactive, then we still have to show the 404 error page
+    if (isset($zPage)) {
+        if (!$zPage->status) {
+            $direct = "/";
+            $_GET["view"] = "404";
+        }
+    }
+
+    /*
+        SEO: ONE ADDRESS PER PAGE AND LANGUAGE
+        every front page lives at "/{lang}{page url}", e.g. "/tr/about" and "/tr/" for the home page.
+        addresses without a language prefix, with a trailing slash or with different letter case
+        are redirected to that address.
+    */
+    $zCanonical = null;
+    $zAlternates = array();
+
+    if (isset($zPage) && !isset($_GET["view"]) && $zPage->area == "front" && $zAdmin == false) {
+        $canonicalBase = HTTP_HTTPS . "://" . preg_replace("/^www\./i", "", $_SERVER["SERVER_NAME"]) . $subfolder;
+        $pagePath = ($zPage->url == "/" || $zPage->url == "") ? "/" : "/" . ltrim($zPage->url, "/");
+
+        foreach ($enabledLangCodes as $code) {
+            $zAlternates[$code] = $canonicalBase . $code . $pagePath;
+        }
+        $zAlternates["x-default"] = isset($zAlternates["en"]) ? $zAlternates["en"] : reset($zAlternates);
+        $zCanonical = isset($zAlternates[$langcode]) ? $zAlternates[$langcode] : null;
+
+        $requestMethod = isset($_SERVER["REQUEST_METHOD"]) ? $_SERVER["REQUEST_METHOD"] : "GET";
+        $requestPath = rawurldecode(parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH));
+        $expectedPath = $subfolder . $langcode . $pagePath;
+
+        if ($zCanonical && ($requestMethod == "GET" || $requestMethod == "HEAD") && $requestPath !== $expectedPath) {
+            // keep the query string, but drop "lang" as it is now in the path
+            $query = $_GET;
+            unset($query["lang"]);
+            $target = $zCanonical . (!empty($query) ? "?" . http_build_query($query) : "");
+
+            // the language was in the URL: the address is only written differently -> permanent.
+            // the language was picked from the cookie/browser: depends on the visitor -> temporary.
+            $permanent = isset($found) && $found && !isset($_GET["lang"]);
+            if (!$permanent) {
+                header("Vary: Accept-Language, Cookie");
+            }
+            header("Location: " . $target, true, $permanent ? 301 : 302);
+            exit;
+        }
+    }
+
+    // error pages must send the matching HTTP status code (not 200)
+    if (isset($_GET["view"]) && in_array($_GET["view"], array("403", "404", "500"), true)) {
+        http_response_code((int) $_GET["view"]);
+    }
+
+    // if we are on an error page, we use zAdmin styles
     if (isset($_GET["view"])) {
         $zAdmin = true;
     }
@@ -308,19 +391,29 @@ if(isset($_SERVER["REQUEST_URI"])) {
 
     // check if we have a language code right before "_admin"
     if (isset($found) && $found && preg_match("/_admin/", $direct)) {
-        header("Location: " . $server . $direct . (isset($params) ? "index.php?".$params : ""));
+        header("Location: " . $server . $direct . (isset($params) ? "index.php?" . $params : ""));
     }
+
+    // if builds have admin template pages, they use default __start.php
+    // but the main admin templates use _admin/index.php
+    if ($zAdmin == true && file_exists("__start.php")) {
+        $slash = "";
+    }
+
+    $root = $slash;
 
     /*
         CREATE THE SRC OBJECT WHICH HOLDS THE MAIN FOLDERS
     */
-    // and now let's check if we have the desired
+
+    // and now let"s check if we have the desired
     // directories in the root directory
-    // and if they do, let's create a table and add them inside
+    // and if they do, let"s create a table and add them inside
     global $src;
-    foreach (array_filter(glob($slash.'*'), "is_dir") as $folder) {
+
+    foreach (array_filter(glob($root . "*"), "is_dir") as $folder) {
         // our called directories all starts with "/"
-        $find = $slash."_";
+        $find = $root . "_";
         $newName = substr($folder, strlen($find));
         if (substr($folder, 0, strlen($find)) === $find) {
             $src[$newName] = $folder;
@@ -329,7 +422,7 @@ if(isset($_SERVER["REQUEST_URI"])) {
     }
 
     // specify the main directory
-    $src["main"] = $slash;
+    $src["main"] = $root;
     $srcFull["main"] = $server . $langcode . "/";
     $srcFull["_main"] = $server;
 
@@ -338,11 +431,13 @@ if(isset($_SERVER["REQUEST_URI"])) {
     $srcFull["images"] = $srcFull["media"];
 
     // get the base url, after the language code
-    $src["base"] = str_replace("/".$langcode, "", (isset($zPage) ? $zPage->url : null));
+    // (page urls never contain the language code, so the url itself is the base;
+    // the old str_replace("/" . $langcode) broke urls such as "/endustri" or "/trend")
+    $src["base"] = isset($zPage) ? $zPage->url : null;
 
     // language change links
-    foreach ($zTools->zToolsGetAllLangs() as $l) {
-        $srcFull["change_lang_" . $l->iso_code] = $server . $l->iso_code . $src["base"] . (isset($params) ? "index.php?".$params : "");
+    foreach ($zLanguages as $l) {
+        $srcFull["change_lang_" . $l->iso_code] = $server . $l->iso_code . $src["base"] . (isset($params) ? "index.php?" . $params : "");
     }
 
     $dataForContent = [
@@ -356,45 +451,141 @@ if(isset($_SERVER["REQUEST_URI"])) {
 
     $zContent = new zContent($dataForContent);
 
+    // load POS
+    if ($z->eCommerce == "enabled") {
+        require "_scripts/virtual-pos/autoload.php";
+        require "_scripts/virtual-pos/zPosFunctions.php";
+        require "_scripts/virtual-pos/config.php";
+    }
+
+    /*
+        CREATE ADMIN PAGE
+    */
     if ($zAdmin == true) {
-        if (
-            isset($zPage) &&
-            $zPage->id !== "2" &&
-            $zPage->id !== "3" &&
-            $zPage->id !== "19" &&
-            !isset($_GET["view"]) &&
-            $checkSetup == true && (!file_exists($slash . "_setup") && !is_dir($slash . "_setup"))
-        ) {
-            // if we have a different link let's cache it
-             $redirectURL = str_replace("/_admin/", "", $direct) . (isset($params) ? "index.php?".$params : "");
-             $zUserTools->zUserPermission($src["admin"]."/login/", $z->key, $redirectURL);
-             $zUserTools->zUserPermission($src["admin"]."/login/", $z->key);
+        // load every zBuild classes
+        $zBuilds = array();
+
+        // search for each zBuild in the directory
+        foreach (array_filter(glob($root . "_builds/*"), "is_dir") as $folder) {
+            if (file_exists($folder . "/_build.php")) {
+                // if the build class exists, let"s load it
+                include_once ($folder . "/_build.php");
+
+                // get the zBuild"s necessary parameters
+                $fp = fopen($folder . "/_build.php", "r");
+                $class = $buffer = "";
+                $i = 0;
+                while (!$class) {
+                    if (feof($fp))
+                        break;
+
+                    $buffer .= fread($fp, 512);
+                    $tokens = token_get_all($buffer);
+
+                    if (strpos($buffer, "{") === false)
+                        continue;
+
+                    for (; $i < count($tokens); $i++) {
+                        if ($tokens[$i][0] === T_CLASS) {
+                            for ($j = $i + 1; $j < count($tokens); $j++) {
+                                if ($tokens[$j] === "{") {
+                                    $class = $tokens[$i + 2][1];
+                                    $$class = $class;
+                                }
+                            }
+                        }
+                    }
+                }
+                $object = new $class($zContent->language->id);
+                // does this build requires a second login screen?
+                if ($object->active == true && $object->secondLogin == true) {
+                    foreach ($object->pagesToBeSkipped as $key => $url) {
+                        if (!isset($skippingBuildPages)) {
+                            $skippingBuildPages = $zPage->url !== $url;
+                        } else {
+                            $skippingBuildPages = $skippingBuildPages && $zPage->url !== $url;
+                        }
+                    }
+                }
+                // add each zBuild to zBuilds array
+                array_push($zBuilds, $object);
+            }
         }
-        $zUser = new zUser($_SESSION["zUser-" . $z->key]);
 
-        $userIP = $_SERVER["REMOTE_ADDR"];
-        $updateIP = zDB::get()->execute("UPDATE zUsers SET ip_user = '$userIP' WHERE id_user = '$zUser->id'");
+        // we check wheter we should redirect to admin login page or not
+        // if we have a zBuild that has seperate login page,
+        // we also check if we should redirect to that login page or
+        // the main login page
+        if (isset($skippingBuildPages) && gettype($skippingBuildPages) == "boolean") {
+            $controlRed = isset($zPage) &&
+                $skippingBuildPages &&
+                $zPage->id !== "2" &&
+                $zPage->id !== "3" &&
+                !isset($_GET["view"]) &&
+                $checkSetup == true && (!file_exists($root . "_setup") && !is_dir($root . "_setup"));
+        } else {
+            $controlRed = isset($zPage) &&
+                $zPage->id !== "2" &&
+                $zPage->id !== "3" &&
+                !isset($_GET["view"]) &&
+                $checkSetup == true && (!file_exists($root . "_setup") && !is_dir($root . "_setup"));
+        }
 
-        if (!$_COOKIE["_z_xsrf"]) {
+        // redirect to login page
+        if ($controlRed) {
+            // if we have a different link let"s cache it
+            $redirectURL = str_replace("/_admin/", "", $direct) . (isset($params) ? "index.php?" . $params : "");
+            $zUserTools->zUserPermission($src["admin"] . "/login/", $z->key, $redirectURL);
+        }
+
+        if (isset($_SESSION["zUser-" . $z->key])) {
+            $zUser = new zUser($_SESSION["zUser-" . $z->key]);
+        }
+
+        // when we are logged in, we should update the ip_user cookie
+        if (isset($zUser) && isset($zUser->id)) {
+            $userIP = $_SERVER["REMOTE_ADDR"];
+            $updateIP = zDB::get()->execute("UPDATE zUsers SET ip_user = '$userIP' WHERE id_user = '$zUser->id'");
+        }
+
+        if (!isset($_COOKIE["_z_xsrf"])) {
             setcookie("_z_xsrf", bin2hex($z->hidden_key));
+        }
+    } else {
+        if ($z->eCommerce == "enabled") {
+            $zUserTools->zUserOnCookie($z->key);
+
+            if (isset($_SESSION["zUser-" . $z->key])) {
+                $zUser = new zUser($_SESSION["zUser-" . $z->key]);
+            }
         }
     }
 
-    // if 404 error page is disabled
+    function isUrl($link) {
+        // Regular expression to check if the link ends with common file extensions
+        $pattern = '/\.(png|jpg|jpeg|gif|bmp|ico|tif|tiff|svg|webp|pdf|doc|docx|xls|xlsx|ppt|pptx|zip|rar|7z|tar|gz|bz2|dmg|mp3|wav|ogg|mp4|avi|mov|wmv|flv|mkv|webm|swf|js|css|xml|json|php|html|htm|asp|aspx|jsp|cgi)$/i';
+        return !preg_match($pattern, $link);
+    }
+
+    // if 404 error page is disabled in the settings, redirect to the main page
     if (isset($_GET["view"]) && $_GET["view"] == "404" && $z->error == "disabled") {
-        header("Location: " . $srcFull["_main"]);
+        if (isUrl($search_url)) {
+            header("Location: " . $srcFull["_main"]);
+        }
     }
 
     /*
         CREATE THE PAGE
     */
-
-    if (isset($zPage)) {
-        $tempDirectory = $zPage->zPageGetTemplateDir($slash);
+    if (isset($zPage) && !isset($_GET["view"])) {
+        // get template file directory for the current page
+        $tempDirectory = $zPage->zPageGetTemplateDir($root, $z);
     } else {
         if (isset($setup) && !empty($setup) && $setup[0] == "setup") {
+            // if we are on an ultimate Z setup
             $tempDirectory = "_setup/" . $setup[1] . "/";
         } else {
+            // if we are on an error page
             $tempDirectory = "_templates/error/" . $_GET["view"] . "/";
         }
     }
@@ -408,49 +599,79 @@ if(isset($_SERVER["REQUEST_URI"])) {
     $lang["name"] = $zTools->zToolsGetLangByCode($langcode)->name;
     $lang["id"] = $zTools->zToolsGetLangByCode($langcode)->id;
 
-    if (file_exists($slash . "_config/_" . $langcode . ".php")) {
-        include_once($slash . "_config/_" . $langcode . ".php");
-    } else if (file_exists($slash . "_config/_en.php")) {
-        include_once($slash . "_config/_en.php");
+    // load the translations
+    if (file_exists($root . "_config/_" . $langcode . ".php")) {
+        include_once ($root . "_config/_" . $langcode . ".php");
+    } else if (file_exists($root . "_config/_en.php")) {
+        include_once ($root . "_config/_en.php");
     }
 
     // if there is a language file, load it, and the items in it
     if (file_exists($tempDirectory . "_" . $langcode . ".php")) {
-        include_once($tempDirectory . "_" . $langcode . ".php");
+        include_once ($tempDirectory . "_" . $langcode . ".php");
     } elseif (file_exists($tempDirectory . "_en.php")) {
-        include_once($tempDirectory . "_en.php");
+        include_once ($tempDirectory . "_en.php");
     }
 
-    if (file_exists($slash . "_templates/_lang/" . "_" . $langcode . ".php")) {
-        include_once($slash . "_templates/_lang/" . "_" . $langcode . ".php");
+    // load the template-based translations
+    if (file_exists($root . "_templates/_lang/" . "_" . $langcode . ".php")) {
+        include_once ($root . "_templates/_lang/" . "_" . $langcode . ".php");
     }
 
     // DEVELOP THIS "Z"
-    // create main menu
     $zThis = new zThis($lang);
 
+    // zArea
+    $zArea = array(
+        "Menu" => array(),
+        "PageEditFeature" => array(),
+        "PaymentMethods" => array(),
+    );
+
+    foreach ($zTools->zToolsGetAllPaymentMethods($zContent->language->id, true) as $method) {
+        $zArea["PaymentMethods"][$method->id] = array();
+    }
+
     // assign smarty variables
-    $zSmarty->template_dir = $slash . ($zAdmin == true ? "_admin" : "_templates");
-    $zSmarty->compile_dir = $slash . "_templates/cache";
-    $zSmarty->cache_dir = $slash . "_scripts/smarty/cache";
+    $zSmarty->template_dir = $root . ($zAdmin == true ? "_admin" : "_templates");
+    $zSmarty->compile_dir = $root . "_templates/cache";
+    $zSmarty->cache_dir = $root . "_scripts/smarty/cache";
     $zSmarty->assign("z", $z);
-    $zSmarty->assign("zValidate", json_encode($zUserTools->zUserGetUsers()));
     $zSmarty->assign("zThis", $zThis);
     $zSmarty->assign("zAdmin", $zAdmin);
-    if (isset($zPage)) {$zSmarty->assign("zPage", $zPage);}
-    if (isset($zUser)) {$zSmarty->assign("zUser", $zUser);}
+    if (isset($zPage)) {
+        $zSmarty->assign("zPage", $zPage);
+    }
+    if (isset($zUser)) {
+        $zSmarty->assign("zUser", $zUser);
+    }
     $zSmarty->assign("zContent", $zContent);
     $zSmarty->assign("zTools", $zTools);
     $zSmarty->assign("zUserTools", $zUserTools);
     $zSmarty->assign("zPageTools", $zPageTools);
     $zSmarty->assign("zCategoryTools", $zCategoryTools);
+    $zSmarty->assign("zFeatureTools", $zFeatureTools);
+    $zSmarty->assign("zOrderTools", $zOrderTools);
+    $zSmarty->assign("zBuilds", isset($zBuilds) ? $zBuilds : null);
+    $zSmarty->assign("zArea", $zArea);
     $zSmarty->assign("tempDirectory", $tempDirectory);
+    $zSmarty->assign("zCanonical", $zCanonical);
+    $zSmarty->assign("zAlternates", $zAlternates);
+    if (isset($zPos)) {
+        $zSmarty->assign("zPos", $zPos);
+    }
+    if (isset($zPosFunctions)) {
+        $zSmarty->assign("zPosFunctions", $zPosFunctions);
+    }
+    if (isset($zPosRequest)) {
+        $zSmarty->assign("zPosRequest", $zPosRequest);
+    }
 
     // if we have a "starter" for the current page
     if (isset($zPage)) {
         foreach ($zPage->zPageGetStarters() as $starter) {
             if (file_exists($src["main"] . $starter)) {
-                include_once($src["main"] . $starter);
+                include_once ($src["main"] . $starter);
 
                 $zStarter = new zPageStarter($zPage->id, $zContent->language->id);
                 $zStarter->_zStarter($_POST, $zSmarty);
@@ -463,10 +684,82 @@ if(isset($_SERVER["REQUEST_URI"])) {
         }
     }
 
+    // run zBuilds
+    if (!empty($zBuilds)) {
+        foreach ($zBuilds as $object) {
+            if (isset($zPage) && isset($zPage->id)) {
+                // check for if the build has template files
+                // run through the tree
+                $tree = $zPage->zPageGetTree();
+                $buildbase = $root . "_builds/" . $object->folder . "/";
+
+                // do we have a zStarter of the build for the current page?
+                $starterBuild = $object->zBuildGetStarter($buildbase, $tree, $zPage->area);
+
+                if (method_exists($object->className, "zBuildStarter")) {
+                    $object->zBuildStarter($_POST, $zSmarty);
+                }
+
+                if (file_exists($starterBuild)) {
+                    include_once ($starterBuild);
+
+                    $zStarter = new zPageStarter($zPage->id, $zContent->language->id);
+                    $zStarter->_zStarter($_POST, $zSmarty);
+                }
+
+                foreach ($tree as $u) {
+                    if (file_exists($buildbase . $u)) {
+                        $buildbase = $buildbase . $u . "/";
+                    }
+                }
+
+                // do we have a template file of the build for the current page?
+                if (file_exists($buildbase . "_template.tpl")) {
+                    $tempDirectory = $buildbase;
+                }
+            }
+        }
+    }
+
+    // e-commerce functions for all-products pages
+    if ($z->eCommerce == "enabled") {
+        if (isset($zPage)) {
+            if ($zPage->is_all) {
+                $products = $zPageTools->zPageHandleAllProducts(
+                    $zContent->language->id,
+                    isset($_POST["return_type"]) ? $_POST["return_type"] : "object",
+                    $_GET,
+                    $_POST,
+                    $zSmarty,
+                    $zPage
+                );
+
+                $zSmarty->assign("products", $products);
+            }
+        }
+    }
+
+    // turn all zAreas into executed Smarty codes
+    foreach ($zSmarty->tpl_vars["zArea"]->value as $aName => $area) {
+        foreach ($area as $key => $child) {
+            if (gettype($child) == "array") {
+                foreach ($child as $k => $v) {
+                    $now = $zSmarty->fetch("string:" . $v);
+                    unset($zSmarty->tpl_vars["zArea"]->value[$aName][$key][$k]);
+                    array_push($zSmarty->tpl_vars["zArea"]->value[$aName][$key], $now);
+                }
+            } else {
+                $now = $zSmarty->fetch("string:" . $child);
+                unset($zSmarty->tpl_vars["zArea"]->value[$aName][$key]);
+                array_push($zSmarty->tpl_vars["zArea"]->value[$aName], $now);
+            }
+        }
+    }
+
     // if we have a "starter" for a setup page
     if (!empty($setup)) {
         if (isset($setup[1]) && file_exists("_starters/setup/" . $setup[1] . "/_starter.php")) {
-            include_once("_starters/setup/" . $setup[1] . "/_starter.php");
+            include_once ("_starters/setup/" . $setup[1] . "/_starter.php");
 
             $zStarter = new zPageStarter(0, $zContent->language->id);
             $zStarter->_zStarter($_POST, $zSmarty);
@@ -475,8 +768,8 @@ if(isset($_SERVER["REQUEST_URI"])) {
 
     // and if we have a template file to show on the page, include it
     if (file_exists($tempDirectory . "_template.tpl")) {
-        if ($zAdmin == true && empty($setup) && (file_exists($slash . "_setup") && is_dir($slash . "_setup"))) {
-            $zSmarty->display($slash . "_setup/_template.tpl");
+        if ($zAdmin == true && empty($setup) && (file_exists($root . "_setup") && is_dir($root . "_setup"))) {
+            $zSmarty->display($root . "_setup/_template.tpl");
         } else {
             $zSmarty->display($tempDirectory . "_template.tpl");
         }
@@ -491,5 +784,3 @@ if (zDB::get()->conn) {
     mysqli_close(zDB::get()->conn);
 }
 ob_end_flush();
-
-?>

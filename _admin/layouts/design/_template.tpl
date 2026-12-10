@@ -16,9 +16,20 @@
 {extends file="_main.tpl"}
 
 {block name="zContent" append}
-    <a href="{zPageUrl ID="18"}">
-        <div class="whiteBack rad-15 pad-20 font-16">
-            <h4 class="font-19 top-0 bottom-0 text4 boldText">{zPageName ID="18"}</h4>
+    <div class="left--10 right--10">
+    {foreach from=$zPage->zPageGetSubpages($zContent->language->id) item=sub}
+        <div class="zCol-3 padLR-10" zMob-1000="zCol-4" zMob-600="zCol-6">
+            <a href="{zPageUrl ID=$sub->id}" class="animation">
+                <div class="whiteBack rad-big pad-20 font-16 centerText">
+                    {if $sub->id == 18}
+                    <i class="fa-solid fa-circle font-30 padB-10 gray2"></i>
+                    {elseif $sub->id == 31}
+                    <i class="fa-solid fa-rectangle-list font-30 padB-10 gray2"></i>
+                    {/if}
+                    <h4 class="font-19 top-0 bottom-0 boldText">{$sub->name}</h4>
+                </div>
+            </a>
         </div>
-    </a>
+    {/foreach}
+    </div>
 {/block}

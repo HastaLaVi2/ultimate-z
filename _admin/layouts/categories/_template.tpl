@@ -21,9 +21,8 @@
 
 {block name="zContent" append}
     <div class="col-12">
-        <div class="whiteBack rad-15 pad-20 font-16">
+        <div class="whiteBack rad-big pad-20 font-16">
             <h4 class="font-19 top-0 text4 boldText">{zThis z="Category List"}</h4>
-            {$zTools->zToolsFormWarning($success1, $error1)}
             <a href="{$zContent->srcFull["_main"]}_admin/layouts/categories/create/" class="zButton zHov-zShadow5 primary sweet font-16">
                 <i class="fas fa-plus-square right-10"></i>
                 {zThis z="Add New Category"}
@@ -68,54 +67,39 @@
 
 {block name="zBottom" append}
     <script>
-        function deleteFromTable(dataTable) {
+        function deleteFromTable(datatable) {
             // delete form functions
             $(".zForm").submit(function(e) {
                 e.preventDefault();
 
                 window.location.assign("#");
                 var form = $(this).clone();
-                var id_page = form.find("input[name='id_category']").val();
-                var obj_page = $("#zCategory-"+id_page);
+                var id_category = form.find("input[name='id_category']").val();
                 var post_url = form.attr("action");
                 var post_data = form.serialize();
 
-                $.ajax({
-                    type: "POST",
-                    url: post_url,
-                    data: post_data,
-                    success: function(responseText) {
-                        obj_page.remove();
-                        dataTable.rows().remove(obj_page[0].dataIndex);
-                        dataTable.update();
-                        deleteFromTable(dataTable);
-                        Toastify({
-                            text: responseText,
-                            duration: 3000
-                        }).showToast();
-                    },
-                    error: function(responseText) {
-                        Toastify({
-                            text: responseText,
-                            duration: 3000,
-                            backgroundColor: "#f3616d",
-                        }).showToast();
-                    },
+                ajax_request("POST", post_url, post_data, function(data) {
+                    datatable.data.data.forEach(child => {
+                        var id = datatable.data.data.indexOf(child);
+                        if (child[0].text == id_category) {
+                            datatable.rows.remove(id);
+                        }
+                    });
                 });
             });
         }
         function zPageJS() {
             window.zTables.forEach((item, i) => {
                 item.on("datatable.page", function(page) {
-                    $("#zContent").find("a").click(magicLinks);
+                    $(".zTable").find("a").click(magicLinks);
                     deleteFromTable(item);
                 });
                 item.on("datatable.sort", function(column, direction) {
-                    $("#zContent").find("a").click(magicLinks);
+                    $(".zTable").find("a").click(magicLinks);
                     deleteFromTable(item);
                 });
+                deleteFromTable(item);
             });
-            deleteFromTable(window.zTables[0]);
         }
     </script>
 {/block}

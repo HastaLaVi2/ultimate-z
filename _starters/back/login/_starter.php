@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -13,28 +14,31 @@
  * to license@theultimatez.com so we can send you a copy immediately.
  *
  */
-
 class zPageStarter extends zPage {
     public function __construct($id_page = NULL, $id_lang = NULL) {
         parent::__construct($id_page, $id_lang);
     }
 
     public function _zStarter(array $data = NULL, $zSmarty = NULL) {
-        $zThis = zThis::get()->table;
         $zUserTools = $zSmarty->tpl_vars["zUserTools"]->value;
         $z = $zSmarty->tpl_vars["z"]->value;
 
         # call the zUser class for login form
-        if(!empty($data)) {
+        if (!empty($data)) {
+            $result = array();
+
             try {
+                $result["type"] = "success";
                 $data = $zUserTools->zUserLogin($data, $z->key);
-            } catch(Exception $e) {
-                $error = $e->getMessage();
-                $zSmarty->assign("error", $error);
+            } catch (Exception $e) {
+                $result["type"] = "error";
+                $result["message"] = $e->getMessage();
             }
+            
+            die(json_encode($result));
         }
 
-        if((isset($_SESSION["zLogged-" . $z->key]) && $_SESSION["zLogged-" . $z->key])) {
+        if ((isset($_SESSION["zLogged-" . $z->key]) && $_SESSION["zLogged-" . $z->key])) {
             if (isset($_GET["redirect"])) {
                 header("Location: ../" . $_GET["redirect"]);
             } else {

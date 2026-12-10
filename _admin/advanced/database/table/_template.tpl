@@ -31,7 +31,7 @@
         </ol>
     </nav>
 
-    <div class="whiteBack rad-15 pad-20 font-16">
+    <div class="whiteBack rad-big pad-20 font-16">
         {$zTools->zToolsFormWarning($success, $error)}
         {assign var=tableIn value=zDB::get()->table({$smarty.get.table})}
         {assign var=primaryKey value=zDB::get()->primaryKey({$smarty.get.table})}

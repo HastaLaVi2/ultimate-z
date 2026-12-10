@@ -38,7 +38,7 @@ function stringHTMLParse(doc, id, response) {
     if ($("#"+id).length) {
         $("#"+id).html(element);
         if (id == "zPages") {
-            $("#"+id).find("a").click(magicLinks);
+            $("#"+id).find("a").off("click").click(magicLinks);
         }
     }
 
@@ -48,8 +48,10 @@ function stringHTMLParse(doc, id, response) {
         document.title = $(doc.getElementsByTagName("title")[0]).first().text();
         var langcode = $(doc.getElementsByTagName("html")[0]).attr("lang");
         $("html").attr("lang", langcode);
-        $(doc).find("link[rel='alternate']").each(function(i) {
-            $($("link[rel='alternate']")[i]).attr("href", $(this).attr("href"));
+        // replace canonical + hreflang links with the new page's ones
+        $("head link[rel='canonical'], head link[rel='alternate'][hreflang]").remove();
+        $(doc).find("head link[rel='canonical'], head link[rel='alternate'][hreflang]").each(function() {
+            $("head").append($(this).clone());
         });
     }
 
@@ -63,6 +65,7 @@ function stringHTMLParse(doc, id, response) {
         if (window.zAdmin) {
             zTable();
         }
+        zNumber();
         zAnimate();
         newSystemPre();
         zMobVSzWeb();
@@ -78,23 +81,10 @@ function stringHTMLParse(doc, id, response) {
         preMagic();
         magic();
 
-        // do we have extra javascript function to be run on the new page?
-        // let's run it if we do, but we need to check if we have a function on the page at all.
-        var zPageJSS = [];
-
-        for (var x in window) {
-            if (typeof window[x] === "function" && x.indexOf("zPageJS") === 0) {
-                zPageJSS.push(x);
-            }
-        }
-        zPageJSS.forEach(function(item) {
-            window[item]();
-        });
-
         // if we have new links on our new page, lets assign them the magicLinks!
         // so that the proccess repeats itself, and no links should be load on itself.
         if (doc.getElementById("zContent").getElementsByTagName("A").length > 0) {
-            $("#zContent").find("a").click(magicLinks);
+            $("#zContent").find("a").off("click").click(magicLinks);
         }
     }
 }
@@ -151,6 +141,29 @@ function updatePage(page_url) {
 
             formButton();
         }
+
+        // do we have extra javascript function to be run on the new page?
+        // let's run it if we do, but we need to check if we have a function on the page at all.
+
+        // Step 1: Get all script elements in the HTML document
+        var scriptElements = document.querySelectorAll('script');
+
+        // Step 2: Iterate through each script element
+        scriptElements.forEach(function(script) {
+            // Step 3: Parse the content of each script element
+            var scriptContent = script.textContent || script.innerText;
+            
+            // Step 4: Extract JavaScript functions and execute those starting with "zPageJS"
+            var functionRegex = /function\s+([^\(]+)/g;
+            var match;
+            while ((match = functionRegex.exec(scriptContent)) !== null) {
+                var functionName = match[1];
+                // Step 5: Check if the function name starts with "zPageJS" and execute it
+                if (functionName.startsWith("zPageJS")) {
+                    window[functionName]();
+                }
+            }
+        });
 
         // when we are done, we can finish the loading and lift it up.
         detectEffect("#zLoad2", "#zLoad1", "after", function() {
@@ -230,7 +243,7 @@ function formButton() {
 
 $(document).ready(function() {
     // assign each link on the page the magic!
-    $("a").click(magicLinks);
+    $("a").off("click").click(magicLinks);
     formButton();
     window.currentURL = document.location.href.replace(document.location.hash, "").replace("#", "");
 });
@@ -243,7 +256,9 @@ $(window).on("load", function () {
 $(window).on("popstate", function (e) {
     var new_url = document.location.href.replace(document.location.hash, "").replace("#", "");
     if (new_url !== window.currentURL) {
+        detectEffect("#zLoad1", "#zLoad2", "before");
         updatePage(new_url);
+        window.scrollTo({ top: 0 });
     }
 });
 

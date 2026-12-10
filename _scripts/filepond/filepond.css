@@ -631,8 +631,29 @@
     margin: 0.25em;
 
     will-change: transform, opacity;
-
-    /* item children order */
+    border-radius: var(--radiusMiddle);
+    width: calc(20% - 0.7em);
+    overflow: hidden;
+}
+@media (max-width: 1400px) {
+    .filepond--item {
+        width: calc(25% - 0.5em);
+    }
+}
+@media (max-width: 1200px) {
+    .filepond--item {
+        width: calc(33.33% - 0.5em);
+    }
+}
+@media (max-width: 1000px) {
+    .filepond--item {
+        width: calc(50% - 0.5em);
+    }
+}
+@media (max-width: 768px) {
+    .filepond--item {
+        width: 100%;
+    }
 }
 .filepond--item > .filepond--panel {
     z-index: -1;

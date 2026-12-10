@@ -20,8 +20,14 @@ class zPageStarter extends zPage {
     }
 
     public function _zStarter(array $data = NULL, $zSmarty = NULL) {
-        $zThis = zThis::get()->table;
         $zUserTools = $zSmarty->tpl_vars["zUserTools"]->value;
+        $zContent = $zSmarty->tpl_vars["zContent"]->value;
+        $zUser = $zSmarty->tpl_vars["zUser"]->value;
+        $zThis = $zSmarty->tpl_vars["zThis"]->value;
+
+        if ($zUser->id_rank !== "1" && $zUser->id_rank !== "2") {
+            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
+        }
 
         if ($_GET["id_user"]) {
             $editUser = new zUser($_GET);
@@ -29,16 +35,31 @@ class zPageStarter extends zPage {
         }
 
         if (!empty($data)) {
+            $result = array();
+
             if (isset($data["form_type"]) && $data["form_type"] == "change-name") {
                 try {
                     $data = $zUserTools->zUserChangeName($data);
                     if ($data) {
-                        die($zThis["Change has been made."]);
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Change has been made.");
                     }
                 } catch(Exception $e) {
-                    $error = $e->getMessage();
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($error);
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
+                }
+            }
+
+            if (isset($data["form_type"]) && $data["form_type"] == "change-username") {
+                try {
+                    $data = $zUserTools->zUserChangeUsername($data);
+                    if ($data) {
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Change has been made.");
+                    }
+                } catch(Exception $e) {
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
             }
 
@@ -46,12 +67,12 @@ class zPageStarter extends zPage {
                 try {
                     $data = $zUserTools->zUserChangePassword($data);
                     if ($data) {
-                        die($zThis["Change has been made."]);
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Change has been made.");
                     }
                 } catch(Exception $e) {
-                    $error = $e->getMessage();
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($error);
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
             }
 
@@ -59,12 +80,12 @@ class zPageStarter extends zPage {
                 try {
                     $data = $zUserTools->zUserChangePicture($data);
                     if ($data) {
-                        die($zThis["Change has been made."]);
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Change has been made.");
                     }
                 } catch(Exception $e) {
-                    $error = $e->getMessage();
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($error);
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
             }
 
@@ -72,12 +93,12 @@ class zPageStarter extends zPage {
                 try {
                     $data = $zUserTools->zUserChangeLanguage($data);
                     if ($data) {
-                        die($zThis["Change has been made."] . " " . $zThis["Please refresh the page."]);
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Change has been made.") . " " . $zThis->value("Please refresh the page.");
                     }
                 } catch(Exception $e) {
-                    $error = $e->getMessage();
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($error);
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
             }
 
@@ -85,12 +106,12 @@ class zPageStarter extends zPage {
                 try {
                     $data = $zUserTools->zUserChangeRank($data);
                     if ($data) {
-                        die($zThis["Change has been made."]);
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Change has been made.");
                     }
                 } catch(Exception $e) {
-                    $error = $e->getMessage();
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($error);
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
             }
 
@@ -98,14 +119,16 @@ class zPageStarter extends zPage {
                 try {
                     $data = $zUserTools->zUserChangeEmail($data);
                     if ($data) {
-                        die($zThis["Change has been made."]);
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Change has been made.");
                     }
                 } catch(Exception $e) {
-                    $error = $e->getMessage();
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($error);
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
             }
+
+            die(json_encode($result));
         }
     }
 }

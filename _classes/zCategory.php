@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -13,7 +14,6 @@
  * to license@theultimatez.com so we can send you a copy immediately.
  *
  */
-
 if (strpos("$_SERVER[REQUEST_URI]", "zCategory.php") !== false) {
     header("location: index.php");
 }
@@ -34,10 +34,10 @@ class zCategory {
         $this->id = $id_category;
 
         # get the data for the zCategory for all zLanguages from the database.
-		$query = $db->select("SELECT * FROM zCategories WHERE id_category = '$this->id'");
+        $query = $db->select("SELECT * FROM zCategories WHERE id_category = '$this->id'");
 
         # get the data for the zCategory for given zLanguage from the database.
-		$query_tr = $db->select("SELECT * FROM zCategories_tr WHERE id_category = '$this->id' AND id_lang = '$id_lang'");
+        $query_tr = $db->select("SELECT * FROM zCategories_tr WHERE id_category = '$this->id' AND id_lang = '$id_lang'");
 
         # if we have a given zLanguage, let us assign the zLanguage-related properties.
         if (!empty($query_tr)) {
@@ -46,7 +46,10 @@ class zCategory {
             # and if we do not have information in the given zLanguage on the database,
             # assign all zLanguage-related properties based on the default zLanguage: English.
             $query_tr = $db->select("SELECT * FROM zCategories_tr WHERE id_category = '$this->id' AND id_lang = '1'");
-            $this->name = $query_tr[0]["value"];
+
+            if (!empty($query_tr)) {
+                $this->name = $query_tr[0]["value"];
+            }
         }
     }
 
@@ -55,12 +58,16 @@ class zCategory {
         what does it do   : get the zPages belong to the zCategory in question.
         returns           : PHP ARRAY
     */
-    public function zCategoryGetPages($id_lang = NULL) {
+    public function zCategoryGetPages($id_lang = 1, $lightweight = NULL) {
         # get the database.
         $db = zDB::get();
 
         # get the zPage ids belonging to this zCategory from the database.
-		$query = $db->select("SELECT * FROM zPagesCategories WHERE id_category = '$this->id' ORDER BY id_page");
+        $query = $db->select("SELECT p.id_page, t.value as page_name
+            FROM zPages p 
+            INNER JOIN zPagesCategories c ON c.id_page = p.id_page AND c.id_category = '$this->id'
+            INNER JOIN zPages_tr t ON t.id_page = p.id_page AND t.id_lang = '$id_lang'
+            WHERE p.area = 'front' AND p.id_page > 1000 AND p.status = 1 ORDER BY p.sort");
 
         # create an empty array.
         $names = array();
@@ -71,11 +78,37 @@ class zCategory {
                 # if so, let us create zPages out of them,
                 # then push the zPages into the $names array.
                 $id_page = $i["id_page"];
-                $zPage = new zPage($id_page, $id_lang);
-                array_push($names, $zPage);
+
+                if (isset($lightweight)) {
+                    $page_obj = [];
+                    $page_obj["id"] = $id_page;
+
+                    $page_obj["name"] = $i["page_name"];
+
+                    if (isset($lightweight["features"])) {
+                        $page_obj["features"] = [];
+                        foreach ($lightweight["features"] as $id_feature) {
+                            $feature = new zFeature($id_feature, $id_lang, $id_page);
+                            $page_obj["features"][$id_feature] = $feature;
+                        }
+                    }
+
+                    if (isset($lightweight["holders"])) {
+                        $page_obj["holders"] = [];
+                        foreach ($lightweight["holders"] as $id_holder => $data) {
+                            $holder = new zHolder($id_holder, $id_lang, $id_page, $data[0], $data[1]);
+                            $page_obj["holders"][$id_holder] = $holder;
+                        }
+                    }
+
+                    array_push($names, $page_obj);
+                } else {
+                    $zPage = new zPage($id_page, $id_lang);
+                    array_push($names, $zPage);
+                }
             }
         }
 
         return $names;
     }
- }
+}

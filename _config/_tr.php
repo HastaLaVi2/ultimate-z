@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -13,7 +14,6 @@
  * to license@theultimatez.com so we can send you a copy immediately.
  *
  */
-
 if (strpos("$_SERVER[REQUEST_URI]", "_tr.php") !== false) {
     header("location: index.php");
 }
@@ -27,13 +27,16 @@ $lang["Passwords do not match."] = "Şifreler eşleşmiyor.";
 $lang["A user with the exact name provided already exists."] = "Bu isme sahip bir kullanıcı zaten mevcut.";
 $lang["A site with the exact name provided already exists."] = "Bu isme sahip bir site zaten mevcut.";
 $lang["The user does not exists."] = "Kullanıcı mevcut değil.";
+$lang["Please enter a username."] = "Lütfen bir kullanıcı adı girin.";
 $lang["Please enter a name."] = "Lütfen bir ad girin.";
 $lang["Please enter a surname."] = "Lütfen bir soyad girin.";
 $lang["Please enter an email."] = "Lütfen bir eposta girin.";
 $lang["Please enter a password."] = "Lütfen bir şifre girin.";
 $lang["Please enter password again."] = "Lütfen şifrenizi tekrar girin.";
 $lang["Please enter a site name."] = "Lütfen bir site adı girin.";
+$lang["Please enter a date."] = "Lütfen bir tarih girin.";
 $lang["Please choose a rank."] = "Lütfen bir rütbe seçin.";
+$lang["Please fill out the field."] = "Lütfen zorunlu alanı doldurun.";
 $lang["Wrong password."] = "Yanlış şifre.";
 $lang["Your message was sent, we will be back to you on that shortly."] = "Mesajınız iletildi, kısa sürede size dönüş yapacağız.";
 $lang["Change has failed."] = "Değişiklik başarısız oldu.";
@@ -41,9 +44,15 @@ $lang["Change has been made."] = "Değişiklik yapıldı.";
 $lang["Please refresh the page."] = "Lütfen sayfayı yenileyin.";
 $lang["Page created."] = "Sayfa oluşturuldu.";
 $lang["Page deleted."] = "Sayfa silindi.";
+$lang["Page sort updated."] = "Sayfa sırası güncellendi.";
 $lang["Category created."] = "Kategori oluşturuldu.";
 $lang["Category deleted."] = "Kategori silindi.";
 $lang["Now go to the edit page."] = "Şimdi düzenleme sayfasına gidin.";
+$lang["Please fill in the fields."] = "Lütfen boş bıraktığınız alanları doldurun.";
+$lang["Don't you have an account yet?"] = "Henüz bir hesabın yok mu?";
+$lang["Your message has been sent."] = "Mesajınız gönderildi.";
+$lang["Your message could not been sent. Mailer Error: "] = "Mesajınız gönderilemedi. Mail Hatası: ";
+$lang["Your message could not been sent."] = "Mesajınız gönderilemedi.";
 
 # MEDIA ISSUES
 $lang["File is not an image nor a video."] = "Dosya bir fotoğraf veya video değil.";
@@ -63,14 +72,25 @@ $lang["Layouts"] = "Düzen";
 $lang["Error"] = "Hata";
 $lang["View"] = "Görüntüle";
 $lang["Advanced"] = "İleri Düzey";
+$lang["Develop"] = "Geliştir";
 $lang["Button"] = "Buton";
 $lang["Link"] = "Bağlantı";
+$lang["to"] = "ila";
+$lang["Copyright"] = "Telif Hakkı";
+$lang["All rights reserved."] = "Tüm hakları saklıdır.";
+$lang["Information"] = "Bilgiler";
+$lang["Warning!"] = "Uyarı!";
+$lang["See All"] = "Hepsini Gör";
+$lang["Copy"] = "Kopyala";
+$lang["Sort by"] = "Sıralama";
+$lang["Load More"] = "Daha Fazla Yükle";
 
 # zSETUP
 $lang["or"] = "veya";
 $lang["Setup."] = "Kurulum.";
 $lang["Choose a language to start."] = "Başlamak için bir dil seçin.";
 $lang["Input your data to create your own control panel."] = "Kendi kontrol panelini oluşturmak için bilgilerini girin.";
+$lang["Input your data to log in your own control panel."] = "Kendi kontrol paneline giriş yapmak için bilgilerini girin.";
 $lang["Thanks for choosing"] = "Bizi seçtiğiniz için teşekkürler";
 $lang["ultimate Z."] = "ultimate Z.";
 $lang["Test your database connection."] = "Veritabanı bağlantınızı test edin.";
@@ -89,6 +109,7 @@ $lang["Connection cannot be established with this user."] = "Bu kullanıcıyla b
 $lang["Site created."] = "Site oluşturuldu.";
 
 # zFORM
+$lang["Username"] = "Kullanıcı Adı";
 $lang["Name"] = "Ad";
 $lang["Surname"] = "Soyadı";
 $lang["Email"] = "Eposta";
@@ -101,6 +122,7 @@ $lang["Create"] = "Oluştur";
 $lang["Keep me logged in"] = "Beni Hatırla";
 $lang["Log in"] = "Giriş Yap";
 $lang["Log out"] = "Çıkış Yap";
+$lang["Sign Up"] = "Üye Ol";
 $lang["Site name"] = "Site adı";
 $lang["Save"] = "Kaydet";
 $lang["Send"] = "Gönder";
@@ -120,6 +142,22 @@ $lang["Database"] = "Veritabanı";
 $lang["New Database"] = "Yeni Veritabanı";
 $lang["Category"] = "Kategori";
 $lang["Update"] = "Güncelle";
+$lang["Number"] = "Sayı";
+$lang["Option"] = "Seçenek";
+$lang["Date"] = "Tarih";
+$lang["Dates"] = "Tarihler";
+$lang["Daterange"] = "Tarih Aralığı";
+$lang["Value"] = "Değer";
+$lang["Options"] = "Seçenekler";
+$lang["Multiple"] = "Birden fazla değerli";
+$lang["Currency"] = "Para Birimi";
+$lang["National ID"] = "TC Kimlik No";
+$lang["Phone"] = "Telefon";
+$lang["Cancel"] = "İptal";
+$lang["Ok"] = "Tamam";
+$lang["Clean dates"] = "Tarihleri temizle";
+$lang["Select all"] = "Tümünü seç";
+$lang["Deselect all"] = "Tüm seçimi kaldır";
 
 # zLOGIN
 $lang["Log in with your data that you entered during installation."] = "Kurulum sırasında girdiğiniz bildileri kullanarak giriş yapın.";
@@ -149,6 +187,7 @@ $lang["Total Views by Period"] = "Zamana Göre Toplam Görüntülenme";
 
 # zSETTINGS
 $lang["Change Rank"] = "Rütbeyi Değiştir";
+$lang["Change Username"] = "Kullanıcı Adını Değiştir";
 $lang["Change Name"] = "Adı Değiştir";
 $lang["Change Password"] = "Şifre Değiştir";
 $lang["Change Language"] = "Dili Değiştir";
@@ -170,11 +209,35 @@ $lang["Please make sure you are accepting any possible errors when you update th
 $lang["Updating"] = "Güncelleniyor";
 $lang["Please wait, your ultimate Z is upping..."] = "Lütfen bekleyin, ultimate Z'niz yükseltiliyor...";
 $lang["Are you sure you want to update ultimate Z?"] = "ultimate Z'yi güncellemek istediğinize emin misiniz?";
+$lang["E-commerce Options"] = "E-ticaret Ayarları";
+$lang["If this is to be an e-commerce network, enable the switch."] = "Eğer bu bir e-ticaret platformu olacaksa, bu seçeneği etkinleştirin.";
+$lang["Enable e-commerce settings"] = "E-ticaret ayarlarını etkinleştir";
+$lang["Disable e-commerce settings"] = "E-ticaret ayarlarını devre dışı bırak";
+$lang["Select Login Type for ultimate Z"] = "ultimate Z için Bir Giriş Yöntemi Seçin";
+$lang["Select a Type"] = "Bir Tip Seçin";
+$lang["Name and Surname"] = "Ad ve Soyad";
+$lang["Date Format"] = "Tarih Formatı";
+$lang["European Format"] = "Avrupa Formatı";
+$lang["American Format"] = "Amerika Formatı";
+$lang["E-commerce Type"] = "E-ticaret Tipi";
+$lang["Form Settings"] = "Form Ayarları";
+$lang["Number Format"] = "Sayı Ayarları";
+$lang["Thousands Separator"] = "Binlik Ayracı";
+$lang["Decimals"] = "Küsurat Basamak Sayısı";
+$lang["Decimal Point"] = "Küsurat Ayracı";
+$lang["Pagination Type"] = "Sayfalandırma Tipi";
+$lang["Infinite scroll"] = "Sonsuz kaydırma";
+$lang["Pagination"] = "Sayfalandırma";
+$lang["Caches have been cleared."] = "Ön bellek temizlendi.";
+$lang["Clear Caches"] = "Ön Belleği Temizle";
+$lang["This action will erase all caches from your website."] = "Bu işlem sitenizin ön belleğindeki tüm veriyi silecektir.";
+$lang["Time & Number Options"] = "Zaman & Sayı Ayarları";
 
 # zPAGE EDIT
 $lang["View Page"] = "Sayfayı Görüntüle";
 $lang["Page List"] = "Sayfa Listesi";
-$lang["Name"] = "Ad";
+$lang["Sort by Category"] = "Kategoriye göre Filtrele";
+$lang["Sort"] = "Sıra";
 $lang["Template"] = "Şablon";
 $lang["Choose a Template"] = "Bir Şablon Seç";
 $lang["Edit"] = "Düzenle";
@@ -202,6 +265,11 @@ $lang["Page status"] = "Sayfa durumu";
 $lang["Determine whether the page should active or not."] = "Sayfanın aktif olarak görüntülenip görüntülenemeyeceğini belirleyin.";
 $lang["Hide upload panel."] = "Yükleme ekranını gizle.";
 $lang["Click to upload your media."] = "Medya yüklemek için tıklayın.";
+$lang["Please enter a valid page url."] = "Lütfen geçerli bir sayfa url'si girin.";
+$lang["A page with the same url already exists."] = "Bu url'ye sahip bir sayfa zaten mevcut.";
+$lang["Variations"] = "Varyasyonlar";
+$lang["Save and edit the page"] = "Kaydet ve sayfayı düzenle";
+$lang["Save and add a new page"] = "Kaydet ve yeni sayfa ekle";
 
 # zCATEGORY EDIT
 $lang["Category List"] = "Kategori Listesi";
@@ -218,6 +286,18 @@ $lang["Number of Rows"] = "Satır Sayısı";
 $lang["Add a User"] = "Yeni Bir Kullanıcı Ekle";
 $lang["Delete User"] = "Kullanıcıyı Sil";
 $lang["Are you sure you want to delete this user?"] = "Bu kullanıcıyı silmek istediğinize emin misiniz?";
+$lang["My Addresses"] = "Adreslerim";
+$lang["Add New Address"] = "Yeni Adres Ekle";
+$lang["Edit Address"] = "Adresi Düzenle";
+$lang["Address Name"] = "Adres Adı";
+$lang["Address Line 1"] = "Adres Satırı 1";
+$lang["Address Line 2"] = "Adres Satırı 2";
+$lang["Country"] = "Ülke";
+$lang["City"] = "Şehir";
+$lang["Zip Code"] = "Posta Kodu";
+$lang["Delete Address"] = "Adresi Sil";
+$lang["Are you sure you want to delete this address?"] = "Bu adresi silmek istediğinize emin misiniz?";
+$lang["Profile Settings"] = "Profil Ayarları";
 
 # zFAVICON
 $lang["Desktop Browsers"] = "Masaüstü Tarayıcıları";
@@ -247,7 +327,22 @@ $lang["Theme Color"] = "Tema Rengi";
 $lang["Creating Files"] = "Dosyalar Oluşturuluyor";
 $lang["Wait until your files created..."] = "Lütfen dosyalarınız oluşturulurken biraz bekleyin...";
 
-# zMedia
+# zHOLDERS
+$lang["Holders List"] = "Tutucu Listesi";
+$lang["Add New Holder"] = "Yeni Tutucu Ekle";
+$lang["Edit Holder"] = "Tutucuyu Düzenle";
+$lang["Partials"] = "Kısımlar";
+$lang["Partial Type"] = "Kısım Tipi";
+$lang["Partial Name"] = "Kısım Adı";
+$lang["Input"] = "Kısa Metin";
+$lang["Image"] = "Görsel";
+$lang["Images"] = "Görseller";
+$lang["Checklist"] = "Kontrol Listesi";
+$lang["Feature"] = "Özellik";
+$lang["Feature List"] = "Özellik Listesi";
+$lang["Empty"] = "Boş";
+
+# zMEDIA
 $lang["Create New Folder"] = "Yeni Klasör Oluştur";
 $lang["Size"] = "Boyut";
 $lang["Modified"] = "Son değiştirilme";
@@ -271,6 +366,105 @@ $lang["Files of this type are not allowed."] = "Bu uzantıya sahip dosyalara izi
 $lang["Enter a New Name"] = "Yeni Bir Ad Girin";
 $lang["Files successfully copied."] = "Dosyalar başarıyla kopyalandı.";
 $lang["Files successfully cut."] = "Dosyalar başarıyla kesildi.";
+$lang["Preview"] = "Önizleme";
+
+# zBUILDS
+$lang["Installed Builds"] = "Yüklü Geliştirmeler";
+$lang["Install a Build"] = "Bir Geliştirme Yükleyin";
+$lang["Installed Scripts"] = "Yüklü Paketler";
+$lang["Please wait, do not close this window."] = "Lütfen bekleyin, bu pencereyi kapatmayın.";
+
+# zCOMMERCE
+if (isset($z) && isset($z->eCommerce_type)) {
+    $lang["Product"] = $z->eCommerce_type == "product" ? "Ürün" : "Rezervasyon";
+    $lang["Products"] = $z->eCommerce_type == "product" ? "Ürünler" : "Rezervasyonlar";
+    $lang["product"] = $z->eCommerce_type == "product" ? "ürün" : "rezervasyon";
+    $lang["products"] = $z->eCommerce_type == "product" ? "ürünler" : "rezervasyonlar";
+    $lang["Order"] = $z->eCommerce_type == "product" ? "Sipariş" : "Rezervasyon";
+    $lang["Orders"] = $z->eCommerce_type == "product" ? "Siparişler" : "Rezervasyonlar";
+    $lang["order"] = $z->eCommerce_type == "product" ? "sipariş" : "rezervasyon";
+    $lang["orders"] = $z->eCommerce_type == "product" ? "siparişler" : "rezervasyonlar";
+    $lang["This is a product page"] = "Bu sayfa, bir " . $lang["product"] . " sayfasıdır";
+    $lang["Determine whether the page is a product page or not."] = "Sayfanın bir " . $lang["product"] . " sayfası olup olmadığını belirleyin.";
+    $lang["Product Features List"] = $lang["Product"] . " Özellikleri Listesi";
+    $lang["Check this, if you want your product to be available when its status set to this."] = "Bunu işaretleyin, eğer bir " . $lang["product"] . " bu duruma getirildiğinde uygun olmasını istiyorsanız.";
+    $lang["This product is available."] = "Bu " . $lang["product"] . " müsait.";
+    $lang["This product is not available."] = "Bu " . $lang["product"] . " müsait değil.";
+    $lang["Product Details"] = $lang["Product"] . " Detayları";
+    $lang["My Orders"] = "Yaptığım " . ucfirst($lang["orders"]);
+    $lang["Order Date"] = $lang["Order"] . " Tarihi";
+    $lang["Order Summary"] = $lang["Order"] . " Özeti";
+    $lang["Your order has been made."] = $lang["Product"] . " bilgileriniz alındı.";
+    $lang["Go to your orders."] = ucfirst($lang["orders"]) . " sayfasına gidin.";
+    $lang["Make order"] = $lang["Order"] . " Yap";
+    $lang["Product List"] = $lang["Product"] . " Listesi";
+    $lang["Delete Order"] = $lang["Order"] . ($z->eCommerce_type == "product" ? "i" : "u") . " Sil";
+    $lang["Are you sure you want to delete this order?"] = "Bu " . $lang["order"] . ($z->eCommerce_type == "product" ? "i" : "u") . " silmek istediğinize emin misiniz?";
+    $lang["Order deleted."] = $lang["Order"] . " silindi.";
+    $lang["Maximum Products Per Page"] = "Sayfa Başına Maksimum " . $lang["Product"] . " Sayısı";
+    $lang["Total Orders"] = "Toplam " . ucfirst($lang["orders"]);
+    $lang["Total Orders by Day"] = "Güne Göre Toplam " . ucfirst($lang["orders"]);
+    $lang["Latest Orders"] = "Son " . ucfirst($lang["orders"]);
+    $lang["This is an all-products page"] = "Bu sayfa bir tüm-" . $lang["products"] . " sayfasıdır";
+    $lang["Determine if the page has a list of products content, to get the necessary functions working from the serverside."] = "Bu sayfada " . $lang["products"] . " listesinin bulunduğu bir bölüm varsa işaretleyin, böylelikle sunucu tarafındaki fonksiyonlara erişim sağlanabilecek.";
+}
+$lang["Product*"] = "Ürün";
+$lang["Reservation*"] = "Rezervasyon";
+$lang["E-commerce"] = "E-ticaret";
+$lang["Add New Feature"] = "Yeni Özellik Ekle";
+$lang["Edit Feature"] = "Özelliği Düzenle";
+$lang["Feature Type"] = "Özellik Tipi";
+$lang["Delete Feature"] = "Özelliği Sil";
+$lang["Are you sure you want to delete this feature?"] = "Bu özelliği silmek istediğinize emin misiniz?";
+$lang["Feature created."] = "Özellik oluşturuldu.";
+$lang["Feature deleted."] = "Özellik silindi.";
+$lang["Feature sort updated."] = "Özellik sırası güncellendi.";
+$lang["Currency Symbol"] = "Para Birimi Sembolü";
+$lang["Status List"] = "Durum Listesi";
+$lang["Add New Status"] = "Yeni Durum Ekle";
+$lang["Edit Status"] = "Durumu Düzenle";
+$lang["Delete Status"] = "Durumu Sil";
+$lang["Are you sure you want to delete this status?"] = "Bu durumu silmek istediğinize emin misiniz?";
+$lang["Status created."] = "Durum oluşturuldu.";
+$lang["Status deleted."] = "Durum silindi.";
+$lang["Payment Plan"] = "Ödeme Planı";
+$lang["Price Left on Entrance"] = "Girişte Kalan Ödeme";
+$lang["Night"] = "Gece";
+$lang["Total Price"] = "Toplam Fiyat";
+$lang["Proceed to Payment"] = "Ödemeye Geç";
+$lang["Payment Date"] = "Ödeme Tarihi";
+$lang["Visiting Dates"] = "Ziyaret Tarihleri";
+$lang["Payment Details"] = "Ödeme Detayları";
+$lang["Your Address"] = "Adresiniz";
+$lang["Your E-mail"] = "E-mail Adresiniz";
+$lang["Your National ID"] = "TC Kimlik Numaranız";
+$lang["Payment Method"] = "Ödeme Yöntemi";
+$lang["Successful"] = "Başarılı";
+$lang["View Details"] = "Detayları Gör";
+$lang["Filters"] = "Filtreler";
+$lang["Showing results for:"] = "Şu aramanın sonuçları gösteriliyor:";
+$lang["Customer"] = "Müşteri";
+$lang["Customer Information"] = "Müşteri Bilgileri";
+$lang["Price 1"] = "Toplam Fiyat";
+$lang["Price 2"] = "Kalan Fiyat";
+$lang["Card Number"] = "Kart Numarası";
+$lang["Expiration"] = "Son Kullanma";
+$lang["Security Code"] = "Güvenlik Kodu";
+$lang["Make Your Payment"] = "Ödemeni Yap";
+$lang["Edit Payment Method"] = "Ödeme Yöntemini Düzenle";
+$lang["Send Payment Information"] = "Ödeme Bilgilerini Gönder";
+$lang["Link copied."] = "Bağlantı kopyalandı.";
+$lang["Mail has been sent."] = "Eposta gönderildi.";
+$lang["Thank you for your interest in us. Here's your down-payment information. If this is not your doing, you can dismiss this e-mail."] = "Bizi tercih ettiğiniz için teşekkür ederiz. Ön ödeme bilgileriniz buradadır. Eğer bu durumdan haberiniz yoksa bu e-postayı görmezden gelebilirsiniz.";
+$lang["to make your payment"] = "ödemenizi yapın";
+$lang["Your Payment Information"] = "Ödeme Bilgileriniz";
+$lang["Select a Bank"] = "Bir Banka Seçin";
+$lang["Store Number"] = "Mağaza Numarası";
+$lang["API User"] = "API Kullanıcısı";
+$lang["API User Password"] = "API Kullanıcı Şifresi";
+$lang["Payment Model"] = "Ödeme Modeli";
+$lang["Store Key"] = "Store Key";
+$lang["Bank Number"] = "Banka Numarası";
 
 # SCRIPT: simple-datatables
 $lang["entries per page"] = "gösterilen öge sayısı";

@@ -14,13 +14,13 @@
  *}
 
 <header class="floatingTheSpace fixed displayNone zMob1200-no index-50">
-    <div class="pointThis text5 button-sidebar inLine">
+    <div class="pointThis text5 button-sidebar inLine top--5">
         <i class="fas fa-bars font-25"></i>
     </div>
 </header>
 <nav class="floatingTheRight top-30 right-30 fixed index-50">
     <a href="{$zContent->srcFull["_main"]}" target="_blank" class="inLine colTop pointThis right-30 rightText index-10">
-        <div class="no zMob768-displayNone">
+        <div class="no zMob768-displayNone" id="siteNameLeft">
             <div class="inLine verMid font-15">
                 {zThis z="View"}
                 <div class="font-12">{$z->name}</div>
@@ -40,10 +40,10 @@
         </div>
     </div>
     <div class="zShow-userMenu displayNone">
-        <div class="floatingTheRight whiteBack rad-15 pad-20 index-10 width-250 zShadow font-16">
+        <div class="floatingTheRight whiteBack rad-big pad-20 index-10 width-250 zShadow font-16">
             <div class="font-14 weight-700 gray3 bottom-10">{zThis z="Hello"}, {$zUser->name}!</div>
             <a href="{$zContent->srcFull["_main"]}" target="_blank" class="displayNone zMob768-no">
-                <div class="left--20 right--20 padTB-10 padLR-20 zHov-grayBack1 animSlow gray3 boldSoG1 boldNoL boldNoR boldNoT boldMin-1">
+                <div id="siteNameRight" class="left--20 right--20 padTB-10 padLR-20 zHov-grayBack1 animSlow gray3 boldSoG1 boldNoL boldNoR boldNoT boldMin-1">
                     <div class="inLine verMid">
                         <i class="fas fa-home padR-10"></i>
                     </div>
@@ -53,14 +53,16 @@
                     </div>
                 </div>
             </a>
+            {if $zUser->id_rank == "1" || $zUser->id_rank == "2"}
             <a href="{$zContent->srcFull["_main"]}_admin/profile/">
                 <div class="left--20 right--20 padTB-10 padLR-20 zHov-grayBack1 animSlow gray3">
                     <i class="fas fa-id-badge padR-10"></i>
                     {$zPageTools->zPageGetPageName("11", $zUser->id_lang)}
                 </div>
             </a>
-            <a href="{$zContent->srcFull["_main"]}_admin/logout/" class="forceLink">
-                <div class="left--20 right--20 bottom--20 rad-b-15 padTB-10 padLR-20 zHov-grayBack1 animSlow gray3 boldSoG1 boldNoL boldNoR boldNoB boldMin-1">
+            {/if}
+            <a id="zLogout" href="{$zContent->srcFull["_main"]}_admin/logout/" class="forceLink">
+                <div class="left--20 right--20 bottom--20 rad-b-big padTB-10 padLR-20 zHov-grayBack1 animSlow gray3 boldSoG1 boldNoL boldNoR boldNoB boldMin-1">
                     <i class="fas fa-sign-out-alt padR-10"></i>
                     {zThis z="Log out"}
                 </div>

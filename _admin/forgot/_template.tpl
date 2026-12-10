@@ -29,8 +29,7 @@
                 {if $changeToken}
                     <p class="font-27_2 gray2 bottom-48">{zThis z="Enter a new password for your account."}</p>
                     <form id="zUser-forgot-form" class="zForm" method="POST" role="form" action="{$zContent->base_uri}">
-                        {$zTools->zToolsFormWarning($success, $error)}
-                        <div class="help-box zShow-DBHelp whiteText animation pad-16 rad-4 bottom-10 displayNone">
+                        <div class="help-box zShow-DBHelp whiteText animation pad-16 rad-small bottom-10 displayNone">
                             <span class="padR-50"></span>
                             <div class="zTog-DBHelp pointThis floatingTheRight row-12 pad-13 font-25_6">
                                 <i class="far fa-times"></i>
@@ -44,21 +43,20 @@
                                 <i class="fas fa-shield-alt"></i>
                             </div>
                         </div>
-                        <div class="help-box top-10 bottom-25 rad-4"></div>
+                        <div class="help-box top-10 bottom-25 rad-small"></div>
                         <div>
                             <input name="confirm_password" id="confirm_password" type="password" class="padL-45" placeholder="{zThis z="Confirm Password"}">
                             <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                                 <i class="fas fa-shield-alt"></i>
                             </div>
                         </div>
-                        <div class="help-box top-10 bottom-25 rad-4"></div>
+                        <div class="help-box top-10 bottom-25 rad-small"></div>
                         <button id="btnSubmit" class="zButton primary widthAll zShadow5">{zThis z="Send"}</button>
                     </form>
                 {else}
                     <p class="font-27_2 gray2 bottom-48">{zThis z="Input your email and we will send you reset password link."}</p>
                     <form id="zUser-forgot-form" class="zForm" method="POST" role="form" action="{$zContent->base_uri}">
-                        {$zTools->zToolsFormWarning($success, $error)}
-                        <div class="help-box zShow-DBHelp whiteText animation pad-16 rad-4 bottom-10 displayNone">
+                        <div class="help-box zShow-DBHelp whiteText animation pad-16 rad-small bottom-10 displayNone">
                             <span class="padR-50"></span>
                             <div class="zTog-DBHelp pointThis floatingTheRight row-12 pad-13 font-25_6">
                                 <i class="far fa-times"></i>
@@ -71,7 +69,7 @@
                                 <i class="fas fa-envelope"></i>
                             </div>
                         </div>
-                        <div class="help-box top-10 bottom-25 rad-4"></div>
+                        <div class="help-box top-10 bottom-25 rad-small"></div>
                         <button id="btnSubmit" class="zButton primary widthAll zShadow5">{zThis z="Send"}</button>
                     </form>
                 {/if}
@@ -92,16 +90,16 @@
             type: "POST",
             url: $(this).attr("action"),
             data: $(this).serialize(),
-            success: function(responseText) {
+            success: function(response) {
+                var data = JSON.parse(response);
                 var helpBox = $(".help-box");
-                if (responseText.includes("A renew link has been sent") || responseText.includes("Password updated")
-                    || responseText.includes("bir yenileme bağlantısı gönderildi") || responseText.includes("Şifre güncellendi")) {
+                
+                if (data["type"] == "success") {
                     helpBox.removeClass("displayNone").removeClass("alertBack").addClass("succBack");
-                    helpBox.find("span").text(responseText.split("~").pop());
                 } else {
                     helpBox.removeClass("displayNone").removeClass("succBack").addClass("alertBack");
-                    helpBox.find("span").text(responseText.split("~").pop());
                 }
+                helpBox.find("span").text(data["message"]);
             }
         });
     });

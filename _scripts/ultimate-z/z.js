@@ -254,6 +254,7 @@ function detecting(zClass, property, pseudo, vendor) {
                     // there should not be a px at the end of a color or a z-index value
                     if (value && (
                         cssColors.includes(value) ||
+                        property == "flex" ||
                         property == "z-index" ||
                         property == "background" ||
                         zClass.startsWith("mortal") ||
@@ -400,10 +401,16 @@ function zDetect() {
     detecting("bottom", "margin-bottom");
     detecting("left", "margin-left");
     detecting("right", "margin-right");
+    detecting("zTop", "top");
+    detecting("zBottom", "bottom");
+    detecting("zLeft", "left");
+    detecting("zRight", "right");
     detecting("height");
     detecting("minH", "min-height");
+    detecting("maxH", "max-height");
     detecting("width");
     detecting("minW", "min-width");
+    detecting("maxW", "max-width");
     detecting("square", ["height", "width"]);
     detecting("boldMin", "border-width");
     detecting("rad", "border-radius");
@@ -432,6 +439,9 @@ function zDetect() {
     detecting("blur", "filter-blur", null, "o");
     detecting("rotate", "transform-rotate");
     detecting("fadeIn", "animation", null, ["webkit", "moz", "ms", "o"], "ease-out forwards");
+    detecting("flex");
+    detecting("gridA", "grid-area");
+    detecting("gap");
     zBetween();
     zHorizon();
 
@@ -592,6 +602,13 @@ function zMobVSzWeb() {
                 // for example, if we have pad-10 in our element and our zMob class is pad-20
                 // we should remove pad-10 and add pad-20 instead
                 var alreadyClasses = value.getAttribute("class");
+                // FIREFOX ISSUE:
+                // in Firefox browser, the zLevels array is always sorted by strings being smaller than the numbers,
+                // thus, the first item is the "zWeb", rather than the last.
+                // in other browsers the last item of the zLevels is the zWeb value,
+                // first, second, third etc. values are numbers such as 678, 1024 etc...
+                // detect if we are on Firefox or other browsers.
+                var compareToWinW = zLevels[0][0] == "zWeb" ? zLevels[zLevels.length-1][0] : zLevels[zLevels.length-2][0];
                 // these are the catches of the system,
                 // when we have multiple zMob attributes, we should always check
                 // the upper or below stage classes to see if they have the same
@@ -607,7 +624,7 @@ function zMobVSzWeb() {
                         }
                         check[zClass] = true;
                     }
-                } else if (v[0] == "zWeb" && winW > zLevels[zLevels.length-2][0]) {
+                } else if (v[0] == "zWeb" && winW > compareToWinW) {
                     if (zWeb) {
                         value.setAttribute("class", zWeb.join(" "));
                     }
@@ -824,11 +841,25 @@ function zHorizon() {
 
     element.forEach(function(item) {
         item.addEventListener("wheel", (event) => {
-            event.preventDefault();
-
-            item.scrollBy({
-                left: event.deltaY < 0 ? -30 : 30,
-            });
+            // block if event.deltaY==0
+            if( !event.deltaY ) return;
+            // Set scrollDirection (-1 = up // 1 = down)
+            let scrollDirection = (event.deltaY > 0) ? 1 : -1;
+            // convert vertical scroll into horizontal
+            item.scrollLeft += 30 * scrollDirection;
+            let scrollLeft = Math.round(item.scrollLeft);
+            // calculate box total vertical scroll 
+            let maxScrollLeft = Math.round(item.scrollWidth - item.clientWidth);
+            // if element scroll has not finished scrolling
+            // prevent window to scroll
+            if ( 
+                (scrollDirection === -1  && scrollLeft > 0) ||
+                (scrollDirection === 1 && scrollLeft < maxScrollLeft ) 
+            ) {
+                event.preventDefault();
+            }
+            // done!
+            return true;
         });
 
         let isDown = false;
@@ -910,6 +941,34 @@ function zAnimate() {
     });
 }
 
+/********************/
+/***** zNumber *****/
+/******************/
+
+function zNumber() {
+    var zNumber = document.querySelectorAll("[class*='zNumber']");
+    if (zNumber && zNumber.length > 0) {
+        zNumber.forEach(function(v) {
+            var plus = document.createElement("div");
+            plus.classList.add("back7", "borderForm", "text6", "pointThis");
+            plus.style.borderWidth = "1px";
+            plus.style.padding = "10px";
+            var minus = plus.cloneNode(true);
+            minus.innerHTML = "<i class='fa-solid fa-minus'></i>";
+            plus.innerHTML = "<i class='fa-solid fa-plus'></i>";
+            v.firstElementChild.readOnly = true;
+            v.appendChild(plus);
+            v.insertBefore(minus, v.firstChild);
+            minus.addEventListener("click", function(e) {
+                this.nextElementSibling.value = Number(this.nextElementSibling.value) - Number(v.getAttribute("step"));
+            });
+            plus.addEventListener("click", function(e) {
+                this.previousElementSibling.value = Number(this.previousElementSibling.value) + Number(v.getAttribute("step"));
+            });
+        });
+    }
+}
+
 /***********************************/
 /***** run the magical things *****/
 /*********************************/
@@ -921,10 +980,14 @@ document.addEventListener("touchmove", function(event) {
 );
 
 document.addEventListener("DOMContentLoaded", function(event) {
+    zNumber();
     zAnimate();
-    newSystemPre();
-    zMobVSzWeb();
-    zDetect();
+    // already done by zEarly() at the end of <body> (before the first paint)
+    if (!window.zEarlyDone) {
+        newSystemPre();
+        zMobVSzWeb();
+        zDetect();
+    }
     zTog();
     zRemove();
     zShadow();
@@ -951,3 +1014,16 @@ window.addEventListener("resize", function(event) {
     zDetect();
     magic();
 });
+
+/*
+    zEarly: called from an inline script at the end of <body>, so that the generated
+    utility classes (pad-*, font-*, ...) and zMob classes exist before the first paint.
+    without this, the whole page shifts after DOMContentLoaded (CLS).
+*/
+function zEarly() {
+    if (window.zEarlyDone) return;
+    newSystemPre();
+    zMobVSzWeb();
+    zDetect();
+    window.zEarlyDone = true;
+}

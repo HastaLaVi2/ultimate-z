@@ -25,5 +25,8 @@ class zPageStarter extends zPage {
         $mainMenu = new zCategory(1, $zContent->language->id);
         $mainMenuPages = $mainMenu->zCategoryGetPages($zContent->language->id);
         $zSmarty->assign("mainMenu", $mainMenuPages);
+
+        $contact_page = new zPage(1002, $zContent->language->id);
+        $zSmarty->assign("contact", $contact_page);
     }
 }

@@ -16,4 +16,4 @@
 
 include_once("../../__start.php");
 setcookie("zUser-".$z->key, null, -1, "/");
-$zUserTools->zUserLogout();
+$zUserTools->zUserLogout(isset($_GET["location"]) ? $_GET["location"] : "../login/");

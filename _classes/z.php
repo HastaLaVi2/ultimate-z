@@ -44,6 +44,28 @@ class z {
 
     # e-commerce?
     public $eCommerce;
+    public $eCommerce_type;
+    public $eCommerce_pagination;
+    public $eCommerce_national_id;
+    public $eCommerce_maximum_products;
+
+    # time & currency
+    public $date_js;
+    public $date_php;
+    public $eCommerce_date_format_js;
+    public $eCommerce_date_format_php;
+    public $cur_thousands_separator;
+    public $cur_decimals;
+    public $cur_decimal_point;
+    public $eCommerce_currency_thousands_separator;
+    public $eCommerce_currency_decimals;
+    public $eCommerce_currency_decimal_point;
+
+    # main template of the website?
+    public $main_template;
+
+    # login type for the whole ultimate Z.
+    public $login_type;
 
     # construct the object.
     public function __construct($id_site = NULL) {
@@ -64,7 +86,29 @@ class z {
             $this->status = $query[0]["status"];
             $this->error = $query[0]["error"];
             $this->creation = $query[0]["create_date"];
+            $this->main_template = $query[0]["main_template"];
+            $this->login_type = $query[0]["login_type"];
+
+            # eCommerce settings 
             $this->eCommerce = $query[0]["e_commerce"];
+
+            $settings = json_decode($query[0]["e_commerce_settings"], true);
+            $this->eCommerce_type = $settings["type"];
+            $this->eCommerce_pagination = $settings["pagination_type"];
+            $this->eCommerce_national_id = $settings["national_id"];
+            $this->eCommerce_maximum_products = $settings["maximum_products"];
+
+            $time_cur = json_decode($query[0]["time_currency"], true);
+            $this->date_js = $time_cur["date_format_js"];
+            $this->date_php = $time_cur["date_format_php"];
+            $this->eCommerce_date_format_js = $time_cur["date_format_js"];
+            $this->eCommerce_date_format_php = $time_cur["date_format_php"];
+            $this->cur_thousands_separator = $time_cur["currency_thousands_separator"];
+            $this->cur_decimals = $time_cur["currency_decimals"];
+            $this->cur_decimal_point = $time_cur["currency_decimal_point"];
+            $this->eCommerce_currency_thousands_separator = $time_cur["currency_thousands_separator"];
+            $this->eCommerce_currency_decimals = $time_cur["currency_decimals"];
+            $this->eCommerce_currency_decimal_point = $time_cur["currency_decimal_point"];
         }
     }
  }

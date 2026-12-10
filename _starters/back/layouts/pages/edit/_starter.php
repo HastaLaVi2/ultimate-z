@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -13,16 +14,21 @@
  * to license@theultimatez.com so we can send you a copy immediately.
  *
  */
-
 class zPageStarter extends zPage {
     public function __construct($id_page = NULL, $id_lang = NULL) {
         parent::__construct($id_page, $id_lang);
     }
 
     public function _zStarter(array $data = NULL, $zSmarty = NULL) {
-        $zThis = zThis::get()->table;
         $zTools = $zSmarty->tpl_vars["zTools"]->value;
         $zPageTools = $zSmarty->tpl_vars["zPageTools"]->value;
+        $zContent = $zSmarty->tpl_vars["zContent"]->value;
+        $zUser = $zSmarty->tpl_vars["zUser"]->value;
+        $zThis = $zSmarty->tpl_vars["zThis"]->value;
+
+        if ($zUser->id_rank !== "1" && $zUser->id_rank !== "2") {
+            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
+        }
 
         $editPage = array();
         foreach ($zTools->zToolsGetAllLangs() as $l) {
@@ -30,18 +36,24 @@ class zPageStarter extends zPage {
         }
         $zSmarty->assign("editPage", $editPage);
 
-        if(!empty($data)) {
+        if (!empty($data)) {
+            $result = array();
+
             if (isset($data["id_page"]) && isset($data["id_lang"]) && isset($data["page_name"])) {
                 try {
                     $data = $zPageTools->zPageUpdate($data);
                     if ($data) {
-                        die($zThis["Change has been made."]);
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Change has been made.");
                     }
-                } catch(Exception $e) {
-                    $error = $e->getMessage();
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($error);
+                } catch (Exception $e) {
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
+            }
+
+            if (isset($result["message"])) {
+                die(json_encode($result));
             }
         }
 

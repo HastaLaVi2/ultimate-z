@@ -24,6 +24,11 @@ class zPageStarter extends zPage {
         $zThis = $zSmarty->tpl_vars["zThis"]->value;
         $zPage = $zSmarty->tpl_vars["zPage"]->value;
         $zTools = $zSmarty->tpl_vars["zTools"]->value;
+        $zUser = $zSmarty->tpl_vars["zUser"]->value;
+
+        if ($zUser->id_rank !== "1" && $zUser->id_rank !== "2") {
+            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
+        }
 
         /********************************
         Simple PHP File Manager
@@ -46,8 +51,8 @@ class zPageStarter extends zPage {
         $zSmarty->assign("allow_show_folders", $allow_show_folders);
 
         $disallowed_patterns = ["*.php"];  // must be an array.  Matching files not allowed to be uploaded
-        $hidden_patterns = ["*.php",".*"]; // Matching files hidden in directory index
-        $hidden_patterns_on_main = ["error","uploads","user","cache"]; // Matching files hidden in directory index
+        $hidden_patterns = ["*.php",".*","web.config"]; // Matching files hidden in directory index
+        $hidden_patterns_on_main = ["error","user","cache"]; // Matching files hidden in directory index
 
         $zSmarty->assign("disallowed_patterns", $disallowed_patterns);
         $zSmarty->assign("hidden_patterns", $hidden_patterns);
@@ -69,15 +74,15 @@ class zPageStarter extends zPage {
 
         $tmp_dir = dirname($_SERVER['SCRIPT_FILENAME']);
         if(DIRECTORY_SEPARATOR==='\\') $tmp_dir = str_replace('/',DIRECTORY_SEPARATOR,$tmp_dir);
-        $tmp = $this->get_absolute_path($tmp_dir . '/' .$_REQUEST['file']);
+        $tmp = $this->get_absolute_path($tmp_dir . '/' .(isset($_REQUEST["file"]) ? $_REQUEST["file"]: ""));
 
         if($tmp === false)
         	$this->err(404, $zThis->value("File or directory not found."));
         if(substr($tmp, 0,strlen($tmp_dir)) !== $tmp_dir)
         	$this->err(403, $zThis->value("Forbidden"));
-        if(strpos($_REQUEST['file'], DIRECTORY_SEPARATOR) === 0)
+        if(strpos((isset($_REQUEST["file"]) ? $_REQUEST["file"]: ""), DIRECTORY_SEPARATOR) === 0)
         	$this->err(403, $zThis->value("Forbidden"));
-        if(preg_match('@^.+://@',$_REQUEST['file'])) {
+        if(preg_match('@^.+://@',(isset($_REQUEST["file"]) ? $_REQUEST["file"]: ""))) {
         	$this->err(403, $zThis->value("Forbidden"));
         }
 
@@ -210,7 +215,7 @@ class zPageStarter extends zPage {
         			$this->err(403, $zThis->value("Files of this type are not allowed."));
 
             $filename = basename($f);
-            if (function_exists(finfo_open)) {
+            if (function_exists("finfo_open")) {
                 $finfo = finfo_open(FILEINFO_MIME_TYPE);
                 header("Content-Type: " . finfo_file($finfo, $f));
             }
@@ -223,6 +228,8 @@ class zPageStarter extends zPage {
         } elseif ($data["do"] == "preview") {
             if (strpos($file, "hidden_drive") !== false) {
                 $new_dest = str_replace("hidden_drive", "cache", $file);
+                $filename = basename($new_dest);
+                $new_dest = substr($new_dest, 0, strpos($new_dest, "cache/")) . "cache/" . $filename;
                 copy($file, $new_dest);
 
                 $path_parts = pathinfo($new_dest);
@@ -353,8 +360,7 @@ class zPageStarter extends zPage {
     }
 
     private function isJson($string) {
-        json_decode($string);
-        return json_last_error() === JSON_ERROR_NONE;
+        return is_array(json_decode($string, true))? true : false;
     }
 
     private function err($code,$msg) {

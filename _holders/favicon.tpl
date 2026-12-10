@@ -19,9 +19,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="{$zContent->srcFull["favicon"]}/android-chrome-192x192.png">
 <link rel="icon" type="image/png" sizes="16x16" href="{$zContent->srcFull["favicon"]}/favicon-16x16.png">
 <link rel="manifest" href="{$zContent->srcFull["favicon"]}/site.webmanifest">
-<link rel="mask-icon" href="{$zContent->srcFull["favicon"]}/safari-pinned-tab.svg" color="#99154e">
+<link rel="mask-icon" href="{$zContent->srcFull["favicon"]}/safari-pinned-tab.svg" color="#35512f">
 <link rel="shortcut icon" href="{$zContent->srcFull["favicon"]}/favicon.ico">
-<meta name="msapplication-TileColor" content="#99154e">
+<meta name="msapplication-TileColor" content="#35512f">
 <meta name="msapplication-TileImage" content="{$zContent->srcFull["favicon"]}/mstile-144x144.png">
 <meta name="msapplication-config" content="{$zContent->srcFull["favicon"]}/browserconfig.xml">
-<meta name="theme-color" content="#99154e">
+<meta name="theme-color" content="">

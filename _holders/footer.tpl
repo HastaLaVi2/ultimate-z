@@ -40,12 +40,13 @@
     <script>
     var entriesPerPage = "{zThis z="entries per page"}";
     var searchOn = "{zThis z="Search..."}";
+    var searchTable = "{zThis z="Search..."}";
     var showingOf = "{zThis z="Showing [start] to [end] of [rows] entries"}";
     showingOf = showingOf.replaceAll("[", "{literal}{{/literal}").replaceAll("]", "{literal}}{/literal}");
     var noRowFound = "{zThis z="No entries found"}";
-
     $("input[type=checkbox]").change(function() {
-        var clas = $(this).attr("class").split(" ")[1];
+        var clas = $(this).attr("class");
+        var clas = clas ? clas.split(" ")[1] : null;
         var checked = $(this).prop("checked");
         $("."+clas).prop("checked", checked);
     });
@@ -56,19 +57,33 @@
         // create simple datatables
         window.zTables = [];
         var tables = document.querySelectorAll(".zTable");
+
         tables.forEach((item, i) => {
             var jItem = $(item);
             var columns = jItem.attr("no_sort") ? { select: jItem.attr("no_sort").split("-"), sortable: false} : {};
             var dataTable = new simpleDatatables.DataTable(item, {
+                perPage: jItem.attr("per_page") ? parseInt(jItem.attr("per_page")) : 10,
                 columns: [columns]
             });
+
             dataTable.on("datatable.page", function(page) {
                 jItem.find("a").click(magicLinks);
             });
+
             dataTable.on("datatable.sort", function(column, direction) {
                 jItem.find("a").click(magicLinks);
             });
+            
+            jItem.find("a").click(magicLinks);
             window.zTables.push(dataTable);
+
+            if (jItem.width() > $("#zContent").width()) {
+                jItem.css({
+                    display: "block",
+                    "overflow-x": "auto",
+                    "white-space": "nowrap"
+                });
+            }
         });
     }
     </script>
@@ -87,6 +102,11 @@
         }
         zPageJSS.forEach(function(item) {
             window[item]();
+        });
+        $(document).click(function(e) {
+            if (!$(e.target).closest(".zTog-userMenu").length) {
+                $(".zShow-userMenu").addClass("displayNone");
+            }
         });
     });
     </script>

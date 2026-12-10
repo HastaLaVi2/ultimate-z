@@ -14,13 +14,6 @@
  *
  */
 
-if (strpos("$_SERVER[REQUEST_URI]", "z.php") !== false) {
-    header("location: index.php");
-}
-
-define("HOST", "127.0.0.1");
-define("USER", "root");
-define("PASS", "muhammetbera");
-define("DABASE", "ultimate-z");
-define("CONNECTION", true);
-define("SETUP", true);
+$script["name"] = "Sanal Pos";
+$script["version"] = "0.12.1";
+$script["license"] = "MIT License";

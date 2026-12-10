@@ -15,9 +15,9 @@
 
 <footer class="font-16 text6 padT-40 bottom-50">
     <div class="inLeft">
-        <p>2021 &copy; ultimate Z</p>
+        <p>{date("Y")} &copy; ultimate Z</p>
     </div>
     <div class="inRight">
-        <p><span style="color: #dc3545;"><i class="far fa-heart"></i></span> version <b>0.3.1</b></p>
+        <p><span style="color: #dc3545;"><i class="far fa-heart"></i></span> version <b>0.4.5</b></p>
     </div>
 </footer>

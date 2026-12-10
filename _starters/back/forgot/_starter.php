@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -13,7 +14,6 @@
  * to license@theultimatez.com so we can send you a copy immediately.
  *
  */
-
 class zPageStarter extends zPage {
     public function __construct($id_page = NULL, $id_lang = NULL) {
         parent::__construct($id_page, $id_lang);
@@ -33,9 +33,12 @@ class zPageStarter extends zPage {
 
         $email = isset($_GET["email"]) ? $_GET["email"] : $data["email"];
         $token = isset($_GET["token"]) ? $_GET["token"] : $data["token"];
+        
+        if (!empty($data) && isset($email)) {
+            $result = array();
 
-        if (isset($email)) {
-            $checkForUser = zDB::get()->select("SELECT * FROM zUsers WHERE email = '" . $email . "'");
+            // email comes from the request: escape it (SQL injection)
+            $checkForUser = zDB::get()->select("SELECT * FROM zUsers WHERE email = '" . zDB::get()->trim((string) $email) . "'");
             $zUser = new zUser($checkForUser[0]);
 
             if (isset($token)) {
@@ -55,11 +58,12 @@ class zPageStarter extends zPage {
                         $send = $zUserTools->zUserChangePassword($data);
                         if ($send) {
                             $update_token = zDB::get()->execute("UPDATE zUsers SET token_expire = CURRENT_TIMESTAMP WHERE id_user = '$zUser->id'");
-                            die($zThis->value("Password updated."));
+                            $result["type"] = "success";
+                            $result["message"] = $zThis->value("Password updated.");
                         }
-                    } catch(Exception $e) {
-                        $error = $e->getMessage();
-                        die($error);
+                    } catch (Exception $e) {
+                        $result["type"] = "error";
+                        $result["message"] = $e->getMessage();
                     }
                 }
             } else {
@@ -69,6 +73,7 @@ class zPageStarter extends zPage {
                     $params["token"] = $zUser->token;
                     $params["langcode"] = $data["langcode"];
                     $params["email"] = $data["email"];
+                    $params["version"] = "0.4.4";
 
                     $ch = curl_init();
 
@@ -83,11 +88,12 @@ class zPageStarter extends zPage {
 
                     die($result);
                 } else {
-                    die($zThis->value("No account found for this e-mail."));
+                    $result["type"] = "error";
+                    $result["message"] = $zThis->value("No account found for this e-mail.");
                 }
             }
 
+            die(json_encode($result));
         }
-
     }
 }

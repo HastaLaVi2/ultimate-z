@@ -260,4 +260,52 @@ class zCategoryTools {
 
         return $result;
     }
+
+    /*
+        used on files     : {}
+        what does it do   : get the zPages belong to the zCategory in question.
+        returns           : PHP ARRAY
+    */
+    public function zCategoryGetPagesNameAndIds($id_lang = NULL, $id_category = NULL) {
+        # get the database.
+        $db = zDB::get();
+
+        # get the zPage ids belonging to this zCategory from the database.
+        $query = $db->select("SELECT * FROM zPagesCategories WHERE id_category = '$id_category' ORDER BY id_page");
+
+        # create an empty array.
+        $names = array();
+
+        # our request to the database returned any zPage ids?
+        if (!empty($query)) {
+            foreach ($query as $i) {
+                # if so, let us create zPages out of them,
+                # then push the zPages into the $names array.
+                $zPage = [];
+                $id_page = $i["id_page"];
+                $zPage["id"] = $id_page;
+                $query = $db->select("SELECT * FROM zPages WHERE id_page = '$id_page'");
+                if (!empty($query)) {
+                    foreach ($query as $s) {
+                        $zPage["sort"] = $s["sort"];
+                    }
+                }
+                $query = $db->select("SELECT * FROM zPages_tr WHERE id_page = '$id_page' AND id_lang = '$id_lang'");
+                if (!empty($query)) {
+                    foreach ($query as $s) {
+                        $zPage["name"] = $s["value"];
+                    }
+                }
+                array_push($names, $zPage);
+
+                usort($names, array($this, "zCategorySortPages"));
+            }
+        }
+
+        return $names;
+    }
+
+    private function zCategorySortPages($a, $b) {
+        return (int) ($a["sort"] > $b["sort"]);
+    }
 }

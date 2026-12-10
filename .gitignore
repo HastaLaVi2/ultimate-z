@@ -1,0 +1,6 @@
+# site-specific secrets: copy _config/z.sample.php to _config/z.php
+_config/z.php
+
+# runtime caches
+_templates/cache/*.php
+_scripts/smarty/cache/*.php

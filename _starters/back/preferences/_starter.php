@@ -29,9 +29,11 @@ class zPageStarter extends zPage {
             header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
         }
 
-        $version = "0.3.1";
+        $version = "0.4.5";
 
         if(!empty($data)) {
+            $result = array();
+
             if (isset($data["updateSite"])) {
                 $params = array();
                 $params["langcode"] = $data["langcode"];
@@ -48,7 +50,8 @@ class zPageStarter extends zPage {
 
                 $up_to_date = curl_exec($ch);
                 if ($up_to_date == $version) {
-                    $result = $zThis->value("ultimate Z is up to date.");
+                    $result["type"] = "success";
+                    $result["message"] = $zThis->value("ultimate Z is up to date.");
                     curl_close($ch);
                 } else {
                     $ch = curl_init();
@@ -73,22 +76,77 @@ class zPageStarter extends zPage {
                     curl_setopt($ch, CURLOPT_POSTFIELDS, $params);
                     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
-                    $result = curl_exec($ch);
+                    $message = curl_exec($ch);
+                    $result["type"] = "success";
+                    $result["message"] = $message;
                     curl_close($ch);
                 }
+            }
 
-                die($result);
+            if (isset($data["clearCache"])) {
+                $directoryPath = $zContent->src["main"] . "_templates/cache";
+                $fileToKeep = $zContent->src["main"] . "_templates/cache/index.php";
+
+                if (is_dir($directoryPath)) {
+                    foreach (array_filter(glob($directoryPath . "/*"), "file_exists") as $file) {
+                        if ($file != $fileToKeep) {
+                            unlink($file);
+                        }
+                    }
+                }
+
+                $directoryPath = $zContent->src["main"] . "_scripts/smarty/cache";
+                $fileToKeep = $zContent->src["main"] . "_scripts/smarty/cache/index.php";
+
+                if (is_dir($directoryPath)) {
+                    foreach (array_filter(glob($directoryPath . "/*"), "file_exists") as $file) {
+                        if ($file != $fileToKeep) {
+                            unlink($file);
+                        }
+                    }
+                }
+
+                $result["type"] = "success";
+                $result["message"] = $zThis->value("Caches have been cleared.");
             }
 
             if (isset($data["e_commerce"])) {
                 $eCommerce = $data["eCommerce"];
+                $settings = array(
+                    "type" => $data["type"],
+                    "national_id" => isset($data["national_id"]) ? "1" : "0",
+                    "maximum_products" => $data["maximum_products"],
+                    "pagination_type" => $data["pagination_type"]
+                );
+                $eCommerce_settings = json_encode($settings);
 
-                $query = "UPDATE z SET e_commerce = '$eCommerce' WHERE id_z = '1';";
+                $query = "UPDATE z SET e_commerce = '$eCommerce', e_commerce_settings = '$eCommerce_settings' WHERE id_z = '1';";
                 if (zDB::get()->execute($query)) {
-                    die($zThis->value("Change has been made."));
+                    $result["type"] = "success";
+                    $result["message"] = $zThis->value("Change has been made.");
                 } else {
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($zThis->value("Change has failed."));
+                    $result["type"] = "error";
+                    $result["message"] = $zThis->value("Change has failed.");
+                }
+            }
+
+            if (isset($data["time_currency"])) {
+                $settings = array(
+                    "date_format_php" => explode(";", $data["date_format"])[0],
+                    "date_format_js" => explode(";", $data["date_format"])[1],
+                    "currency_thousands_separator" => $data["currency_thousands_separator"],
+                    "currency_decimals" => $data["currency_decimals"],
+                    "currency_decimal_point" => $data["currency_decimal_point"]
+                );
+                $time_currency = json_encode($settings);
+
+                $query = "UPDATE z SET time_currency = '$time_currency' WHERE id_z = '1';";
+                if (zDB::get()->execute($query)) {
+                    $result["type"] = "success";
+                    $result["message"] = $zThis->value("Change has been made.");
+                } else {
+                    $result["type"] = "error";
+                    $result["message"] = $zThis->value("Change has failed.");
                 }
             }
 
@@ -97,6 +155,7 @@ class zPageStarter extends zPage {
     			$site_name = $data["site_name"];
     			$status = $data["enabledSite"];
     			$disabledLangs = $data["languages"];
+    			$login_type = $data["login_type"];
                 if (!isset($error_page))$error_page = "disabled";
                 if (!isset($status))$status = "disabled";
 
@@ -106,14 +165,21 @@ class zPageStarter extends zPage {
                         $query .= "UPDATE zLanguages SET disabled = '0' WHERE id_lang = '$id_lang';";
                     }
                 }
-    			$query .= "UPDATE z SET name = '$site_name', status = '$status', error = '$error_page' WHERE id_z = '1';";
+    			$query .= "UPDATE z SET
+                    name = '$site_name',
+                    status = '$status',
+                    error = '$error_page',
+                    login_type = '$login_type' WHERE id_z = '1';";
                 if (zDB::get()->execute($query)) {
-                    die($zThis->value("Change has been made."));
+                    $result["type"] = "success";
+                    $result["message"] = $zThis->value("Change has been made.");
                 } else {
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($zThis->value("Change has failed."));
+                    $result["type"] = "error";
+                    $result["message"] = $zThis->value("Change has failed.");
                 }
             }
+
+            die(json_encode($result));
 		}
     }
 }

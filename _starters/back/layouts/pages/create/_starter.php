@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright since 2021 the ultimate z and Contributors
  *
@@ -13,29 +14,53 @@
  * to license@theultimatez.com so we can send you a copy immediately.
  *
  */
-
 class zPageStarter extends zPage {
     public function __construct($id_page = NULL, $id_lang = NULL) {
         parent::__construct($id_page, $id_lang);
     }
 
     public function _zStarter(array $data = NULL, $zSmarty = NULL) {
-        $zThis = zThis::get()->table;
         $zPageTools = $zSmarty->tpl_vars["zPageTools"]->value;
+        $zContent = $zSmarty->tpl_vars["zContent"]->value;
+        $zUser = $zSmarty->tpl_vars["zUser"]->value;
+        $zThis = $zSmarty->tpl_vars["zThis"]->value;
+
+        if ($zUser->id_rank !== "1" && $zUser->id_rank !== "2") {
+            header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403");
+        }
 
         if (!empty($data)) {
+            $result = array();
+            
+            if (isset($data["page_name"]) && isset($data["id_lang"]) && isset($data["change_template"]) && isset($data["save_and_edit"])) {
+                $get_id = zDB::get()->select("SELECT MAX(id_page) AS id_page FROM `zPages`;");
+                try {
+                    $data = $zPageTools->zPageUpdate($data);
+                    if ($data) {
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Page created.");
+                        $result["id_page"] = $get_id[0]["id_page"] + 1;
+                    }
+                } catch (Exception $e) {
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
+                }
+            }
+            
             if (isset($data["page_name"]) && isset($data["id_lang"]) && isset($data["change_template"])) {
                 try {
                     $data = $zPageTools->zPageUpdate($data);
                     if ($data) {
-                        die($zThis["Page created."] . " " . $zThis["Now go to the edit page."]);
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("Page created.") . " " . $zThis->value("Now go to the edit page.");
                     }
-                } catch(Exception $e) {
-                    $error = $e->getMessage();
-                    header("Content-Type: application/json; charset=UTF-8");
-                    die($error);
+                } catch (Exception $e) {
+                    $result["type"] = "error";
+                    $result["message"] = $e->getMessage();
                 }
             }
+
+            die(json_encode($result));
         }
     }
 }

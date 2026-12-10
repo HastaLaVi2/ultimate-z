@@ -17,8 +17,10 @@
 <script src="{$zContent->srcFull["scripts"]}/jquery/jquery.validate.min.js"></script>
 <script type="text/javascript">
 var formMessages = {
+    req: "{zThis z='Please fill out the field.'}",
+    username_req: "{zThis z='Please enter a username.'}",
     name_req: "{zThis z='Please enter a name.'}",
-    name_remote: "{zThis z='A user with the exact name provided already exists.'}",
+    username_remote: "{zThis z='A user with the exact name provided already exists.'}",
     surname_req: "{zThis z='Please enter a surname.'}",
     email_req: "{zThis z='Please enter an email.'}",
     password_req: "{zThis z='Please enter a password.'}",
@@ -27,9 +29,35 @@ var formMessages = {
     rank_req: "{zThis z='Please choose a rank.'}",
     site_name_req: "{zThis z='Please enter a site name.'}"
 };
-var zUsers = {$zValidate};
-$.validator.addMethod("alreadyexist", function(value, element, parameter) {
-    return zUsers.indexOf(parameter[0] + " " + parameter[1]) == -1;
-}, formMessages.name_remote);
+function formCheck(form, zRules, zMessages, ajax) {
+    $("#"+form).validate({
+        // assign the function to the submit button
+        submitHandler: function(form, event) {
+            if (ajax && ajax == true) {
+                event.preventDefault();
+                return false;
+            } else  {
+                form.submit();
+            }
+        },
+        // rules for each element of the form
+        rules: zRules,
+        // warning messages unless the rules are not handled
+        messages: zMessages,
+        // if there is an error display the error message in the 'help-box'-classed div
+        errorPlacement: function(error, element) {
+            $(element).parent().next(".help-box").html(error.html());
+        },
+        highlight: function(element) {
+            $(element).parent().next(".help-box").addClass("alertBack whiteText animation");
+            $(element).parent().next(".help-box").css("padding", "16px");
+        },
+        // when the error is fulfilled, remove the error message from the 'help-box'-classed div
+        unhighlight: function(element) {
+             $(element).parent().next(".help-box").css("padding", "0");
+             $(element).parent().next(".help-box").removeClass("alertBack whiteText animation");
+             $(element).parent().next(".help-box").html("");
+        }
+    });
+}
 </script>
-<script src="{$zContent->srcFull["scripts"]}/validation.js"></script>

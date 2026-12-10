@@ -26,10 +26,9 @@
             </ol>
         </nav>
 
-        <div class="whiteBack rad-15 pad-20 font-16">
+        <div class="whiteBack rad-big pad-20 font-16">
             <h4 class="font-19 top-0 text4 boldText">{zThis z="Add New Category"}</h4>
             <form id="zPage-edit-form" class="zForm" method="POST" role="form" action="{$zContent->base_uri}">
-                {$zTools->zToolsFormWarning($success, $error)}
                 <div>
                     <div class="zCol-4 zMob-zCol-12">
                         <div class="zGroup bottom-20">
@@ -79,24 +78,7 @@
                 var post_url = form.attr("action");
                 var post_data = form.serialize();
 
-                $.ajax({
-                    type: "POST",
-                    url: post_url,
-                    data: post_data,
-                    success: function(responseText) {
-                        Toastify({
-                            text: responseText,
-                            duration: 3000
-                        }).showToast();
-                    },
-                    error: function(responseText) {
-                        Toastify({
-                            text: responseText,
-                            duration: 3000,
-                            backgroundColor: "#f3616d",
-                        }).showToast();
-                    },
-                });
+                ajax_request("POST", post_url, post_data);
             });
         }
     </script>
