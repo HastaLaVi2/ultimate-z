@@ -22,7 +22,7 @@ include __DIR__ . "/../_classes/zFavicon.php";
 foreach (glob(__DIR__ . "/*.png") ?: array() as $image) {
     unlink($image);
 }
-foreach (array("favicon.ico", "safari-pinned-tab.svg", "white.svg") as $file) {
+foreach (array("favicon.ico", "safari-pinned-tab.svg", "white.svg", "browserconfig.xml", "site.webmanifest", "manifest.webapp", "yandex-browser-manifest.json") as $file) {
     if (is_file(__DIR__ . "/" . $file)) {
         unlink(__DIR__ . "/" . $file);
     }

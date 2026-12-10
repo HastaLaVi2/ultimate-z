@@ -630,7 +630,8 @@ button, input, select { font: inherit; }
 .login { max-width: 420px; margin: 12vh auto; background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 8px 30px rgba(30, 50, 90, .08); }
 .login h1 { font-size: 20px; margin: 0 0 6px; }
 .login p { color: #5b6478; margin: 0 0 16px; }
-.login input[type=password] { width: 100%; padding: 10px; border: 1px solid #d3d9e4; border-radius: 6px; margin-bottom: 12px; }
+.login form .btn { margin: 0 6px 6px 0; }
+.login input[type=password], .login input[type=text] { width: 100%; padding: 10px; border: 1px solid #d3d9e4; border-radius: 6px; margin-bottom: 12px; }
 .err { background: #fdecea; color: #8a1f11; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
 .hash { word-break: break-all; background: #f6f8fb; padding: 10px; border-radius: 6px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
 code { background: #eef2f8; padding: 1px 5px; border-radius: 4px; }
@@ -679,9 +680,33 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
         <?php else: ?>
             <form method="post" autocomplete="off">
                 <input type="hidden" name="action" value="hash">
-                <input type="password" name="password" placeholder="New password (at least 12 characters)" required minlength="12" autofocus>
+                <input type="password" id="newPassword" name="password" placeholder="New password (at least 12 characters)" required minlength="12" autofocus>
+                <p id="pwNote" style="display:none;font-size:13px">Save this password now (password manager): it is not shown again.</p>
                 <button class="btn primary" type="submit">Create hash</button>
+                <button class="btn" type="button" id="randomPw">Generate random password</button>
+                <button class="btn" type="button" id="copyPw" style="display:none">Copy</button>
             </form>
+            <script>
+            (function() {
+                var field = document.getElementById("newPassword");
+                document.getElementById("randomPw").addEventListener("click", function() {
+                    // 20 characters from the browser's secure random generator, no look-alike characters
+                    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%*-_+=?";
+                    var bytes = new Uint32Array(20), pw = "";
+                    crypto.getRandomValues(bytes);
+                    for (var i = 0; i < bytes.length; i++) { pw += chars[bytes[i] % chars.length]; }
+                    field.type = "text";
+                    field.value = pw;
+                    field.select();
+                    document.getElementById("pwNote").style.display = "";
+                    document.getElementById("copyPw").style.display = "";
+                });
+                document.getElementById("copyPw").addEventListener("click", function() {
+                    var btn = this;
+                    navigator.clipboard.writeText(field.value).then(function() { btn.textContent = "Copied"; });
+                });
+            })();
+            </script>
         <?php endif; ?>
     </div>
 <?php elseif (!$loggedIn): ?>

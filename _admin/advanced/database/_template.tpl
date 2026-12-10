@@ -17,17 +17,21 @@
 
 {block name="zPageTitle" append}: {DABASE}{/block}
 
+{block name="zTop" append}
+    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/simple-datatables/style.css">
+{/block}
+
 {block name="zContent" append}
     {capture assign=tableUrl}{zPageUrl ID=14}/index.php?table={/capture}
     {capture assign=queryUrl}{zPageUrl ID=12}/index.php?sql={/capture}
     <div class="whiteBack rad-big pad-20 font-16">
-        <div class="zdb-bar bottom-10">
-            <input type="search" id="zdbFilter" placeholder="{zThis z="Search..."}">
-            <span class="zdb-meta">{count($dbStatus)} {zThis z="tables"}</span>
-            <a href="{zPageUrl ID="12"}" class="zdb-btn">{zPageName ID="12"}</a>
-        </div>
-        <div class="zdb-scroll">
-            <table class="zdb-grid" id="zdbTables">
+        <h4 class="font-19 top-0 text4 boldText index-3">{DABASE} · {count($dbStatus)} {zThis z="tables"}</h4>
+        <a href="{zPageUrl ID="12"}" class="zButton index-3 zHov-zShadow5 primary sweet font-16">
+            <i class="fas fa-terminal right-10"></i>{zPageName ID="12"}
+        </a>
+        <div class="top-20"></div>
+        <div>
+            <table class="zTable" id="zdbTables" per_page="50" no_sort="5">
                 <thead>
                     <tr>
                         <th>{zThis z="Table"}</th>
@@ -40,17 +44,17 @@
                 </thead>
                 <tbody>
                     {foreach from=$dbStatus item=t}
-                        <tr data-name="{$t.name|lower|escape:'html'}">
+                        <tr>
                             <td><a href="{$tableUrl}{$t.name|escape:'url'}"><b>{$t.name|escape:'html'}</b></a></td>
                             <td>{$t.rows}</td>
                             <td>{if $t.size >= 1048576}{($t.size / 1048576)|string_format:"%.1f"} MB{else}{($t.size / 1024)|string_format:"%.0f"} KB{/if}</td>
                             <td>{$t.engine|escape:'html'}</td>
                             <td>{$t.collation|escape:'html'}</td>
                             <td class="zdb-actions">
-                                <a href="{$tableUrl}{$t.name|escape:'url'}" class="zdb-btn">{zThis z="View / Edit"}</a>
-                                <a href="{$queryUrl}{('SELECT * FROM `'|cat:$t.name|cat:'` LIMIT 100;')|escape:'url'}" class="zdb-btn">{zThis z="Query"}</a>
+                                <a href="{$tableUrl}{$t.name|escape:'url'}" class="zButton zHov-zShadow5 primary sweet">{zThis z="View / Edit"}</a>
+                                <a href="{$queryUrl}{('SELECT * FROM `'|cat:$t.name|cat:'` LIMIT 100;')|escape:'url'}" class="zButton zHov-zShadow5 primary sweet">{zThis z="Query"}</a>
                                 {if !in_array($t.name, $defaultTables)}
-                                    <button type="button" class="zdb-btn danger zdbDrop" data-table="{$t.name|escape:'html'}">{zThis z="Delete"}</button>
+                                    <button type="button" class="zButton zHov-zShadow5 primary sweet zdb-danger zdbDrop" data-table="{$t.name|escape:'html'}">{zThis z="Delete"}</button>
                                 {/if}
                             </td>
                         </tr>
@@ -65,19 +69,14 @@
     {include file="{$zContent->src["admin"]}/advanced/_zdb.tpl"}
     <script>
     function zPageJS_dbTables() {
-        $("#zdbFilter").off("input").on("input", function() {
-            var q = this.value.trim().toLowerCase();
-            $("#zdbTables tbody tr").each(function() {
-                $(this).toggle(!q || $(this).attr("data-name").indexOf(q) !== -1);
-            });
-        });
-        $(".zdbDrop").off("click").on("click", function() {
-            var table = $(this).attr("data-table"), $row = $(this).closest("tr");
+        // delegated: the table pages its rows, so buttons on later pages are new elements
+        $(document).off("click.zdbDrop").on("click.zdbDrop", ".zdbDrop", function() {
+            var table = $(this).attr("data-table");
             var typed = prompt("{zThis z="This table and all of its rows will be deleted. Type the table name to confirm:"}\n\n" + table);
             if (typed === null) { return; }
             if (typed !== table) { zDB.toast("{zThis z="The table name does not match."}", true); return; }
             zDB.post({ "do": "drop", table: table }).then(function(r) {
-                if (r.ok) { $row.remove(); zDB.toast(r.message); } else { zDB.toast(r.error, true); }
+                if (r.ok) { zDB.toast(r.message); setTimeout(function() { window.location.reload(); }, 800); } else { zDB.toast(r.error, true); }
             }, function(message) { zDB.toast(message, true); });
         });
     }

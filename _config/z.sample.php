@@ -28,7 +28,7 @@ define("USER", "database_user");
 define("PASS", "database_password");
 define("DABASE", "database_name");
 define("CONNECTION", true);
-define("SETUP", true);
+define("SETUP", false); // the setup wizard sets this to true when it is done
 
 // realfavicongenerator.net API key (admin > design > favicon)
 define("FAVICON_API_KEY", "");

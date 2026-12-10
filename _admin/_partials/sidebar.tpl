@@ -31,18 +31,18 @@
 
                     <li class="top-0_5rem padTB-5">
                         <a href="#"
-                            class="pad-13 rad-mid blockThis zTogDown-side1 {$zTools->zToolsSideColor([4, 5, 6, 7, 8, 9, 17, 18, 31, 32], $zPage->id)}">
+                            class="pad-13 rad-mid blockThis zTogDown-side1 {$zTools->zToolsSideColor([4, 5, 6, 7, 8, 9, 17, 18, 31, 32, 35], $zPage->id)}">
                             <i
-                                class="fas fa-layer-group {$zTools->zToolsSideIconColor([4, 5, 6, 7, 8, 9, 17, 18, 31, 32], $zPage->id)}"></i>
+                                class="fas fa-layer-group {$zTools->zToolsSideIconColor([4, 5, 6, 7, 8, 9, 17, 18, 31, 32, 35], $zPage->id)}"></i>
                             <span class="padL-15">{zThis z="Layouts"}</span>
                             <i
-                                class="fas fa-chevron-down inRight top-3 {$zTools->zToolsSideIconColor([4, 5, 6, 7, 8, 9, 17, 18, 31, 32], $zPage->id)}"></i>
+                                class="fas fa-chevron-down inRight top-3 {$zTools->zToolsSideIconColor([4, 5, 6, 7, 8, 9, 17, 18, 31, 32, 35], $zPage->id)}"></i>
                         </a>
                         <ul
-                            class="zShow-side1 font-13 padL-2rem left-2rem {$zTools->zToolsSideToggleOpt([4, 5, 6, 7, 8, 9, 17, 18, 31, 32], $zPage->id)}">
+                            class="zShow-side1 font-13 padL-2rem left-2rem {$zTools->zToolsSideToggleOpt([4, 5, 6, 7, 8, 9, 17, 18, 31, 32, 35], $zPage->id)}">
                             <li class="weight-600">
                                 <a href="{zPageUrl ID="17"}"
-                                    class="weight-700 {$zTools->zToolsSideLinkItem([17, 18, 31], $zPage->id)}">
+                                    class="weight-700 {$zTools->zToolsSideLinkItem([17, 18, 31, 35], $zPage->id)}">
                                     {zPageName ID="17"}
                                 </a>
                             </li>
@@ -185,8 +185,8 @@
                     <li class="top-0_5rem padTB-5">
                         {* stand-alone page (no SPA): it still opens when the site itself is broken *}
                         <a href="{$zContent->srcFull["_main"]}_admin/code/" target="_blank" rel="noopener"
-                            class="pad-13 rad-mid blockThis forceLink">
-                            <i class="fas fa-code"></i>
+                            class="pad-13 rad-mid blockThis forceLink zHov-grayBack1 animSlow text4">
+                            <i class="fas fa-code text6"></i>
                             <span class="padL-15">{zThis z="Code Editor"}</span>
                         </a>
                     </li>
