@@ -12,7 +12,7 @@ ultimate Z is an all-in-one PHP web package. It is a small CMS that includes:
 The front end and the back end share the same template language (Smarty) and the same CSS/JS toolkit
 (`z.css` / `z.js`).
 
-Current version: **0.4.5**. The version number is the `$version` value in
+Current version: **0.4.6**. The version number is the `$version` value in
 `_starters/back/preferences/_starter.php`.
 
 ## Requirements
@@ -112,6 +112,82 @@ JavaScript / CSS:
 | imagetracer, credit_card, validation.js | | image tracing, the card form, form validation |
 
 The code editor loads CodeMirror 5 from cdnjs. Without internet access it falls back to a plain text area.
+
+## Local development (Docker)
+
+```
+docker compose up -d
+```
+
+Opens the site at http://localhost:8080 with PHP 8.2 + Apache and MariaDB 10.11. In the setup wizard use
+host `db`, user `uz`, password `uz`, database `ultimate_z`. Apache listens on 8080 inside the container, so
+`.htaccess` does not send local requests to https. `docker/local-host.php` keeps the port in the links.
+
+## UI: one place for sizes
+
+Buttons, inputs, labels and text sizes read the variables at the top of `_scripts/ultimate-z/z.css`
+(`--zFont*`, `--zSpace*`, `--zButton*`, `--zControl*`). Use the components instead of utility classes:
+
+| | |
+|---|---|
+| Button | `<a class="zButton primary">`; look: `primary`, `secondary`, `danger`, `ghost`; size: `small`, `large`; `block` for full width |
+| Input group | `<div class="zGroup"><label class="zAddon" for="x">Name</label><input class="zInput" id="x"></div>` |
+| Message | `<div class="zAlert">…</div>`, `<div class="zAlert success">…</div>` |
+| Text size | `zFont-xs`, `zFont-sm`, `zFont-md`, `zFont-lg`, `zFont-xl`, `zFont-2xl` |
+
+## CSS build (zStyle)
+
+`_classes/zStyle.php` writes the CSS of the site ahead of time, like Tailwind: it reads the templates, holders,
+starters, builds and the page content, writes the utility classes they use (`pad-10`, `font-16`, `rad-20` …,
+same rules as `z.js`) and keeps only the used rules of `z.css`. One file for the admin panel, one for the site:
+`_scripts/ultimate-z/build/z.admin.css` and `z.front.css`. `z.js` then only creates styles for classes
+that are not in the build (for example HTML typed into a page after the last build).
+
+It runs by itself when a build file is missing or `z.css` changed, after a save in the code editor or on a
+page, and with **Preferences → Clear caches**. From the command line: `php _scripts/ultimate-z/build.php`.
+The `build` folder is generated: it is not in git.
+
+After changing `z.css`, also update `z.min.css` (used by the setup page, the code editor, and the site
+while there is no build).
+
+## E-mail
+
+Every e-mail (password renewal, payment links) is sent by `_classes/zMailer.php` with the site's own
+settings: **Preferences → E-mail** (SMTP server, port, security, user, password, sender). They are saved in
+`_config/mail.php`, which is in `.gitignore` because it holds the SMTP password. Without an SMTP server the
+hosting's `mail()` is used. **Send a test e-mail to me** checks the settings.
+
+Locally, `docker compose up -d` also starts Mailpit: use SMTP server `mailpit`, port `1025`, security
+`None`, and read the e-mails at http://localhost:8025.
+
+## Updates
+
+**Preferences → Software Update** updates the site from the releases of this repository on GitHub
+(`_classes/zUpdate.php`):
+
+1. it asks GitHub for the latest release; nothing about the site is sent,
+2. it downloads `ultimate-z-<version>.zip` and checks its Ed25519 signature (`.sig`) against
+   `zUpdate::PUBLIC_KEY`; an unsigned or changed package is never installed,
+3. it copies the core files. The theme (`_templates/<id>`, `_holders/<id>`), uploads, add-ons,
+   `_config/z.php`, `_config/mail.php`, `.htaccess` and `web.config` are never touched,
+4. replaced and deleted files are kept in `_config/update/backup-<old version>-<time>/`; if a step fails,
+   they are put back,
+5. it deletes the files listed in `_setup/obsolete.txt` and runs `_setup/migrations/<version>.php` for
+   every version between the old and the new one (see `_setup/migrations/README.md`),
+6. it rebuilds the CSS and clears the caches.
+
+### Making a release
+
+1. Change `$version` in `_starters/back/preferences/_starter.php`, add `_setup/migrations/<version>.php`
+   if the database changes, and list removed files in `_setup/obsolete.txt`.
+2. Merge into `dev`, then tag and push: `git tag v0.4.6 && git push origin v0.4.6`.
+3. `.github/workflows/release.yml` checks that the tag matches `$version`, packs the repository with
+   `git archive` (without `docker/` and `.github/`, see `.gitattributes`), signs the zip and publishes the
+   release.
+
+The workflow needs the repository secret `ULTIMATE_Z_SIGNING_KEY`: the base64 Ed25519 private key that
+belongs to `zUpdate::PUBLIC_KEY`. Keep the key out of the repository. If it is lost, make a new key pair,
+put the new public key in `zUpdate::PUBLIC_KEY` and release that version by hand once.
 
 ## Admin panel
 

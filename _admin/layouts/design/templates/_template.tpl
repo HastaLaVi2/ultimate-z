@@ -23,15 +23,15 @@
     {$codeUrl = $zContent->srcFull["_main"]|cat:"_admin/code/?open="}
     <nav>
         <ol class="cleanList">
-            <li><a href="{zPageUrl ID="17"}" class="inLine font-16">
+            <li><a href="{zPageUrl ID="17"}" class="inLine zFont-md">
                 <i class="fas fa-caret-left"></i>
                 {zPageName ID="17"}
             </a></li>
         </ol>
     </nav>
 
-    <div class="whiteBack rad-big pad-20 font-16">
-        <h4 class="font-19 top-0 text4 boldText">{zThis z="Templates"}</h4>
+    <div class="whiteBack rad-big pad-20 zFont-md">
+        <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Templates"}</h4>
         <table class="zTable">
             <thead>
                 <tr>
@@ -47,7 +47,7 @@
                     <td>{zThis z="Main Layout"}</td>
                     <td><code>_templates/_main.tpl</code></td>
                     <td>
-                        <a href="{$codeUrl}_templates/_main.tpl" target="_blank" rel="noopener" class="zButton forceLink zHov-zShadow5 primary sweet">
+                        <a href="{$codeUrl}_templates/_main.tpl" target="_blank" rel="noopener" class="zButton forceLink primary">
                             <i class="fas fa-code right-5"></i>{zThis z="Edit Code"}
                         </a>
                     </td>

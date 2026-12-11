@@ -21,9 +21,9 @@
 
 {block name="zContent" append}
     <div class="col-12">
-        <div class="whiteBack rad-big pad-20 font-16">
-            <h4 class="font-19 top-0 text4 boldText">{zThis z="Category List"}</h4>
-            <a href="{$zContent->srcFull["_main"]}_admin/layouts/categories/create/" class="zButton zHov-zShadow5 primary sweet font-16">
+        <div class="whiteBack rad-big pad-20 zFont-md">
+            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Category List"}</h4>
+            <a href="{$zContent->srcFull["_main"]}_admin/layouts/categories/create/" class="zButton zHov-zShadow5 primary sweet zFont-md">
                 <i class="fas fa-plus-square right-10"></i>
                 {zThis z="Add New Category"}
             </a>

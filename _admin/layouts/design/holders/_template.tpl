@@ -22,17 +22,17 @@
 {block name="zContent" append}
     <nav>
         <ol class="cleanList">
-            <li><a href="{zPageUrl ID="17"}" class="inLine font-16">
+            <li><a href="{zPageUrl ID="17"}" class="inLine zFont-md">
                 <i class="fas fa-caret-left"></i>
                 {zPageName ID="17"}
             </a></li>
         </ol>
     </nav>
     
-    <div class="whiteBack rad-big pad-20 font-16">
+    <div class="whiteBack rad-big pad-20 zFont-md">
         <div class="width-80 pad-10 top-0 bottom-0 display-none"></div>
-        <h4 class="font-19 top-0 text4 boldText index-3">{zThis z="Holders List"}</h4>
-        <a href="#modalNewHolder" id="newHolderClick" class="zButton index-3 zHov-zShadow5 primary sweet font-16">
+        <h4 class="zFont-lg top-0 text4 boldText index-3">{zThis z="Holders List"}</h4>
+        <a href="#modalNewHolder" id="newHolderClick" class="zButton index-3 primary">
             <i class="fas fa-plus-square right-10"></i>
             {zThis z="Add New Holder"}
         </a>
@@ -65,7 +65,7 @@
                                 data-partials='{str_replace("'", "&#39;", json_encode($partials[$holder->id]))}'>{$holder->id}</div></td>
                             <td>{$holder->name}</td>
                             <td>
-                                <a href="#modalNewHolder" class="zButton holderClick zHov-zShadow5 primary sweet">
+                                <a href="#modalNewHolder" class="zButton holderClick primary">
                                     {zThis z="Edit"}
                                 </a>
                             </td>
@@ -76,7 +76,7 @@
                                 </a>
                             </td>
                             <td>
-                                <a href="#modalDeleteHolder" class="zButton holderDeleteClick zHov-zShadow5 primary sweet">
+                                <a href="#modalDeleteHolder" class="zButton holderDeleteClick danger">
                                     {zThis z="Delete"}
                                 </a>
                             </td>

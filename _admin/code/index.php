@@ -428,6 +428,12 @@ function ze_write($abs, $content) {
     if (function_exists("opcache_invalidate")) {
         @opcache_invalidate($abs, true);
     }
+    // rebuild the site css (_classes/zStyle.php); the editor has no database, so the page content of the last build is reused
+    if (preg_match('/\.(tpl|php|js|css|html)$/', $abs) && strpos($abs, DIRECTORY_SEPARATOR . "_config" . DIRECTORY_SEPARATOR) === false
+        && strpos($abs, DIRECTORY_SEPARATOR . "build" . DIRECTORY_SEPARATOR) === false && is_file(ZE_ROOT . "/_classes/zStyle.php")) {
+        require_once ZE_ROOT . "/_classes/zStyle.php";
+        zStyle::rebuild(ZE_ROOT, false);
+    }
     return true;
 }
 
@@ -661,18 +667,12 @@ $cm = "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16";
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; font-family: var(--textFamily, "Nunito", system-ui, sans-serif); font-size: 15px; line-height: 1.45; color: var(--gray4, #555); background: var(--color7, #f2f7ff); }
 h1, h2 { font-family: var(--headFamily, inherit); color: var(--color4, #25396f); font-weight: 800; }
-.zButton { margin: 0; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
-.zButton:disabled { opacity: .5; cursor: default; }
-a.zButton { text-decoration: none; }
-.ze-danger.secondary { color: var(--alertColor, #f3616d); border-color: var(--alertColor, #f3616d); }
-.ze-danger.secondary:hover { color: #fff; background-color: var(--alertColor, #f3616d); border-color: var(--alertColor, #f3616d); }
 select.zSelect.ze-select { width: auto; padding: 9px 12px; border-width: 1px; border-radius: var(--radiusSmall, 4px); font: inherit; }
 .login { max-width: 460px; margin: 12vh auto; background: #fff; border-radius: var(--radiusBig, 20px); padding: 32px; }
 .login h1 { font-size: 22px; margin: 0 0 8px; }
 .login p { color: var(--color6, #7c8db5); margin: 0 0 16px; }
 .login form .zButton { margin: 0 6px 8px 0; }
-.login input.zInput { margin: 0 0 12px; border-width: 1px; border-radius: var(--radiusSmall, 4px); font: inherit; }
-.err { background: #fdecea; color: var(--alertColor, #f3616d); padding: 12px; border-radius: var(--radiusMiddle, 10px); margin-bottom: 12px; font-weight: 700; }
+.login input.zInput { margin: 0 0 12px; }
 .hash { word-break: break-all; background: var(--color7, #f2f7ff); padding: 12px; border-radius: var(--radiusMiddle, 10px); font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
 code { background: var(--color7, #f2f7ff); padding: 1px 5px; border-radius: var(--radiusSmall, 4px); }
 .app { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: 60px 1fr; height: 100vh; }
@@ -712,7 +712,7 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
         <h1>Code editor is not set up</h1>
         <p>Create a password hash below, then put it in <code>_config/editor.php</code>
            (copy <code>_config/editor.sample.php</code>) through FTP or the hosting file manager.</p>
-        <?php if ($loginError): ?><div class="err"><?= htmlspecialchars($loginError) ?></div><?php endif; ?>
+        <?php if ($loginError): ?><div class="zAlert"><?= htmlspecialchars($loginError) ?></div><?php endif; ?>
         <?php if ($generatedHash): ?>
             <p>Your hash:</p>
             <div class="hash"><?= htmlspecialchars($generatedHash) ?></div>
@@ -722,9 +722,9 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
                 <input type="hidden" name="action" value="hash">
                 <input type="password" class="zInput" id="newPassword" name="password" placeholder="New password (at least 12 characters)" required minlength="12" autofocus>
                 <p id="pwNote" style="display:none;font-size:13px">Save this password now (password manager): it is not shown again.</p>
-                <button class="zButton primary sweet" type="submit">Create hash</button>
-                <button class="zButton secondary sweet" type="button" id="randomPw">Generate random password</button>
-                <button class="zButton secondary sweet" type="button" id="copyPw" style="display:none">Copy</button>
+                <button class="zButton primary" type="submit">Create hash</button>
+                <button class="zButton secondary" type="button" id="randomPw">Generate random password</button>
+                <button class="zButton secondary" type="button" id="copyPw" style="display:none">Copy</button>
             </form>
             <script>
             (function() {
@@ -753,30 +753,30 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
     <div class="login">
         <h1>Code editor</h1>
         <p>Administrators logged in to the admin panel are let in automatically. When the site is broken, log in with the editor password. Every save keeps the previous version.</p>
-        <?php if ($loginError): ?><div class="err"><?= htmlspecialchars($loginError) ?></div><?php endif; ?>
+        <?php if ($loginError): ?><div class="zAlert"><?= htmlspecialchars($loginError) ?></div><?php endif; ?>
         <form method="post" autocomplete="off">
             <input type="hidden" name="action" value="login">
             <input type="password" class="zInput" name="password" placeholder="Editor password" required autofocus>
-            <button class="zButton primary sweet" type="submit">Log in</button>
+            <button class="zButton primary" type="submit">Log in</button>
         </form>
     </div>
 <?php else: ?>
     <div class="app">
         <div class="top">
-            <a class="zButton secondary sweet" href="../" title="Admin panel">&larr; Panel</a>
+            <a class="zButton secondary" href="../" title="Admin panel">&larr; Panel</a>
             <span class="path" id="path">—</span>
             <span class="grow"></span>
             <span class="status" id="status"></span>
             <select id="backups" class="zSelect ze-select" disabled><option value="">Versions</option></select>
-            <button class="zButton primary sweet" id="save" disabled title="Ctrl + S">Save</button>
-            <button class="zButton secondary sweet" id="newFile" title="New file in the selected folder">+ File</button>
-            <button class="zButton secondary sweet" id="newDir" title="New folder in the selected folder">+ Folder</button>
-            <button class="zButton secondary sweet ze-danger" id="del" disabled>Delete</button>
-            <button class="zButton secondary sweet" id="factory" title="Compare the core with the factory originals and restore">Factory</button>
+            <button class="zButton primary" id="save" disabled title="Ctrl + S">Save</button>
+            <button class="zButton secondary" id="newFile" title="New file in the selected folder">+ File</button>
+            <button class="zButton secondary" id="newDir" title="New folder in the selected folder">+ Folder</button>
+            <button class="zButton secondary danger" id="del" disabled>Delete</button>
+            <button class="zButton secondary" id="factory" title="Compare the core with the factory originals and restore">Factory</button>
             <form method="post" style="margin:0">
                 <input type="hidden" name="action" value="logout">
                 <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrf) ?>">
-                <button class="zButton secondary sweet" type="submit">Log out</button>
+                <button class="zButton secondary" type="submit">Log out</button>
             </form>
         </div>
         <div class="tree" id="tree"></div>
@@ -1022,10 +1022,10 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
                 var row = document.createElement("div");
                 row.className = "row";
                 var close = document.createElement("button");
-                close.className = "zButton secondary sweet"; close.textContent = "Close";
+                close.className = "zButton secondary"; close.textContent = "Close";
                 close.onclick = function() { ov.remove(); };
                 var go = document.createElement("button");
-                go.className = "zButton primary sweet"; go.textContent = "Restore selected"; go.disabled = !all.length;
+                go.className = "zButton primary"; go.textContent = "Restore selected"; go.disabled = !all.length;
                 go.onclick = function() {
                     var paths = Array.prototype.map.call(list.querySelectorAll("input:checked"), function(c) { return c.value; });
                     if (!paths.length || !confirm("Restore " + paths.length + " file(s) to the factory original?")) { return; }

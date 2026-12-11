@@ -13,107 +13,78 @@
  *
  *}
 
+{*
+    the default front theme ("rabbit"): a dark night background, a split menu that
+    turns into a fixed bar with the site mark in the middle, and a capsule card that
+    carries the site mark, the site name and the page name.
+    colors and fonts: assets/styles.css (:root), fonts: fonts/stylesheet.css
+*}
+
 {extends file="_main.tpl"}
 
-{block name="zHead" append}
-    <link rel="stylesheet" href="{$zContent->srcFull["_main"]}{$tempDirectory}assets/horizontal-scroll.css"/>
+{block name="zBodyClasses"}zRB{/block}
+
+{* the menu: pages of category 1, or every active content page (id > 1000) when that category is empty *}
+{if isset($mainMenu) && $mainMenu}
+    {assign var="zRBMenu" value=$mainMenu}
+{else}
+    {assign var="zRBMenu" value=[]}
+    {foreach from=$zPageTools->zPageGetAll($zContent->language->id, "front") item=page}
+        {if $page->id > 1000 && $page->status}{$zRBMenu[] = $page}{/if}
+    {/foreach}
+{/if}
+{assign var="zRBHalf" value=ceil(count($zRBMenu) / 2)}
+{assign var="zRBMark" value=$z->name|regex_replace:'/(\S)\S*\s*/u':'$1'|upper}
+{assign var="zRBHasLogo" value=file_exists("{$zContent->src["media"]}/logo.png")}
+
+{block name="zTop" append}
+<header id="zRB-menu">
+    <nav class="zRB-tabs zRB-left">
+        {foreach from=$zRBMenu item=page name=menu}
+            {if $smarty.foreach.menu.iteration <= $zRBHalf}
+                <a href="{$zContent->srcFull["main"]}{$page->url|regex_replace:'/^\//':''}"{if $zPage->id == $page->id} class="zRB-active"{/if}>.{$page->name|lower}</a>
+            {/if}
+        {/foreach}
+    </nav>
+    <a class="zRB-flying" href="{$zContent->srcFull["main"]}">
+        {if $zRBHasLogo}<img src="{$zContent->srcFull["media"]}/logo.png" alt="{$z->name}" />{else}{$zRBMark}{/if}
+    </a>
+    <nav class="zRB-tabs zRB-right">
+        {foreach from=$zRBMenu item=page name=menu}
+            {if $smarty.foreach.menu.iteration > $zRBHalf}
+                <a href="{$zContent->srcFull["main"]}{$page->url|regex_replace:'/^\//':''}"{if $zPage->id == $page->id} class="zRB-active"{/if}>.{$page->name|lower}</a>
+            {/if}
+        {/foreach}
+    </nav>
+    <button type="button" class="zRB-burger" aria-label="menu"><b>.menu</b></button>
+</header>
 {/block}
 
 {block name="zBefore" append}
-<div class"pad-20">
-    {foreach from=$mainMenu item=page}
-        {if $page->status}
-            <a href="{$zContent->srcFull["_main"]|@rtrim:'/'}{$page->url}">{$page->name}</a>
-        {/if}
-    {/foreach}
-</div>
+<section class="zRB-hero">
+    <div class="zRB-pill">
+        <div class="zRB-pill-up">
+            <div class="zRB-circle">
+                {if $zRBHasLogo}<img src="{$zContent->srcFull["media"]}/logo.png" alt="{$z->name}" />{else}<span>{$zRBMark}</span>{/if}
+            </div>
+        </div>
+        <div class="zRB-pill-name">{$z->name}.</div>
+        <div class="zRB-pill-down">
+            <h1>.{$zPage->name|lower}</h1>
+            {if $zPage->meta && $zPage->meta !== "" && $zPage->meta !== $z->name}<p>{$zPage->meta}</p>{/if}
+        </div>
+    </div>
+</section>
 {/block}
 
 {block name="zContent" append}
-    <!--<div class="back7 pad-20">
-        <div class="whiteBack rad-20 width-280 hideRest zShadow">
-            <div class="pad-20 padB-10">
-                <div class="zCol-6 padR-10">
-                    <select class="zSelect many pad-10 rad-10 top-0 bottom-0">
-                        <option>Mayıs</option>
-                        <option>Haziran</option>
-                        <option>Temmuz</option>
-                    </select>
-                </div>
-                <div class="zCol-6 padL-10">
-                    <select class="zSelect many pad-10 rad-10 top-0 bottom-0 zCol-6">
-                        <option>2018</option>
-                        <option>2019</option>
-                        <option>2020</option>
-                        <option selected>2021</option>
-                    </select>
-                </div>
-                <div class="padT-20 centerText gray2">
-                    <div class="inLine width-34">Pt</div>
-                    <div class="inLine width-34">Sa</div>
-                    <div class="inLine width-34">Ça</div>
-                    <div class="inLine width-34">Pe</div>
-                    <div class="inLine width-34">Cu</div>
-                    <div class="inLine width-34">Ct</div>
-                    <div class="inLine width-34">Pa</div>
-                </div>
-            </div>
-            <div class="padT-10 padB-5 centerText grayBack1">
-                <div>
-                    <div class="inLine width-35">1</div>
-                    <div class="inLine width-35">2</div>
-                    <div class="inLine width-35">3</div>
-                    <div class="inLine width-35">4</div>
-                    <div class="inLine width-35">5</div>
-                    <div class="inLine width-35">6</div>
-                    <div class="inLine width-35">7</div>
-                </div>
-            </div>
-            <div class="padTB-5 centerText grayBack1">
-                <div>
-                    <div class="inLine width-35">8</div>
-                    <div class="inLine width-35">9</div>
-                    <div class="inLine width-35">10</div>
-                    <div class="inLine width-35">11</div>
-                    <div class="inLine width-35">12</div>
-                    <div class="inLine width-35">13</div>
-                    <div class="inLine width-35">14</div>
-                </div>
-            </div>
-            <div class="padTB-5 centerText grayBack1">
-                <div>
-                    <div class="inLine width-35">15</div>
-                    <div class="inLine width-35">16</div>
-                    <div class="inLine width-35">17</div>
-                    <div class="inLine width-35">18</div>
-                    <div class="inLine width-35">19</div>
-                    <div class="inLine width-35">20</div>
-                    <div class="inLine width-35">21</div>
-                </div>
-            </div>
-            <div class="padTB-5 centerText grayBack1">
-                <div>
-                    <div class="inLine width-35">22</div>
-                    <div class="inLine width-35">23</div>
-                    <div class="inLine width-35">24</div>
-                    <div class="inLine width-35">25</div>
-                    <div class="inLine width-35">26</div>
-                    <div class="inLine width-35">27</div>
-                    <div class="inLine width-35">28</div>
-                </div>
-            </div>
-            <div class="padT-5 padB-20 centerText grayBack1">
-                <div>
-                    <div class="inLine width-35">29</div>
-                    <div class="inLine width-35">30</div>
-                    <div class="inLine width-35">31</div>
-                    <div class="inLine width-35">1</div>
-                    <div class="inLine width-35">2</div>
-                    <div class="inLine width-35">3</div>
-                    <div class="inLine width-35">4</div>
-                </div>
-            </div>
-        </div>
-    </div>-->
+<main class="zRB-content">
     {zBlock ID="1"}
+</main>
+{/block}
+
+{block name="zAfter" append}
+<footer class="zRB-footer">
+    <div>{$z->name}. © {$smarty.now|date_format:"%Y"}</div>
+</footer>
 {/block}

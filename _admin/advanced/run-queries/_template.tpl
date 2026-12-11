@@ -20,23 +20,23 @@
 {/block}
 
 {block name="zContent" append}
-    <div class="whiteBack rad-big pad-20 font-16">
+    <div class="whiteBack rad-big pad-20 zFont-md">
         <div class="zdb-bar bottom-10">
-            <select class="zSelect pad-10 top-0 bottom-0 font-16 zdb-inline" id="zdbTablePick" title="{zThis z="Table"}">
+            <select class="zSelect zdb-inline" id="zdbTablePick" title="{zThis z="Table"}">
                 <option value="">{zThis z="Insert table…"}</option>
                 {foreach from=$dbTables item=t}
                     <option value="{$t|escape:'html'}">{$t|escape:'html'}</option>
                 {/foreach}
             </select>
-            <select class="zSelect pad-10 top-0 bottom-0 font-16 zdb-inline" id="zdbHistory" title="{zThis z="History"}">
+            <select class="zSelect zdb-inline" id="zdbHistory" title="{zThis z="History"}">
                 <option value="">{zThis z="History"}</option>
             </select>
             <span class="zdb-meta">{zThis z="Ctrl + Enter runs the query. Separate several statements with ;"}</span>
         </div>
         <textarea id="zdbSql" class="zTextarea zdb-sql zdb-mono" spellcheck="false" placeholder="SELECT * FROM zPages LIMIT 50;">{$presetSql|escape:'html'}</textarea>
         <div class="zdb-bar top-10">
-            <button type="button" id="zdbRun" class="zButton zHov-zShadow5 primary sweet font-16">{zThis z="Run"}</button>
-            <button type="button" id="zdbClear" class="zButton zHov-zShadow5 primary sweet font-16">{zThis z="Clear"}</button>
+            <button type="button" id="zdbRun" class="zButton primary">{zThis z="Run"}</button>
+            <button type="button" id="zdbClear" class="zButton secondary">{zThis z="Clear"}</button>
             <span id="zdbStatus" class="zdb-meta"></span>
         </div>
     </div>
@@ -79,7 +79,7 @@
         function render(response) {
             var html = "";
             (response.results || []).forEach(function(r) {
-                html += '<div class="whiteBack rad-big pad-20 font-16 top-20">';
+                html += '<div class="whiteBack rad-big pad-20 zFont-md top-20">';
                 html += '<div class="zdb-meta bottom-10">' + t.statement + " " + r.statement + " · ";
                 if (r.type === "rows") {
                     html += r.total + " " + t.rows + (r.truncated ? " (" + r.rows.length + " " + t.shown + ")" : "") + "</div>";
@@ -90,7 +90,7 @@
                 html += "</div>";
             });
             if (response.error) {
-                html += '<div class="whiteBack rad-big pad-20 font-16 top-20"><div class="zdb-error">' + t.statement + " " + response.error.statement + " · #" + response.error.code + "\n" + zDB.esc(response.error.message) + "</div></div>";
+                html += '<div class="whiteBack rad-big pad-20 zFont-md top-20"><div class="zAlert">' + t.statement + " " + response.error.statement + " · #" + response.error.code + "\n" + zDB.esc(response.error.message) + "</div></div>";
             }
             $out.html(html);
             $out.find("table.zTable").each(function() { zDB.dataTable(this, { perPage: 25 }); });
@@ -110,7 +110,7 @@
                 $status.text(response.time + " ms");
             }, function(message) {
                 $status.text("");
-                $out.html('<div class="whiteBack rad-big pad-20 font-16 top-20"><div class="zdb-error">' + zDB.esc(message) + "</div></div>");
+                $out.html('<div class="whiteBack rad-big pad-20 zFont-md top-20"><div class="zAlert">' + zDB.esc(message) + "</div></div>");
             }).always(function() {
                 $run.prop("disabled", false);
             });

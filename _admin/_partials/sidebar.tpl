@@ -17,7 +17,7 @@
     <div class="pad-32 row-12 weight-900 whiteBack rad-big no zMob1200-zShadow hideScroll">
         {include file="_partials/logo.tpl"}
         <div class="top-40">
-            <ul class="cleanList font-16">
+            <ul class="cleanList zFont-md">
                 {if $zUser->id_rank == "1" || $zUser->id_rank == "2"}
                     <li class="text4 padLR-1rem weight-600">{zThis z="Menu"}</li>
 
@@ -39,7 +39,7 @@
                                 class="fas fa-chevron-down inRight top-3 {$zTools->zToolsSideIconColor([4, 5, 6, 7, 8, 9, 17, 18, 31, 32, 35], $zPage->id)}"></i>
                         </a>
                         <ul
-                            class="zShow-side1 font-13 padL-2rem left-2rem {$zTools->zToolsSideToggleOpt([4, 5, 6, 7, 8, 9, 17, 18, 31, 32, 35], $zPage->id)}">
+                            class="zShow-side1 zFont-xs padL-2rem left-2rem {$zTools->zToolsSideToggleOpt([4, 5, 6, 7, 8, 9, 17, 18, 31, 32, 35], $zPage->id)}">
                             <li class="weight-600">
                                 <a href="{zPageUrl ID="17"}"
                                     class="weight-700 {$zTools->zToolsSideLinkItem([17, 18, 31, 35], $zPage->id)}">
@@ -88,7 +88,7 @@
                                     class="fas fa-chevron-down inRight top-3 {$zTools->zToolsSideIconColor([20, 23, 24, 25, 30, 33], $zPage->id)}"></i>
                             </a>
                             <ul
-                                class="zShow-side3 font-13 padL-2rem left-2rem {$zTools->zToolsSideToggleOpt([20, 23, 24, 25, 30, 33], $zPage->id)}">
+                                class="zShow-side3 zFont-xs padL-2rem left-2rem {$zTools->zToolsSideToggleOpt([20, 23, 24, 25, 30, 33], $zPage->id)}">
                                 <li class="weight-600">
                                     <a href="{zPageUrl ID="25"}/index.php"
                                         class="weight-700 {$zTools->zToolsSideLinkItem([25, 30], $zPage->id)}">
@@ -166,7 +166,7 @@
                                 class="fas fa-chevron-down inRight top-3 {$zTools->zToolsSideIconColor([12,13,14], $zPage->id)}"></i>
                         </a>
                         <ul
-                            class="zShow-side2 font-13 padL-2rem left-2rem {$zTools->zToolsSideToggleOpt([12,13,14], $zPage->id)}">
+                            class="zShow-side2 zFont-xs padL-2rem left-2rem {$zTools->zToolsSideToggleOpt([12,13,14], $zPage->id)}">
                             <li class="weight-600">
                                 <a href="{zPageUrl ID="13"}"
                                     class="weight-700 {$zTools->zToolsSideLinkItem([13, 14], $zPage->id)}">

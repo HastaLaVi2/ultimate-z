@@ -511,3 +511,27 @@ $lang["Main Layout"] = "Main Layout";
 $lang["Edit Code"] = "Edit Code";
 $lang["file not found"] = "file not found";
 $lang["Only the first rows are listed:"] = "Only the first rows are listed:";
+
+# e-mail and updates (0.4.6)
+$lang["No release of ultimate Z is published on GitHub yet."] = "No release of ultimate Z is published on GitHub yet.";
+$lang["The signature of the package is not valid. Nothing was installed."] = "The signature of the package is not valid. Nothing was installed.";
+$lang["This link is not valid or has expired."] = "This link is not valid or has expired.";
+$lang["Change my password"] = "Change my password";
+$lang["ultimate Z %s is available. You have %s."] = "ultimate Z %s is available. You have %s.";
+$lang["ultimate Z is updated from %s to %s."] = "ultimate Z is updated from %s to %s.";
+$lang["ultimate Z is up to date."] = "ultimate Z is up to date.";
+$lang["Test e-mail"] = "Test e-mail";
+$lang["The e-mail settings of your site work."] = "The e-mail settings of your site work.";
+$lang["A test e-mail has been sent to %s."] = "A test e-mail has been sent to %s.";
+$lang["Installed version"] = "Installed version";
+$lang["Updates come from the signed releases of ultimate Z on GitHub. Your theme, uploads and settings are kept, and the replaced files are backed up in _config/update."] = "Updates come from the signed releases of ultimate Z on GitHub. Your theme, uploads and settings are kept, and the replaced files are backed up in _config/update.";
+$lang["Check for updates"] = "Check for updates";
+$lang["E-mail"] = "E-mail";
+$lang["The SMTP server that sends the e-mails of your site (password renewal, orders). Without a server, the mail function of your hosting is used."] = "The SMTP server that sends the e-mails of your site (password renewal, orders). Without a server, the mail function of your hosting is used.";
+$lang["SMTP Server"] = "SMTP Server";
+$lang["Port"] = "Port";
+$lang["None"] = "None";
+$lang["Saved, leave empty to keep it"] = "Saved, leave empty to keep it";
+$lang["Sender E-mail"] = "Sender E-mail";
+$lang["Sender Name"] = "Sender Name";
+$lang["Send a test e-mail to me"] = "Send a test e-mail to me";

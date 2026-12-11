@@ -16,7 +16,7 @@
 {* shared styles + helpers for advanced/database, advanced/database/table and advanced/run-queries *}
 <style>
 .zdb-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.zdb-sql { min-height: 180px; font-size: 14px; line-height: 1.5; box-sizing: border-box; resize: vertical; border-width: 1px; border-radius: var(--radiusSmall); }
+.zdb-sql { min-height: 180px; line-height: 1.5; }
 .zdb-scroll { overflow-x: auto; }
 .zdb-plain .dataTable-top, .zdb-plain .dataTable-bottom { display: none; }
 .zdb-cells td { max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; }
@@ -29,22 +29,14 @@
 .zdb-grid tbody tr:hover { background: #f9fbff; }
 .zdb-null { color: #9aa3b2; font-style: italic; }
 .zdb-actions { white-space: nowrap; width: 1%; }
-.zdb-btn { border: 1px solid #d7dce5; background: #fff; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 13px; }
-.zdb-btn:hover { background: #f2f5fa; }
-.zdb-btn.primary { background: #435ebe; border-color: #435ebe; color: #fff; }
-.zdb-btn.danger { color: #c0392b; border-color: #f0c4be; }
-.zdb-btn:disabled { opacity: .5; cursor: default; }
 .zdb-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.zdb-inline { width: auto !important; min-width: 220px; display: inline-block; height: 48px; box-sizing: border-box; }
-.zdb-bar .zButton, .zdb-actions .zButton { margin: 0; }
+.zdb-inline { width: auto !important; min-width: 220px; display: inline-block; }
 .zdb-meta { color: #6b7385; font-size: 13px; }
-.zdb-error { background: #fdecea; color: #8a1f11; border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; }
 .zdb-dialog { position: fixed; inset: 0; background: rgba(20, 24, 33, .45); display: flex; align-items: flex-start; justify-content: center; z-index: 9999; overflow: auto; padding: 40px 12px; }
 .zdb-dialog-box { background: #fff; border-radius: 10px; width: 100%; max-width: 720px; padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,.2); }
 .zdb-field { margin-bottom: 14px; }
 .zdb-field label { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 13px; margin-bottom: 4px; }
 .zdb-field label small { font-weight: 400; color: #6b7385; }
-.zdb-field input[type=text], .zdb-field textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--zdb-border, #dce7f1); border-radius: 8px; font-size: 15px; background: #fff; }
 .zdb-field textarea { min-height: 120px; }
 </style>
 <script>{literal}

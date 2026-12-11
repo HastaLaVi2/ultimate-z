@@ -34,7 +34,7 @@
             {include file="_partials/pageHeader.tpl"}
         {/block}
 
-        <div class="font-24 text4 index-20 fixed" zMob-1200="padT-40" id="zPageTitle">
+        <div class="zFont-xl text4 index-20 fixed" zMob-1200="padT-40" id="zPageTitle">
             <h3 class="boldText top-0 bottom-0">{block name="zPageTitle"}{$zPage->name}{/block}</h3>
         </div>
 

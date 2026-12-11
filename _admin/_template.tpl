@@ -20,8 +20,8 @@
         {include file="_partials/user_card.tpl"}
         <div class="widthAll zMob-padB-20 padT-20">
             {if $z->eCommerce == "enabled"}
-                <div class="whiteBack rad-big pad-0 font-16 bottom-20">
-                    <h4 class="font-19 top-0 bottom-0 text4 boldText pad-20">{zThis z="Total Orders by Day"}</h4>
+                <div class="whiteBack rad-big pad-0 zFont-md bottom-20">
+                    <h4 class="zFont-lg top-0 bottom-0 text4 boldText pad-20">{zThis z="Total Orders by Day"}</h4>
                     <div class="widthAll padL-20 padR-100">
                         {zThis z="Total Orders"}
                         <span class="floatingTheRight rightText padR-20 boldText" style="color:#5350e9">
@@ -32,8 +32,8 @@
                     <div id="chart-totalOrders" class="left--22 right--10"></div>
                 </div>
             {/if}
-            <div class="whiteBack rad-big pad-0 font-16">
-                <h4 class="font-19 top-0 bottom-0 text4 boldText pad-20 index-3">{zThis z="Views by Pages"}</h4>
+            <div class="whiteBack rad-big pad-0 zFont-md">
+                <h4 class="zFont-lg top-0 bottom-0 text4 boldText pad-20 index-3">{zThis z="Views by Pages"}</h4>
                 {if isset($smarty.get.page_count)}{$start = $smarty.get.page_count}{else}{$start = 6}{/if}
                 {assign var=allPages value=$zPageTools->zPageGetAll($zContent->language->id, "front", null, null, null, null, [$start, 3])}
                 {assign var=allPagesCount value=$zPageTools->zPageGetAll($zContent->language->id, "front", null, null, null, null, null, [], true)}
@@ -76,10 +76,10 @@
         {include file="_partials/statistics.tpl"}
         <div class="widthAll padL-20 zMob-padB-20 padT-20 zMob-padT-0">
             {if $z->eCommerce == "enabled"}
-            <div class="whiteBack rad-big pad-10 font-16 bottom-20">
-                <h4 class="font-19 top-0 text4 boldText padLR-10 padT-10">{zThis z="Latest Orders"}</h4>
+            <div class="whiteBack rad-big pad-10 zFont-md bottom-20">
+                <h4 class="zFont-lg top-0 text4 boldText padLR-10 padT-10">{zThis z="Latest Orders"}</h4>
                 <a class="right-20 top-20 floatingTheRight" href="{zPageUrl ID=25}">
-                    <h4 class="font-19 top-0 bottom-0 text4 boldText">
+                    <h4 class="zFont-lg top-0 bottom-0 text4 boldText">
                         {zThis z="See All"} <i class="fas fa-chevron-right"></i>
                     </h4>
                 </a>
@@ -87,7 +87,7 @@
                 {foreach from=$zOrderTools->zOrderGetAll($zContent->language->id, null, [0, 3], true) item=order key=key}
                     <div class="zCol-4 padLR-10 padB-10" zMob-1000="zCol-12">
                         <a href="{zPageUrl ID=30}/?id_order={$order->id}">
-                            <div class="back7 rad-mid pad-10 font-15">
+                            <div class="back7 rad-mid pad-10 zFont-sm">
                                 <div class="boldText text5">{$order->zOrderGetUser()->nameSurname}</div>
                                 <div class="weight-400 gray3">{$order->date}</div>
                                 <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR top-5 bottom-5"></div>
@@ -99,8 +99,8 @@
                 </div>
             </div>
             {/if}
-            <div class="whiteBack rad-big pad-20 font-16">
-                <h4 class="font-19 top-0 text4 boldText">{zThis z="Total Views by Period"}</h4>
+            <div class="whiteBack rad-big pad-20 zFont-md">
+                <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Total Views by Period"}</h4>
                 <div id="chart-profile-visit"></div>
                 <div class="widthAll centerText padT-20">
                     <div class="zBarPrev zCol-6 padR-5 pointThis" onclick="barDatePrevClicker()"><div class="back7 rad-small"><i class="fas fa-chevron-left"></i></div></div>

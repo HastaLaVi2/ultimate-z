@@ -24,9 +24,9 @@
 {/block}
 
 {block name="zContent" append}
-    <div class="whiteBack rad-big pad-20 font-16">
-        <h4 class="font-19 top-0 text4 boldText">{zThis z="Installed Builds"}</h4>
-        <a href="#modalupload" class="zButton zHov-zShadow5 primary sweet font-16">
+    <div class="whiteBack rad-big pad-20 zFont-md">
+        <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Installed Builds"}</h4>
+        <a href="#modalupload" class="zButton primary">
             <i class="fas fa-plus-square right-10"></i>
             {zThis z="Install a Build"}
         </a>
@@ -45,12 +45,12 @@
             {/foreach}
         </ul>
     </div>
-    <div class="whiteBack rad-big pad-20 font-16 top-20">
-        <h4 class="font-19 top-0 text4 boldText">{zThis z="Installed Scripts"}</h4>
+    <div class="whiteBack rad-big pad-20 zFont-md top-20">
+        <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Installed Scripts"}</h4>
         <ul class="zList">
             {foreach from=$scripts item=script}
                 <li class="text2 pointThis">
-                    {$script.name} <span class="gray2 font-13 padL-5">{if isset($script.signature)}{$script.signature}{/if} ({if isset($script.license)}{$script.license}{/if})</span>
+                    {$script.name} <span class="gray2 zFont-xs padL-5">{if isset($script.signature)}{$script.signature}{/if} ({if isset($script.license)}{$script.license}{/if})</span>
                     <div class="inRight">
                         v {$script.version}
                     </div>

@@ -166,12 +166,8 @@ class zUser {
     }
 
     public function zUserUpdateToken() {
-        $characters = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        $charactersLength = strlen($characters);
-        $randomString = "";
-        for ($i = 0; $i < 12; $i++) {
-            $randomString .= $characters[rand(0, $charactersLength - 1)];
-        }
+        // unguessable reset token
+        $randomString = bin2hex(random_bytes(16));
 
         $dt = date("Y-m-d H:i:s", strtotime("+6 hours"));
 

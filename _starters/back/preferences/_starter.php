@@ -29,61 +29,72 @@ class zPageStarter extends zPage {
             header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403"); exit;
         }
 
-        $version = "0.4.5";
+        $version = "0.4.6";
+
+        // for the template: version and e-mail settings (never the password)
+        $mailSettings = zMailer::settings();
+        $mailSettings["has_password"] = $mailSettings["password"] !== "";
+        unset($mailSettings["password"]);
+        $zSmarty->assign("zVersion", $version);
+        $zSmarty->assign("zMail", $mailSettings);
 
         if(!empty($data)) {
             $result = array();
 
-            if (isset($data["updateSite"])) {
-                $params = array();
-                $params["langcode"] = $data["langcode"];
-                $params["cookie_key"] = $z->key;
-                $params["hidden_key"] = $z->hidden_key;
-                $params["version"] = $version;
-
-                $ch = curl_init();
-
-                curl_setopt($ch, CURLOPT_URL, "https://onucyirmibir.com/zUpdate.php");
-                curl_setopt($ch, CURLOPT_POST, count($params));
-                curl_setopt($ch, CURLOPT_POSTFIELDS, $params);
-                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-                $up_to_date = curl_exec($ch);
-                if ($up_to_date == $version) {
+            // Software Update: is there a newer release on GitHub?
+            if (isset($data["checkUpdate"])) {
+                try {
+                    $check = (new zUpdate())->check();
                     $result["type"] = "success";
-                    $result["message"] = $zThis->value("ultimate Z is up to date.");
-                    curl_close($ch);
-                } else {
-                    $ch = curl_init();
-                    $params["page"] = "_update.php";
-
-                    curl_setopt($ch, CURLOPT_URL, "https://onucyirmibir.com/zUpdate.php");
-                    curl_setopt($ch, CURLOPT_POST, count($params));
-                    curl_setopt($ch, CURLOPT_POSTFIELDS, $params);
-                    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-                    $new = curl_exec($ch);
-                    $current = file_get_contents($zContent->src["main"] . $params["page"]);
-                    if ($current !== $new) {
-                        file_put_contents($zContent->src["main"] . $params["page"], $new);
-                    }
-                    curl_close($ch);
-
-                    $ch = curl_init();
-
-                    curl_setopt($ch, CURLOPT_URL, $zContent->srcFull["_main"] . "/_update.php");
-                    curl_setopt($ch, CURLOPT_POST, count($params));
-                    curl_setopt($ch, CURLOPT_POSTFIELDS, $params);
-                    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-                    $message = curl_exec($ch);
-                    $result["type"] = "success";
-                    $result["message"] = $message;
-                    curl_close($ch);
+                    $result["message"] = $check["available"]
+                        ? sprintf($zThis->value("ultimate Z %s is available. You have %s."), $check["latest"], $check["current"])
+                        : $zThis->value("ultimate Z is up to date.");
+                } catch (\Throwable $e) {
+                    $result["type"] = "error";
+                    $result["message"] = $zThis->value($e->getMessage());
                 }
             }
 
+            // Software Update: download, check the signature and install the latest release
+            if (isset($data["updateSite"])) {
+                try {
+                    $update = (new zUpdate())->install();
+                    $result["type"] = "success";
+                    $result["message"] = !empty($update["uptodate"])
+                        ? $zThis->value("ultimate Z is up to date.")
+                        : sprintf($zThis->value("ultimate Z is updated from %s to %s."), $update["from"], $update["to"]);
+                } catch (\Throwable $e) {
+                    $result["type"] = "error";
+                    $result["message"] = $zThis->value($e->getMessage());
+                }
+            }
+
+            // E-mail: SMTP settings
+            if (isset($data["mailSettings"])) {
+                if (zMailer::save($data)) {
+                    $result["type"] = "success";
+                    $result["message"] = $zThis->value("Change has been made.");
+                } else {
+                    $result["type"] = "error";
+                    $result["message"] = $zThis->value("Change has failed.");
+                }
+            }
+
+            // E-mail: send a test message to the logged in administrator
+            if (isset($data["mailTest"])) {
+                $sent = zMailer::send($zUser->email, $zThis->value("Test e-mail"), zMailer::layout(
+                    $zThis->value("Test e-mail"),
+                    "<p>" . htmlspecialchars($zThis->value("The e-mail settings of your site work."), ENT_QUOTES, "UTF-8") . "</p>",
+                    $z->name, null, $zContent->language->iso_code
+                ), null, $z->name);
+                $result["type"] = $sent === true ? "success" : "error";
+                $result["message"] = $sent === true
+                    ? sprintf($zThis->value("A test e-mail has been sent to %s."), $zUser->email)
+                    : $zThis->value("Message could not be sent. Mailer Error: ") . $sent;
+            }
+
             if (isset($data["clearCache"])) {
+                zStyle::rebuild();
                 $directoryPath = $zContent->src["main"] . "_templates/cache";
                 $fileToKeep = $zContent->src["main"] . "_templates/cache/index.php";
 

@@ -21,18 +21,18 @@
 
 {block name="zContent" append}
     <div class="col-12">
-        <div class="whiteBack rad-big pad-20 font-16">
+        <div class="whiteBack rad-big pad-20 zFont-md">
             <div class="index-3">
                 <div class="zCol-4 colTop" zMob-1024="zCol-12">
-                    <h4 class="font-19 top-0 text4 boldText index-3">{zThis z="Page List"}</h4>
+                    <h4 class="zFont-lg top-0 text4 boldText index-3">{zThis z="Page List"}</h4>
                 </div>
                 <div class="zCol-8 colTop rightText" zMob-1024="zCol-12">
                     <div class="width-400 inLine" zMob-1024="width-all">
                         <div class="zGroup bottom-20">
-                            <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="sort_cat">
+                            <label class="zAddon" for="sort_cat">
                                 {zThis z="Sort by Category"}
                             </label>
-                            <select class="zSelect pad-10 top-0 bottom-0" id="sort_cat" name="sort_cat"
+                            <select class="zSelect" id="sort_cat" name="sort_cat"
                                 autocomplete="off">
                                 <option disabled>{zThis z="Choose..."}</option>
                                 <option value="0">{zThis z="All"}</option>
@@ -44,7 +44,7 @@
                     </div>
                 </div>
             </div>
-            <a href="{$zContent->srcFull["_main"]}_admin/layouts/pages/create/" class="zButton index-3 zHov-zShadow5 primary sweet font-16">
+            <a href="{$zContent->srcFull["_main"]}_admin/layouts/pages/create/" class="zButton index-3 zHov-zShadow5 primary sweet zFont-md">
                 <i class="fas fa-plus-square right-10"></i>
                 {zThis z="Add New Page"}
             </a>
@@ -69,7 +69,7 @@
                                 <td>
                                     <span class="remove_data">{$page["sort"]}</span>
                                     <div class="zGroup" style="width:100px">
-                                        <input class="zInput width-80 pad-10 top-0 bottom-0" style="background-color:white" value="{$page["sort"]}" type="text" onblur="validateInput()">
+                                        <input class="zInput width-80" style="background-color:white" value="{$page["sort"]}" type="text" onblur="validateInput()">
                                         <div class="back7 borderForm boldMin-1 text6 centerText" for="sort_cat">
                                             <div class="borderForm boldMin-1 boldNoL boldNoR boldNoT padLR-5 pointThis plus_sort">+</div>
                                             <div class="padLR-5 pointThis minus_sort">-</div>
@@ -85,7 +85,7 @@
                                 </td>
                                 <td>
                                     {if $page["id_page"] !== "1001"}
-                                        <a href="#modalDeletePage" class="zButton pageDeleteClick zHov-zShadow5 primary sweet">
+                                        <a href="#modalDeletePage" class="zButton pageDeleteClick danger">
                                             {zThis z="Delete"}
                                         </a>
                                     {/if}

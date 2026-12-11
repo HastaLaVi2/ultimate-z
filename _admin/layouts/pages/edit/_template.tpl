@@ -50,12 +50,12 @@
             <ol class="cleanList">
                 <li class="font0">
                     {if $editPage[$zUser->id_lang_closest]->is_product}
-                    <a href="{zPageUrl ID="32"}/index.php" class="inLine font-16">
+                    <a href="{zPageUrl ID="32"}/index.php" class="inLine zFont-md">
                         <i class="fas fa-caret-left"></i>
                         {zPageName ID="32"}
                     </a>
                     {else}
-                    <a href="{zPageUrl ID="6"}/index.php" class="inLine font-16">
+                    <a href="{zPageUrl ID="6"}/index.php" class="inLine zFont-md">
                         <i class="fas fa-caret-left"></i>
                         {zPageName ID="6"}
                     </a>
@@ -64,7 +64,7 @@
             </ol>
         </nav>
 
-        <div class="whiteBack rad-big font-16">
+        <div class="whiteBack rad-big zFont-md">
             <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
             <form id="zPage-edit-form" class="zForm" method="POST" role="form" enctype="multipart/form-data"
                 action="{$zContent->base_uri}">
@@ -72,23 +72,23 @@
                 <div class="pos-sticky index-3 zTop-80 whiteBack pad-20 rad-t-big boldMin-1 boldNoL boldNoR boldNoT borderForm" zMob-1200="pad-10 zTop-115" zMob-768="pad-10">
                     {if $zPage->id == 5}
                     <div class="inLeft index-10" id="pageAddress">
-                        <h4 class="font-15 top-0 bottom-0 text6 boldText">{zThis z="Editing page:"}</h4>
-                        <h4 class="font-19 top-0 text4 boldText bottom-5">
+                        <h4 class="zFont-sm top-0 bottom-0 text6 boldText">{zThis z="Editing page:"}</h4>
+                        <h4 class="zFont-lg top-0 text4 boldText bottom-5">
                             {$zPageTools->zPageGetPageName($smarty.get.id_page, $zUser->id_lang_closest)}
-                            <span class="font-14"><a href="{zPageUrl ID=$smarty.get.id_page}"
+                            <span class="zFont-sm"><a href="{zPageUrl ID=$smarty.get.id_page}"
                                     target="_blank">[{zThis z="View Page"}]</a></span>
                         </h4>
                     </div>
                     {else}
-                    <h4 class="inLeft font-19 top-0 text4 boldText bottom-0">{zThis z="Add New Page"}</h4>
+                    <h4 class="inLeft zFont-lg top-0 text4 boldText bottom-0">{zThis z="Add New Page"}</h4>
                     {/if}
                     <div class="rightText">
                         <div class="inLine width-350 zMob-widthAll">
                             <div class="zGroup">
-                                <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6 font-18" zMob-768="font-14" for="change_lang">
+                                <label class="zAddon" zMob-768="zFont-sm" for="change_lang">
                                     {zThis z="Select Language"}
                                 </label>
-                                <select class="zSelect pad-10 top-0 bottom-0 font-18" zMob-768="font-14" id="change_lang" name="change_lang"
+                                <select class="zSelect" zMob-768="zFont-sm" id="change_lang" name="change_lang"
                                     autocomplete="off">
                                     <option disabled>{zThis z="Choose..."}</option>
                                     {$zTools->zToolsGetLanguages($zUser->id_lang_closest, true)}
@@ -98,10 +98,10 @@
                         {if $zPage->id == 4}
                         <div class="inLine width-350 zMob-widthAll">
                             <div class="zGroup padL-20 zMob-padL-0">
-                                <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="change_template">
+                                <label class="zAddon" for="change_template">
                                     {zThis z="Choose a Template"}
                                 </label>
-                                <select class="pad-10 top-0 bottom-0" id="change_template" name="change_template">
+                                <select class="zSelect" id="change_template" name="change_template">
                                     <option disabled>{zThis z="Choose..."}</option>
                                     {$zTools->zToolsGetTemplates($zUser->id_lang_closest)}
                                 </select>
@@ -123,7 +123,7 @@
                     <div class="col-8 colTop padR-10 padT-10" zMob-1024="padR-0">
                         <h6 class="bottom-10 top-0 font-1em">{zThis z="Title"}</h6>
                         <div class="bottom-10">
-                            <input name="page_url" id="page_url" type="text" class="padL-45"
+                            <input name="page_url" id="page_url" type="text" class="zInput padL-45"
                                 value="{$editPage[$zUser->id_lang_closest]->url}" placeholder="{zThis z="URL with / at start"}">
                             <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                                 <i class="fas fa-file-code"></i>
@@ -143,7 +143,7 @@
                         </div>
                         {/foreach}
                         <h6 class="bottom-10 top-20 font-1em">{zThis z="Meta Description"}</h6>
-                        <div class="font-13">{zThis z="If you do not enter a meta description, the first text on the page will be used."}</div>
+                        <div class="zFont-xs">{zThis z="If you do not enter a meta description, the first text on the page will be used."}</div>
                         {foreach from=$zTools->zToolsGetAllLangs(true) item=l}
                             <div class="divFor{$l->id} divFor" style="{if $l->id !== $zUser->id_lang_closest}display: none{/if}">
                                 <div class="bottom-10 top-10">
@@ -168,7 +168,7 @@
                                 <input  class="zSwitch" type="checkbox" name="is_all" id="is_all"
                                     {if $editPage[$l->id]->is_all}value="enabled" checked{/if}>
                                 <label for="is_all">{zThis z="This is an all-products page"}</label>
-                                <div class="font-13">{zThis z="Determine if the page has a list of products content, to get the necessary functions working from the serverside."}</div>
+                                <div class="zFont-xs">{zThis z="Determine if the page has a list of products content, to get the necessary functions working from the serverside."}</div>
                                 <script>
                                 $("#is_all").on("click",function(){
                                     if(this.checked) {
@@ -180,7 +180,7 @@
                                 </script>
                             </div>
                             <div id="allproductsData" class="{if $editPage[$l->id]->is_all}{else}displayNone {/if}back7 pad-15 top-15 rad-small bottom-15">
-                                <h7 class="bottom-12 top-0 font-18 boldText">{zPageName ID="20"}</h7>
+                                <h7 class="bottom-12 top-0 zFont-lg boldText">{zPageName ID="20"}</h7>
                                 {assign var=opt_features value=$zFeatureTools->zFeatureGetAll($zContent->language->id)}
                                 <ul class="cleanList nextToEach bottom-10">
                                     {foreach from=$opt_features item=f}
@@ -196,7 +196,7 @@
                                         </li>
                                     {/foreach}
                                 </ul>
-                                <h7 class="bottom-12 top-0 font-18 boldText">{zPageName ID="31"}</h7>
+                                <h7 class="bottom-12 top-0 zFont-lg boldText">{zPageName ID="31"}</h7>
                                 {assign var=opt_holders value=$zTools->zToolsGetAllHolders($zContent->language->id)}
                                 <ul class="cleanList nextToEach bottom-10">
                                     {foreach from=$opt_holders item=h}
@@ -212,7 +212,7 @@
                                         </li>
                                     {/foreach}
                                 </ul>
-                                <h7 class="bottom-12 top-0 font-18 boldText">{zThis z="Filters"}</h7>
+                                <h7 class="bottom-12 top-0 zFont-lg boldText">{zThis z="Filters"}</h7>
                                 {$all_features = $zFeatureTools->zFeatureGetAll($zContent->language->id)}
                                 {$fet_data = []}
                                 {if $editPage[$l->id]->all_options && isset($editPage[$l->id]->all_options["filters"])}
@@ -224,13 +224,13 @@
                                 {/if}
                                 <div class="changez" id="handle_feature_ids">
                                     <div class="zGroup top-10 bottom-5 multipleParent" data-multi="{join(";", array_slice($fet_data, 2))}" id="all_options_filters-top">
-                                        <select class="pad-10 zCategory select_feature" style="background-color: white">
+                                        <select class="zSelect zCategory select_feature" style="background-color: white">
                                             <option disabled>{zThis z="Choose..."}</option>
                                             {foreach from=$all_features item=item}
                                                 <option value="{$item->id}" {if isset($fet_data[0]) && $fet_data[0] == $item->id}selected{/if}>{$item->name}</option>
                                             {/foreach}
                                         </select>
-                                        <input class="zInput pad-10" name="all_options[filters][IDHERE][]" type="text" value="{if isset($fet_data[1])}{$fet_data[1]}{/if}">
+                                        <input class="zInput" name="all_options[filters][IDHERE][]" type="text" value="{if isset($fet_data[1])}{$fet_data[1]}{/if}">
                                         <div class="multiple back7 borderForm boldMin-1 padLR-20 text6 pointThis index-0">
                                             <div class="hollyMid"><i class="fas fa-plus"></i></div>
                                         </div>
@@ -241,7 +241,7 @@
                                 <input  class="zSwitch" type="checkbox" name="is_product" id="is_product"
                                     {if $editPage[$l->id]->is_product}value="enabled" checked{/if}>
                                 <label for="is_product">{zThis z="This is a product page"}</label>
-                                <div class="font-13">{zThis z="Determine whether the page is a product page or not."}</div>
+                                <div class="zFont-xs">{zThis z="Determine whether the page is a product page or not."}</div>
                                 <script>
                                 $("#is_product").on("click",function(){
                                     if(this.checked) {
@@ -253,7 +253,7 @@
                                 </script>
                             </div>
                             <div id="productFeatures" class="{if $editPage[$l->id]->is_product}{else}displayNone {/if}back7 pad-15 top-15 rad-small">
-                                <h7 class="bottom-12 top-0 font-18 boldText">{zPageName ID="20"}</h7>
+                                <h7 class="bottom-12 top-0 zFont-lg boldText">{zPageName ID="20"}</h7>
                                 {foreach from=$zFeatureTools->zFeatureGetAll($zContent->language->id) item=f}
                                     {if $f->type == "currency" || $f->multiple || $f->type == "checklist"}
                                         <h5 class="top-10 bottom--10">{$f->name}</h5>
@@ -283,7 +283,7 @@
                                         {if $f->multiple}data-multi="{$multiple}"{/if} {if $f->same}data-same="true"{/if}
                                         data-type="{$f->type}">
                                         {if $f->type != "currency" && !$f->multiple && $f->type != "checklist"}
-                                        <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="fet-{$f->id}-{$l->id}">
+                                        <label class="zAddon" for="fet-{$f->id}-{$l->id}">
                                             {$f->name}
                                         </label>
                                         {/if}
@@ -300,7 +300,7 @@
                                             {else}
                                                 {$optionN = $data->data}
                                             {/if}
-                                            <select class="zSelect pad-10" name="zFeature[{$f->id}][{$l->id}][]"
+                                            <select class="zSelect" name="zFeature[{$f->id}][{$l->id}][]"
                                                 id="fet-{$f->id}-{$l->id}" autocomplete="off">
                                                 <option disabled>{zThis z="Choose..."}</option>
                                                 {foreach from=$f->options item=option key=k}
@@ -313,7 +313,7 @@
                                             {else}
                                                 {$optionN = $data->data}
                                             {/if}
-                                            <select class="zSelect pad-10" name="zFeature[{$f->id}][{$l->id}][]"
+                                            <select class="zSelect" name="zFeature[{$f->id}][{$l->id}][]"
                                                 id="fet-{$f->id}-{$l->id}" autocomplete="off">
                                                 <option disabled>{zThis z="Choose..."}</option>
                                                 {for $k=$f->number[0] to $f->number[1]}
@@ -334,14 +334,14 @@
                                                 {/foreach}
                                             </ul>
                                         {elseif $f->type == "currency"}
-                                            <input class="pad-10 padL-45 index-1 currencyType boldMin-1 rad-r-4" name="zFeature[{$f->id}][{$l->id}][]"
+                                            <input class="zInput padL-45 index-1 currencyType rad-r-4" name="zFeature[{$f->id}][{$l->id}][]"
                                                 id="fet-{$f->id}-{$l->id}" type="text"
                                                 value="{if $f->multiple}{$data->data[0]}{else}{$data->data}{/if}">
                                             <div class="floatingSpace font-25_6 padTB-7 padL-10 index-2 gray2">
                                                 <i class="fa-solid {$f->currency->fontawesome}"></i>
                                             </div>
                                         {else}
-                                            <input class="pad-10 index-1" name="zFeature[{$f->id}][{$l->id}][]"
+                                            <input class="zInput index-1" name="zFeature[{$f->id}][{$l->id}][]"
                                                 id="fet-{$f->id}-{$l->id}" type="text"
                                                 value="{if $f->multiple}{$data->data[0]}{else}{$data->data}{/if}">
                                         {/if}
@@ -371,14 +371,14 @@
                             <input class="zSwitch" type="checkbox" name="page_status" id="page_status"
                                 {if $editPage[$l->id]->status || $zPage->id == 4}value="enabled" checked{/if}>
                             <label for="page_status">{zThis z="Page status"}</label>
-                            <div class="font-13">{zThis z="Determine whether the page should active or not."}</div>
+                            <div class="zFont-xs">{zThis z="Determine whether the page should active or not."}</div>
                         </div>
                         <h6 class="bottom-12 top-20 font-1em">{zThis z="Subpage"}</h6>
                         <div>
                             <input class="zSwitch" type="checkbox" name="not_a_subpage" id="not_a_subpage"
                                 {if !$editPage[$l->id]->isSubpage}value="enabled" checked{/if}>
                             <label for="not_a_subpage">{zThis z="Not a subpage."}</label>
-                            <div class="font-13">
+                            <div class="zFont-xs">
                                 {zThis z="Uncheck this switch, if you want this page to be a subpage of another."}</div>
                         </div>
                         <select class="zSelect pad-10 top-10 {if !$editPage[$l->id]->isSubpage}disabledInput{/if}"
@@ -395,7 +395,7 @@
                         {$zCategoryTools->zCategoryCheckboxes($zUser->id_lang_closest, $editPage[$zUser->id_lang_closest]->id)}
                     </div>
                     <div class="bottom-20 {if $zPage->id == 4}displayNone{/if}">
-                        <h6 class="bottom-12 top-20 font-18">{zThis z="Holders"}</h6>
+                        <h6 class="bottom-12 top-20 zFont-lg">{zThis z="Holders"}</h6>
                         <div class="col-12 back7 bottom-20 pad-20 centerText pointThis rad-small gray2" id="AddNewHolder">
                             {zThis z="Add a New Holder"}
                         </div>
@@ -411,7 +411,7 @@
                                 <div class="dragula pad-20 padT-40 back7 rad-small between-20" zMob-768="pad-10 padT-40">
                                     {assign var=holders value=$editPage[$zUser->id_lang_closest]->zPageGetHolders($zUser->id_lang_closest, $id_block)}
                                     {include file="{$zContent->src["admin"]}/_partials/holderEdit.tpl" id_block=$id_block}
-                                    <div class="blockTitle floatingSpace text6 font-14 boldText top-10 left-10">
+                                    <div class="blockTitle floatingSpace text6 zFont-sm boldText top-10 left-10">
                                         {zThis z="Block"} {$id_block}
                                     </div>
                                 </div>
@@ -420,10 +420,10 @@
                     </div>
                     <div class="ButtonPos2 zGroup whiteBack padB-10 zBottom-0 pos-sticky index-2">
                         {if $zPage->id == 4}
-                            <button id="save_and_edit" class="zButton primary left-0 flex-1 zShadow5 right-5 rad-5 pad-10 save_and_edit" style="flex:1" zMob-590="font-14 pad-5">{zThis z="Save and edit the page"}</button>
-                            <button class="zButton primary left-0 flex-1 zShadow5 left-5 rad-5 pad-10" style="flex:1" zMob-590="font-14 pad-5">{zThis z="Save and add a new page"}</button>
+                            <button id="save_and_edit" class="zButton primary left-0 flex-1 right-5 save_and_edit" style="flex:1" zMob-590="zFont-sm pad-5">{zThis z="Save and edit the page"}</button>
+                            <button class="zButton primary left-0 flex-1 left-5" style="flex:1" zMob-590="zFont-sm pad-5">{zThis z="Save and add a new page"}</button>
                         {else}
-                            <button class="zButton primary widthAll zShadow5">{zThis z="Save"}</button>
+                            <button class="zButton primary block">{zThis z="Save"}</button>
                         {/if}
                     </div>
                 </div>

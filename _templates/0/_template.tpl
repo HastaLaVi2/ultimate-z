@@ -27,51 +27,51 @@
 <div class="pad-50">
     <form id="zUser-create-form" class="zForm width-500 horMid rad-20 whiteBack pad-20" method="POST" role="form" action="{$zContent->base_uri}">
         <div class="zGroup">
-            <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="name">
+            <label class="zAddon" for="name">
                 {zThis z="Name"}
             </label>
-            <input type="text" id="name" name="name" class="top-0 bottom-0 pad-10">
+            <input type="text" id="name" name="name" class="zInput">
         </div>
         <div class="help-box top-10 bottom-10 rad-4"></div>
         <div class="zGroup">
-            <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="surname">
+            <label class="zAddon" for="surname">
                 {zThis z="Surname"}
             </label>
-            <input type="text" id="surname" name="surname" class="top-0 bottom-0 pad-10">
+            <input type="text" id="surname" name="surname" class="zInput">
         </div>
         <div class="help-box top-10 bottom-10 rad-4"></div>
         <div class="zGroup">
-            <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="rank">
+            <label class="zAddon" for="rank">
                 {zThis z="Rank"}
             </label>
-            <select name="rank" class="top-0 bottom-0 pad-10" id="rank">
+            <select name="rank" class="zSelect" id="rank">
                 <option disabled>{zThis z="Choose..."}</option>
                 {$zTools->zToolsGetRanks($zContent->language->id)}
             </select>
         </div>
         <div class="help-box top-10 bottom-10 rad-4"></div>
         <div class="zGroup">
-            <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="email">
+            <label class="zAddon" for="email">
                 {zThis z="Email"}
             </label>
-            <input type="text" id="email" name="email" class="top-0 bottom-0 pad-10">
+            <input type="text" id="email" name="email" class="zInput">
         </div>
         <div class="help-box top-10 bottom-10 rad-4"></div>
         <div class="zGroup">
-            <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="password">
+            <label class="zAddon" for="password">
                 {zThis z="Password"}
             </label>
-            <input type="password" id="password" name="password" class="top-0 bottom-0 pad-10">
+            <input type="password" id="password" name="password" class="zInput">
         </div>
         <div class="help-box top-10 bottom-10 rad-4"></div>
         <div class="zGroup">
-            <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="confirm_password">
+            <label class="zAddon" for="confirm_password">
                 {zThis z="Confirm Password"}
             </label>
-            <input type="password" id="confirm_password" name="confirm_password" class="top-0 bottom-0 pad-10">
+            <input type="password" id="confirm_password" name="confirm_password" class="zInput">
         </div>
         <div class="help-box top-10 bottom-10 rad-4"></div>
-        <button type="submit" class="zButton zHov-zShadow5 primary sweet font-16">
+        <button type="submit" class="zButton primary">
             <span>{zThis z="Create"}</span>
         </button>
     </form>

@@ -185,7 +185,40 @@ but other than that you may choose whatever you wish to use for any element.
 
 */
 
+/*
+    zStyle (_classes/zStyle.php) writes the utility classes into a css file ahead of time
+    and lists them in window.zBuilt. then z.js only has to create styles for the classes
+    that are not in that list, for example html typed into the admin panel after the build.
+*/
+function zBuiltScan() {
+    if (!window.zBuilt) {
+        window.zMissing = null;
+        return;
+    }
+    var missing = {};
+    document.querySelectorAll("[class]").forEach(function(element) {
+        (element.getAttribute("class") || "").split(/\s+/).forEach(function(c) {
+            if (c && c.indexOf("-") > 0 && !window.zBuilt.has(c)) {
+                missing[c] = true;
+            }
+        });
+    });
+    window.zMissing = Object.keys(missing);
+}
+
+function zBuiltSkip(zClass) {
+    if (!window.zBuilt || !window.zMissing) {
+        return false;
+    }
+    return !window.zMissing.some(function(c) {
+        return c.startsWith(zClass) || c.startsWith("_" + zClass) || c.startsWith("zHov-" + zClass);
+    });
+}
+
 function detecting(zClass, property, pseudo, vendor) {
+    if (zBuiltSkip(zClass)) {
+        return;
+    }
     // select all classes starts with "tag".
     var all = document.querySelectorAll("[class*='"+zClass+"-']");
     // start number variable
@@ -206,7 +239,7 @@ function detecting(zClass, property, pseudo, vendor) {
             var repeat = [];
 
             sth.forEach(function(s) {
-                if (s.startsWith(zClass) || s.startsWith("_" + zClass) || s.startsWith("zHov-"+zClass)) {
+                if ((s.startsWith(zClass) || s.startsWith("_" + zClass) || s.startsWith("zHov-"+zClass)) && !(window.zBuilt && window.zBuilt.has(s))) {
                     repeat.push(s);
                 }
             });
@@ -371,6 +404,7 @@ function zBetween() {
 }
 
 function zDetect() {
+    zBuiltScan();
     var allCol = document.querySelectorAll("[class*=col-]");
     allCol.forEach(function(value) {
         value.parentElement.classList.add("font0");
@@ -817,6 +851,9 @@ function hexToRgb(hex) {
 }
 
 function zShadow() {
+    if (zBuiltSkip("zShadow") && zBuiltSkip("zHov-zShadow")) {
+        return;
+    }
     for (var i = 1; i < 9; i++) {
         var all = document.querySelectorAll("[class*='zShadow"+i+"']");
         if (all && all.length > 0) {

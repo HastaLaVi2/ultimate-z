@@ -24,15 +24,10 @@ class zPageStarter extends zPage {
         $zThis = $zSmarty->tpl_vars["zThis"]->value;
         $zUserTools = $zSmarty->tpl_vars["zUserTools"]->value;
 
-        $params = array();
+        $zContent = $zSmarty->tpl_vars["zContent"]->value;
 
-        $params["name"] = $z->name;
-        $params["cookie_key"] = $z->key;
-        $params["hidden_key"] = $z->hidden_key;
-        $params["host"] = $_SERVER["HTTP_HOST"];
-
-        $email = isset($_GET["email"]) ? $_GET["email"] : $data["email"];
-        $token = isset($_GET["token"]) ? $_GET["token"] : $data["token"];
+        $email = isset($_GET["email"]) ? $_GET["email"] : (isset($data["email"]) ? $data["email"] : null);
+        $token = isset($_GET["token"]) ? $_GET["token"] : (isset($data["token"]) ? $data["token"] : null);
         
         if (!empty($data) && isset($email)) {
             $result = array();
@@ -42,22 +37,25 @@ class zPageStarter extends zPage {
             $zUser = new zUser($checkForUser[0]);
 
             if (isset($token)) {
-                if ($checkForUser) {
-                    $user_token = $zUser->zUserGetToken();
+                // the link is valid only with the token of this user, before it expires, once
+                $user_token = $checkForUser ? $zUser->zUserGetToken() : null;
+                $validToken = is_string($token) && $token !== "" && is_string($user_token) && $user_token !== "" && hash_equals($user_token, $token);
 
-                    if (isset($user_token) && $user_token == $token) {
-                        $zSmarty->assign("changeToken", $zUser->zUserGetToken());
-                    }
+                if ($validToken) {
+                    $zSmarty->assign("changeToken", $user_token);
                 }
 
-                if (isset($data["password"]) && isset($data["confirm_password"])) {
+                if (isset($data["password"]) && isset($data["confirm_password"]) && !$validToken) {
+                    $result["type"] = "error";
+                    $result["message"] = $zThis->value("This link is not valid or has expired.");
+                } elseif (isset($data["password"]) && isset($data["confirm_password"])) {
                     $data["id_user"] = $zUser->id;
                     $data["password"] = $zUser->password;
                     $data["password_new"] = $data["confirm_password"];
                     try {
                         $send = $zUserTools->zUserChangePassword($data);
                         if ($send) {
-                            $update_token = zDB::get()->execute("UPDATE zUsers SET token_expire = CURRENT_TIMESTAMP WHERE id_user = '$zUser->id'");
+                            $update_token = zDB::get()->execute("UPDATE zUsers SET token = '', token_expire = CURRENT_TIMESTAMP WHERE id_user = '" . (int) $zUser->id . "'");
                             $result["type"] = "success";
                             $result["message"] = $zThis->value("Password updated.");
                         }
@@ -70,23 +68,22 @@ class zPageStarter extends zPage {
                 if ($checkForUser) {
                     $zUser->zUserUpdateToken();
 
-                    $params["token"] = $zUser->token;
-                    $params["langcode"] = $data["langcode"];
-                    $params["email"] = $data["email"];
-                    $params["version"] = "0.4.4";
+                    $link = $zContent->srcFull["_main"] . "_admin/forgot/index.php?email=" . rawurlencode($zUser->email) . "&token=" . rawurlencode($zUser->token);
+                    $sent = zMailer::send($zUser->email, $zThis->value("Password Renew Link"), zMailer::layout(
+                        $zThis->value("Password Renew Link"),
+                        "<p>" . htmlspecialchars($zThis->value("Hello"), ENT_QUOTES, "UTF-8") . ",</p><p>"
+                            . htmlspecialchars($zThis->value("You requested to change your password, if this is not your doing, you can dismiss this e-mail."), ENT_QUOTES, "UTF-8")
+                            . "</p><p>" . zMailer::button($link, $zThis->value("Change my password")) . "</p>",
+                        $z->name, null, $zContent->language->iso_code
+                    ), null, $z->name);
 
-                    $ch = curl_init();
-
-                    curl_setopt($ch, CURLOPT_URL, "https://onucyirmibir.com/zMail.php");
-                    curl_setopt($ch, CURLOPT_POST, count($params));
-                    curl_setopt($ch, CURLOPT_POSTFIELDS, $params);
-                    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-                    $result = curl_exec($ch);
-
-                    curl_close($ch);
-
-                    die($result);
+                    if ($sent === true) {
+                        $result["type"] = "success";
+                        $result["message"] = $zThis->value("A renew link has been sent to your e-mail.");
+                    } else {
+                        $result["type"] = "error";
+                        $result["message"] = $zThis->value("Message could not be sent. Mailer Error: ") . $sent;
+                    }
                 } else {
                     $result["type"] = "error";
                     $result["message"] = $zThis->value("No account found for this e-mail.");

@@ -14,6 +14,5 @@
  *}
 
 <div class="bottom-10">
-    <div class="text1 weight-900 font-30">ultimate Z</div>
-    <div class="boldText gray2 font-13 top--5">powered by <a href="https://onucyirmibir.com" target="_blank">13/21</a></div>
+    <div class="text1 weight-900 zFont-2xl">ultimate Z</div>
 </div>

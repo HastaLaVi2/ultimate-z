@@ -73,7 +73,14 @@
 <script src="{$zContent->srcFull.scripts}/vanillajs-datepicker/datepicker-full.min.js"></script>
 
 <!-- the ultimate z -->
-<link rel="stylesheet" type="text/css" href="{$zContent->srcFull.scripts}/ultimate-z/z.min.css" />
+{* zStyle build: only the classes this area uses (_classes/zStyle.php). without a build, the full z.css *}
+{assign var="zStyleFile" value="{$zContent->src["scripts"]}/ultimate-z/build/z.{if $zAdmin}admin{else}front{/if}"}
+{if file_exists("{$zStyleFile}.css") && file_exists("{$zStyleFile}.js")}
+    <link rel="stylesheet" type="text/css" href="{$zContent->srcFull.scripts}/ultimate-z/build/z.{if $zAdmin}admin{else}front{/if}.css?v={filemtime("{$zStyleFile}.css")}" />
+    <script src="{$zContent->srcFull.scripts}/ultimate-z/build/z.{if $zAdmin}admin{else}front{/if}.js?v={filemtime("{$zStyleFile}.js")}"></script>
+{else}
+    <link rel="stylesheet" type="text/css" href="{$zContent->srcFull.scripts}/ultimate-z/z.min.css" />
+{/if}
 {* not deferred: zEarly() at the end of <body> runs zDetect/zMob before the first paint (prevents layout shift) *}
 <script src="{$zContent->srcFull.scripts}/ultimate-z/z.min.js?v=2"></script>
 

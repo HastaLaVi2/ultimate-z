@@ -16,9 +16,9 @@
 {extends file="_main.tpl"}
 
 {block name="zContent" append}
-    <div class="whiteBack rad-15 pad-20 font-16">
-        <h4 class="font-19 top-0 text4 boldText">{zThis z="Product Features"}</h4>
-        <a href="#modalNewFeature" id="newFeatureClick" class="zButton zHov-zShadow5 primary sweet font-16">
+    <div class="whiteBack rad-15 pad-20 zFont-md">
+        <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Product Features"}</h4>
+        <a href="#modalNewFeature" id="newFeatureClick" class="zButton primary">
             <i class="fas fa-plus-square right-10"></i>
             {zThis z="Add New Feature"}
         </a>
@@ -38,7 +38,7 @@
                         </div>
                     </div>
                     <div class="floatingTheRight top-10">
-                        <a href="#modal{$fet->id}" class="zButton rad-10 widthAll zHov-zShadow5 alertBack boldMin-0 color-white font-16">
+                        <a href="#modal{$fet->id}" class="zButton rad-10 widthAll zHov-zShadow5 alertBack boldMin-0 color-white zFont-md">
                             <i class="fa-solid fa-trash"></i>
                         </a>
                     </div>

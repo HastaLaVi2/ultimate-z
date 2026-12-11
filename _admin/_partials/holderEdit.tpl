@@ -24,18 +24,18 @@
             <div class="zModalContent rad-big">
                 <div class="pad-20">
                     <div class="modal-header bg-primary">
-                        <h5 class="top-0 bottom-0 font-18">
+                        <h5 class="top-0 bottom-0 zFont-lg">
                             {zThis z="Delete Holder"}
                         </h5>
                     </div>
-                    <div class="gray2 font-15 padTB-20">
+                    <div class="gray2 zFont-sm padTB-20">
                         {zThis z="Are you sure you want to delete this holder?"}
                     </div>
                     <div class="rightText">
-                        <span class="zButton pointThis padR-5 boldText backTrans boldMin-0 sweet font-16" href="#">
+                        <span class="zButton pointThis padR-5 boldText backTrans boldMin-0 sweet zFont-md" href="#">
                             {zThis z="Close"}
                         </span>
-                        <a class="zButton zHov-zShadow5 primary sweet font-16 zRemove-holder{$modalNumber}" href="#">
+                        <a class="zButton danger zRemove-holder{$modalNumber}" href="#">
                             <span>{zThis z="Accept"}</span>
                         </a>
                     </div>
@@ -69,8 +69,8 @@
                 <div>
                     {if $partial['name']}<h5 class="bottom--15 gray2 inLine">{$partial['name']}</h5>{/if}
                     {if $partial['type'] == 'checklist'}
-                        <span class="padL-10 font-13 pointThis text3 selectAll">[{zThis z="Select all"}]</span>
-                        <span class="padL-10 font-13 pointThis text3 deselectAll">[{zThis z="Deselect all"}]</span>
+                        <span class="padL-10 zFont-xs pointThis text3 selectAll">[{zThis z="Select all"}]</span>
+                        <span class="padL-10 zFont-xs pointThis text3 deselectAll">[{zThis z="Deselect all"}]</span>
                     {/if}
                 </div>
                 {$multiple = null}
@@ -140,7 +140,7 @@
                         {else}
                             {$all = $zFeatureTools->zFeatureGetAll($zContent->language->id)}
                         {/if}
-                        <select class="pad-10 top-0 bottom-0 zCategory" name="zContent[{$zUser->id_lang_closest}][]"
+                        <select class="zSelect zCategory" name="zContent[{$zUser->id_lang_closest}][]"
                             style="background-color: white" id="partial-{$holder->id_page_holder}-{$id}-{$l->id}">
                             <option disabled>{zThis z="Choose..."}</option>
                             {foreach from=$all item=item}
@@ -148,18 +148,18 @@
                             {/foreach}
                         </select>
                     {elseif $partial['type'] == "link"}
-                        <label class="back7 borderForm boldMin-1 boldNoR pad-16 text6" for="partial-{$holder->id_page_holder}-{$id}-{$l->id}">
+                        <label class="zAddon" for="partial-{$holder->id_page_holder}-{$id}-{$l->id}">
                             {zThis z="Link"}
                         </label>
                         <input id="partial-{$holder->id_page_holder}-{$id}-{$l->id}" name="zContent[{$zUser->id_lang_closest}][]" type="text" class="zLink1 back-white top-0 bottom-0"
                             placeholder="{zThis z="Link"}" value="{$partial['content'][0]}" autocomplete="off">
-                        <input type="text" class="zLink2 back-white top-0 bottom-0" placeholder="{zThis z="Button"}"
+                        <input type="text" class="zInput zLink2 back-white" placeholder="{zThis z="Button"}"
                             value="{$partial['content'][1]}" autocomplete="off">
                     {elseif $partial['type'] == "option"}
-                        <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="partial-{$holder->id_page_holder}-{$id}-{$l->id}">
+                        <label class="zAddon" for="partial-{$holder->id_page_holder}-{$id}-{$l->id}">
                             {zThis z="Choose..."}
                         </label>
-                        <select class="zSelect index-1 pad-10 top-0 bottom-0" style="background-color:white"
+                        <select class="zSelect index-1" style="background-color:white"
                             name="zContent[{$zUser->id_lang_closest}][]" id="partial-{$holder->id_page_holder}-{$id}-{$l->id}">
                             {foreach from=$partial["options"] key=key item=option}
                                 <option value="{$key+1}" {if ($key+1) == $content}selected{/if}>{$option}</option>
@@ -193,7 +193,7 @@
                             {/foreach}
                         </ul>
                     {else}
-                        <textarea class="summernote" name="zContent[{$zUser->id_lang_closest}][]"
+                        <textarea class="zTextarea summernote" name="zContent[{$zUser->id_lang_closest}][]"
                             autocomplete="off" id="partial-{$holder->id_page_holder}-{$id}-{$l->id}">{$content}</textarea>
                     {/if}
                     {if ($partial['type'] == 'option' || $partial['type'] == 'input') && isset($partial['multiple'])}

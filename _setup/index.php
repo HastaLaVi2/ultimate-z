@@ -386,22 +386,24 @@ p { color: var(--color6, #7c8db5); margin: 0 0 16px; }
 .steps div { flex: 1; height: 6px; border-radius: var(--radiusSmall, 4px); background: var(--color7, #f2f7ff); }
 .steps div.on { background: var(--color5, #435ebe); }
 label.field { display: block; font-weight: 700; color: var(--color4, #25396f); margin: 0 0 4px; font-size: 14px; }
-input.zInput { margin: 0 0 14px; border-width: 1px; border-radius: var(--radiusSmall, 4px); font: inherit; }
+input.zInput { margin: 0 0 14px; }
 .row { display: flex; gap: 10px; }
 .row > div { flex: 1; min-width: 0; }
-.check { margin: 0 0 18px; color: var(--color4, #25396f); }
+.check { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--color4, #25396f); }
+.check input.zCheckbox { margin: 0; flex: none; }
+.check label { cursor: pointer; }
 .tables { font-weight: 400; font-size: 13px; margin-top: 6px; }
 .hint { font-size: 13px; margin: -8px 0 14px; }
-.zButton { margin: 6px 0 0; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; }
-a.zButton { text-decoration: none; display: inline-block; }
+.zButton { margin-top: 6px; }
 .wide { width: 100%; }
-.err { background: #fdecea; color: var(--alertColor, #f3616d); padding: 12px; border-radius: var(--radiusMiddle, 10px); margin-bottom: 16px; font-weight: 700; word-break: break-word; }
 .box { background: var(--color7, #f2f7ff); padding: 12px 14px; border-radius: var(--radiusMiddle, 10px); margin-bottom: 16px; }
 .box code, pre { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
 pre { white-space: pre-wrap; word-break: break-all; background: var(--color7, #f2f7ff); padding: 12px; border-radius: var(--radiusMiddle, 10px); }
 .inline { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .inline .zButton { margin: 0; }
-.langs { float: right; font-size: 13px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 18px; }
+.top .brand { margin-bottom: 0; }
+.langs { font-size: 13px; }
 .langs a { text-decoration: none; margin-left: 8px; }
 .langs a.on { font-weight: 800; }
 .thanks { text-align: center; margin: 28px 0 0; font-size: 14px; }
@@ -409,15 +411,17 @@ pre { white-space: pre-wrap; word-break: break-all; background: var(--color7, #f
 </head>
 <body>
 <div class="card">
-    <div class="langs">
-        <a href="?lang=en" class="<?= $zsLang === "en" ? "on" : "" ?>">English</a>
-        <a href="?lang=tr" class="<?= $zsLang === "tr" ? "on" : "" ?>">Türkçe</a>
+    <div class="top">
+        <div class="brand">ultimate Z</div>
+        <div class="langs">
+            <a href="?lang=en" class="<?= $zsLang ==="en" ? "on" : "" ?>">English</a>
+            <a href="?lang=tr" class="<?= $zsLang ==="tr" ? "on" : "" ?>">Türkçe</a>
+        </div>
     </div>
-    <div class="brand">ultimate Z</div>
 
 <?php if ($step === "installed"): ?>
     <h1><?= h(t("ultimate Z is already installed.")) ?></h1>
-    <a class="zButton primary sweet" href="<?= h($admin) ?>"><?= h(t("Go to the admin panel")) ?></a>
+    <a class="zButton primary" href="<?= h($admin) ?>"><?= h(t("Go to the admin panel")) ?></a>
 <?php else: ?>
     <h1><?= h(t("Setup")) ?></h1>
     <div class="steps">
@@ -427,7 +431,7 @@ pre { white-space: pre-wrap; word-break: break-all; background: var(--color7, #f
         <?php endforeach; ?>
     </div>
 
-    <?php if ($error): ?><div class="err"><?= h($error) ?></div><?php endif; ?>
+    <?php if ($error): ?><div class="zAlert"><?= h($error) ?></div><?php endif; ?>
     <?php if ($manualConfig): ?><pre><?= h($manualConfig) ?></pre><?php endif; ?>
 
     <?php if ($step === "db"): ?>
@@ -444,7 +448,7 @@ pre { white-space: pre-wrap; word-break: break-all; background: var(--color7, #f
             <label class="field" for="name"><?= h(t("Database name")) ?></label>
             <input class="zInput" type="text" id="name" name="name" value="<?= h(zs_post("name")) ?>" required>
             <div class="check"><input type="checkbox" class="zCheckbox" id="create" name="create" value="1"<?= zs_post("create") === "1" ? " checked" : "" ?>><label for="create"><?= h(t("Create the database if it does not exist")) ?></label></div>
-            <button class="zButton primary sweet wide" type="submit"><?= h(t("Connect")) ?></button>
+            <button class="zButton primary block" type="submit"><?= h(t("Connect")) ?></button>
         </form>
 
     <?php elseif ($step === "site"): ?>
@@ -453,7 +457,7 @@ pre { white-space: pre-wrap; word-break: break-all; background: var(--color7, #f
             <form method="post">
                 <input type="hidden" name="action" value="change_db">
                 <input type="hidden" name="token" value="<?= h(zs_token()) ?>">
-                <button class="zButton secondary sweet" type="submit"><?= h(t("Change")) ?></button>
+                <button class="zButton secondary" type="submit"><?= h(t("Change")) ?></button>
             </form>
         </div>
         <p><?= h(t("Create your site and your administrator account.")) ?></p>
@@ -491,19 +495,19 @@ pre { white-space: pre-wrap; word-break: break-all; background: var(--color7, #f
             <label class="field" for="editor_password"><?= h(t("Code editor password (optional)")) ?></label>
             <div class="row">
                 <div><input class="zInput" id="editor_password" name="editor_password" type="text" minlength="12" autocomplete="new-password"></div>
-                <div style="flex: 0 0 auto"><button class="zButton secondary sweet" type="button" id="generate" style="margin: 0"><?= h(t("Generate")) ?></button></div>
+                <div style="flex: 0 0 auto"><button class="zButton secondary" type="button" id="generate"><?= h(t("Generate")) ?></button></div>
             </div>
             <p class="hint"><?= h(t("Administrators logged in to the admin panel open the code editor without a password. This password is for when the site is broken.")) ?></p>
 
             <?php if ($existing): ?>
-                <div class="err">
+                <div class="zAlert">
                     <?= h(t("These tables already exist in the database and will be deleted:")) ?>
                     <div class="tables"><?= h(implode(", ", $existing)) ?></div>
                 </div>
                 <div class="check"><input type="checkbox" class="zCheckbox" id="overwrite" name="overwrite" value="1"><label for="overwrite"><?= h(t("Delete the existing tables and install")) ?></label></div>
             <?php endif; ?>
 
-            <button class="zButton primary sweet wide" type="submit"><?= h(t("Install")) ?></button>
+            <button class="zButton primary block" type="submit"><?= h(t("Install")) ?></button>
         </form>
         <script>
         document.getElementById("generate").addEventListener("click", function () {
@@ -519,7 +523,7 @@ pre { white-space: pre-wrap; word-break: break-all; background: var(--color7, #f
     <?php else: ?>
         <h2><?= h(t("ultimate Z is installed.")) ?></h2>
         <p><?= h(t("Every page of the admin panel, the default holders, languages, ranks, currencies and payment methods are ready.")) ?></p>
-        <a class="zButton primary sweet" href="<?= h($admin) ?>"><?= h(t("Go to the admin panel")) ?></a>
+        <a class="zButton primary" href="<?= h($admin) ?>"><?= h(t("Go to the admin panel")) ?></a>
     <?php endif; ?>
 <?php endif; ?>
 

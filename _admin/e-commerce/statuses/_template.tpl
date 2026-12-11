@@ -20,10 +20,10 @@
 {/block}
 
 {block name="zContent" append}
-    <div class="whiteBack rad-big pad-20 font-16">
+    <div class="whiteBack rad-big pad-20 zFont-md">
         <div class="width-80 pad-10 top-0 bottom-0 display-none"></div>
-        <h4 class="font-19 top-0 text4 boldText index-3">{zThis z="Status List"}</h4>
-        <a href="#modalNewStatus" id="newStatusClick" class="zButton index-3 zHov-zShadow5 primary sweet font-16">
+        <h4 class="zFont-lg top-0 text4 boldText index-3">{zThis z="Status List"}</h4>
+        <a href="#modalNewStatus" id="newStatusClick" class="zButton index-3 primary">
             <i class="fas fa-plus-square right-10"></i>
             {zThis z="Add New Status"}
         </a>
@@ -51,14 +51,14 @@
                             <td>{$status->id}</td>
                             <td>{$status->name}</td>
                             <td>
-                                <a href="#modalNewStatus" class="zButton statusClick zHov-zShadow5 primary sweet"
+                                <a href="#modalNewStatus" class="zButton statusClick primary"
                                     data-name='{json_encode($names[$status->id])}' id='zStatus-{$status->id}'
                                     data-available='{$status->available}'>
                                     {zThis z="Edit"}
                                 </a>
                             </td>
                             <td>
-                                <a href="#modalDeleteStatus" class="zButton statusDeleteClick zHov-zShadow5 primary sweet">
+                                <a href="#modalDeleteStatus" class="zButton statusDeleteClick danger">
                                     {zThis z="Delete"}
                                 </a>
                             </td>

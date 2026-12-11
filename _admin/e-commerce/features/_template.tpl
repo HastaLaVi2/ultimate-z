@@ -20,10 +20,10 @@
 {/block}
 
 {block name="zContent" append}
-    <div class="whiteBack rad-big pad-20 font-16">
+    <div class="whiteBack rad-big pad-20 zFont-md">
         <div class="width-80 pad-10 top-0 bottom-0 display-none"></div>
-        <h4 class="font-19 top-0 text4 boldText index-3">{zThis z="Product Features List"}</h4>
-        <a href="#modalNewFeature" id="newFeatureClick" class="zButton index-3 zHov-zShadow5 primary sweet font-16">
+        <h4 class="zFont-lg top-0 text4 boldText index-3">{zThis z="Product Features List"}</h4>
+        <a href="#modalNewFeature" id="newFeatureClick" class="zButton index-3 primary">
             <i class="fas fa-plus-square right-10"></i>
             {zThis z="Add New Feature"}
         </a>
@@ -58,7 +58,7 @@
                                 {if $fet->multiple} data-multi='1'{/if}
                                 {if $fet->type == "currency"} data-currency='{$fet->currency->name}'{/if}>{$fet->id}</div></td>
                             <td>
-                                <select class="zSelect zTableSelect width-80 pad-10 top-0 bottom-0" style="background-color:white">
+                                <select class="zSelect zTableSelect width-80" style="background-color:white">
                                     {foreach from=$zFeatureTools->zFeatureGetAll($zUser->id_lang_closest) key=k item=p}
                                     <option {if $fet->sort == $k+1}selected{/if}>{$k+1}</option>
                                     {/foreach}
@@ -67,12 +67,12 @@
                             <td>{$fet->name}</td>
                             <td>{zThis z=ucfirst($fet->type)}</td>
                             <td>
-                                <a href="#modalNewFeature" class="zButton featureClick zHov-zShadow5 primary sweet">
+                                <a href="#modalNewFeature" class="zButton featureClick primary">
                                     {zThis z="Edit"}
                                 </a>
                             </td>
                             <td>
-                                <a href="#modalDeleteFeature" class="zButton featureDeleteClick zHov-zShadow5 primary sweet">
+                                <a href="#modalDeleteFeature" class="zButton featureDeleteClick danger">
                                     {zThis z="Delete"}
                                 </a>
                             </td>
