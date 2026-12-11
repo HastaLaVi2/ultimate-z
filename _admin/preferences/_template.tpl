@@ -18,16 +18,16 @@
 {block name="zContent" append}
 <div>
     <div class="zCol-6 colTop padR-10" zMob-1200="zCol-12 padR-0">
-        <section class="whiteBack rad-big pad-20 font-16">
-            <h4 class="font-19 top-0 text4 boldText">{zThis z="Site Settings"}</h4>
+        <section class="whiteBack rad-big pad-20 zFont-md">
+            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Site Settings"}</h4>
             <form class="zForm zUser-preferences-form" method="POST" role="form" action="{$zContent->base_uri}">
-                <input type="text" class="displayNone" value="true" name="preferences">
+                <input type="text" class="zInput displayNone" value="true" name="preferences">
                 <div class="col-12">
                     <div class="zGroup">
-                        <label for="siteName" class="back7 borderForm boldMin-1 boldNoR pad-10 text6">
+                        <label for="siteName" class="zAddon">
                             {zThis z="Site Name"}
                         </label>
-                        <input id="siteName" type="text" class="pad-10 top-0 bottom-0" value="{$z->name}" aria-label="Username"
+                        <input id="siteName" type="text" class="zInput" value="{$z->name}" aria-label="Username"
                             aria-describedby="basic-addon1" name="site_name">
                     </div>
                     <div class="padTB-15">
@@ -42,7 +42,7 @@
                         </label>
                         <span class="enable displayNone">{zThis z="Enable site"}</span>
                         <span class="disable displayNone">{zThis z="Disable site"}</span>
-                        <div class="font-13">
+                        <div class="zFont-xs">
                             {zThis z="This option will determine whether your website should be open to the internet or not. If this is disabled, the system will recognise your IP and let you see the website, but others will not."}
                         </div>
                     </div>
@@ -61,7 +61,7 @@
                         </label>
                         <span class="enable displayNone">{zThis z="Enable 404 error page"}</span>
                         <span class="disable displayNone">{zThis z="Disable 404 error page"}</span>
-                        <div class="font-13">
+                        <div class="zFont-xs">
                             {zThis z="This option will determine whether your website should display a 404 error page, or redirect to homepage when an unknown url entered."}
                         </div>
                     </div>
@@ -84,51 +84,56 @@
                     <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR padB-15"></div>
                     <h6 class="bottom-10 top-0 font-1em">{zThis z="Select Login Type for ultimate Z"}</h6>
                     <div class="zGroup bottom-20">
-                        <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="login_type">
+                        <label class="zAddon" for="login_type">
                             {zThis z="Select a Type"}
                         </label>
-                        <select class="zSelect pad-10 top-0 bottom-0" id="login_type" name="login_type"
+                        <select class="zSelect" id="login_type" name="login_type"
                             autocomplete="off">
                             <option disabled>{zThis z="Choose..."}</option>
                             <option value="namesurname" {if $z->login_type == "namesurname"}selected{/if}>{zThis z="Name and Surname"}</option>
                             <option value="username" {if $z->login_type == "username"}selected{/if}>{zThis z="Username"}</option>
                         </select>
                     </div>
-                    <button class="zButton primary widthAll zShadow5">{zThis z="Submit"}</button>
+                    <button class="zButton primary block">{zThis z="Submit"}</button>
                 </div>
             </form>
         </section>
-        <section class="whiteBack rad-big pad-20 font-16 top-20">
-            <h4 class="font-19 top-0 text4 boldText">{zThis z="Clear Caches"}</h4>
+        <section class="whiteBack rad-big pad-20 zFont-md top-20">
+            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Clear Caches"}</h4>
             <p class="top-0 font-1em">
                 {zThis z="This action will erase all caches from your website."}</p>
             <form class="zForm zUser-preferences-form" method="POST" role="form" action="{$zContent->base_uri}">
-                <input type="text" class="displayNone" value="true" name="clearCache">
-                <button class="zButton primary widthAll zShadow5">{zThis z="Clear Caches"}</button>
+                <input type="text" class="zInput displayNone" value="true" name="clearCache">
+                <button class="zButton primary block">{zThis z="Clear Caches"}</button>
             </form>
         </section>
-        <section class="whiteBack rad-big pad-20 font-16 top-20">
-            <h4 class="font-19 top-0 text4 boldText">{zThis z="Software Update"}</h4>
+        <section class="whiteBack rad-big pad-20 zFont-md top-20">
+            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Software Update"}</h4>
             <p class="top-0 font-1em">
-                {zThis z="Please make sure you are accepting any possible errors when you update the software."}</p>
+                {zThis z="Installed version"}: <b>{$zVersion}</b><br>
+                {zThis z="Updates come from the signed releases of ultimate Z on GitHub. Your theme, uploads and settings are kept, and the replaced files are backed up in _config/update."}</p>
+            <form class="zForm zUser-preferences-form bottom-10" method="POST" role="form" action="{$zContent->base_uri}">
+                <input type="text" class="zInput displayNone" value="true" name="checkUpdate">
+                <button class="zButton secondary block">{zThis z="Check for updates"}</button>
+            </form>
             <form class="zForm zSure" method="get" role="form" action="#modalsure">
-                <button class="zButton primary widthAll zShadow5">{zThis z="Update"}</button>
+                <button class="zButton primary block">{zThis z="Update"}</button>
             </form>
         </section>
     </div>
     <div class="zCol-6 colTop padL-10" zMob-1200="zCol-12 padL-0">
-        <section class="whiteBack rad-big pad-20 font-16 top-0" zMob-1200="top-20">
-            <h4 class="font-19 top-0 text4 boldText">{zThis z="Time & Number Options"}</h4>
+        <section class="whiteBack rad-big pad-20 zFont-md top-0" zMob-1200="top-20">
+            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Time & Number Options"}</h4>
             <form class="zForm zUser-preferences-form" method="POST" role="form" action="{$zContent->base_uri}">
-                <input type="text" class="displayNone" value="true" name="time_currency">
+                <input type="text" class="zInput displayNone" value="true" name="time_currency">
                 <div class="bottom-20">
-                    <h6 class="bottom-10 top-0 font-18">{zThis z="Date Format"}</h6>
+                    <h6 class="bottom-10 top-0 zFont-lg">{zThis z="Date Format"}</h6>
                     <div class="zGroup bottom-20">
                         {$dateFormat = "`$z->date_php`;`$z->date_js`"}
-                        <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="date_format">
+                        <label class="zAddon" for="date_format">
                             {zThis z="Select a Type"}
                         </label>
-                        <select class="zSelect pad-10 top-0 bottom-0" id="date_format" name="date_format"
+                        <select class="zSelect" id="date_format" name="date_format"
                             autocomplete="off">
                             <option disabled>{zThis z="Choose..."}</option>
                             <option value="d.m.Y;DD.MM.YYYY" {if $dateFormat == "d.m.Y;DD.MM.YYYY"}selected{/if}>{zThis z="European Format"} (31.12.{date("Y")})</option>
@@ -138,34 +143,34 @@
                 </div>
                 <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR padB-15"></div>
                 <div class="bottom-20">
-                    <h6 class="bottom-10 top-0 font-18">{zThis z="Number Format"}</h6>
+                    <h6 class="bottom-10 top-0 zFont-lg">{zThis z="Number Format"}</h6>
                     <div class="zGroup bottom-10">
-                        <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="currency_thousands_separator">
+                        <label class="zAddon" for="currency_thousands_separator">
                             {zThis z="Thousands Separator"}
                         </label>
-                        <input id="currency_thousands_separator" type="text" class="pad-10 top-0 bottom-0 index-1" value="{$z->cur_thousands_separator}" name="currency_thousands_separator">
+                        <input id="currency_thousands_separator" type="text" class="zInput index-1" value="{$z->cur_thousands_separator}" name="currency_thousands_separator">
                     </div>
                     <div class="zGroup bottom-10">
-                        <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="currency_decimals">
+                        <label class="zAddon" for="currency_decimals">
                             {zThis z="Decimals"}
                         </label>
-                        <input id="currency_decimals" type="text" class="pad-10 top-0 bottom-0 index-1" value="{$z->cur_decimals}" name="currency_decimals">
+                        <input id="currency_decimals" type="text" class="zInput index-1" value="{$z->cur_decimals}" name="currency_decimals">
                     </div>
                     <div class="zGroup bottom-20">
-                        <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="currency_decimal_point">
+                        <label class="zAddon" for="currency_decimal_point">
                             {zThis z="Decimal Point"}
                         </label>
-                        <input id="currency_decimal_point" type="text" class="pad-10 top-0 bottom-0 index-1" value="{$z->cur_decimal_point}" name="currency_decimal_point">
+                        <input id="currency_decimal_point" type="text" class="zInput index-1" value="{$z->cur_decimal_point}" name="currency_decimal_point">
                     </div>
                 </div>
-                <button class="zButton primary widthAll zShadow5">{zThis z="Submit"}</button>
+                <button class="zButton primary block">{zThis z="Submit"}</button>
             </form>
         </section>
-        <section class="whiteBack rad-big pad-20 font-16 top-20">
-            <h4 class="font-19 top-0 text4 boldText">{zThis z="E-commerce Options"}</h4>
+        <section class="whiteBack rad-big pad-20 zFont-md top-20">
+            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="E-commerce Options"}</h4>
             <p class="top-0 bottom-0 font-1em">{zThis z="If this is to be an e-commerce network, enable the switch."}</p>
             <form class="zForm zUser-preferences-form" method="POST" role="form" action="{$zContent->base_uri}">
-                <input type="text" class="displayNone" value="true" name="e_commerce">
+                <input type="text" class="zInput displayNone" value="true" name="e_commerce">
                 <div class="padTB-15">
                     <input class="zSwitch" type="checkbox" name="eCommerce" id="eCommerce"
                         {if $z->eCommerce == "enabled"}value="enabled" checked{/if}>
@@ -181,12 +186,12 @@
                 </div>
                 <div class="{if $z->eCommerce == "enabled"}{else}displayNone{/if}">
                     <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR padB-15"></div>
-                    <h6 class="bottom-10 top-0 font-18">{zThis z="E-commerce Type"}</h6>
+                    <h6 class="bottom-10 top-0 zFont-lg">{zThis z="E-commerce Type"}</h6>
                     <div class="zGroup bottom-20">
-                        <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="e_commerce_type">
+                        <label class="zAddon" for="e_commerce_type">
                             {zThis z="Select a Type"}
                         </label>
-                        <select class="zSelect pad-10 top-0 bottom-0" id="e_commerce_type" name="type"
+                        <select class="zSelect" id="e_commerce_type" name="type"
                             autocomplete="off">
                             <option disabled>{zThis z="Choose..."}</option>
                             <option value="product" {if $z->eCommerce_type == "product"}selected{/if}>{zThis z="Product*"}</option>
@@ -194,7 +199,7 @@
                         </select>
                     </div>
                     <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR padB-15"></div>
-                    <h6 class="bottom-10 top-0 font-18">{zThis z="Form Settings"}</h6>
+                    <h6 class="bottom-10 top-0 zFont-lg">{zThis z="Form Settings"}</h6>
                     <ul class="cleanList bottom-10">
                         <li style="padding-left: 0">
                             <div>
@@ -205,16 +210,16 @@
                         </li>
                     </ul>
                     <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR padB-15"></div>
-                    <h6 class="bottom-10 top-0 font-18">{zThis z="Maximum Products Per Page"}</h6>
+                    <h6 class="bottom-10 top-0 zFont-lg">{zThis z="Maximum Products Per Page"}</h6>
                     <div class="zGroup zNumber" step="1">
-                        <input id="maximum_products" type="text" class="pad-10 index-1" value="{$z->eCommerce_maximum_products}" name="maximum_products">
+                        <input id="maximum_products" type="text" class="zInput index-1" value="{$z->eCommerce_maximum_products}" name="maximum_products">
                     </div>
-                    <h6 class="bottom-10 top-10 font-18">{zThis z="Pagination Type"}</h6>
+                    <h6 class="bottom-10 top-10 zFont-lg">{zThis z="Pagination Type"}</h6>
                     <div class="zGroup bottom-20">
-                        <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="pagination_type">
+                        <label class="zAddon" for="pagination_type">
                             {zThis z="Select a Type"}
                         </label>
-                        <select class="zSelect pad-10 top-0 bottom-0" id="pagination_type" name="pagination_type"
+                        <select class="zSelect" id="pagination_type" name="pagination_type"
                             autocomplete="off">
                             <option disabled>{zThis z="Choose..."}</option>
                             <option value="scroll" {if $z->eCommerce_pagination == "scroll"}selected{/if}>{zThis z="Infinite scroll"}</option>
@@ -222,7 +227,49 @@
                         </select>
                     </div>
                 </div>
-                <button class="zButton primary widthAll zShadow5">{zThis z="Submit"}</button>
+                <button class="zButton primary block">{zThis z="Submit"}</button>
+            </form>
+        </section>
+        <section class="whiteBack rad-big pad-20 zFont-md top-20">
+            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="E-mail"}</h4>
+            <p class="top-0 font-1em">{zThis z="The SMTP server that sends the e-mails of your site (password renewal, orders). Without a server, the mail function of your hosting is used."}</p>
+            <form class="zForm zUser-preferences-form" method="POST" role="form" action="{$zContent->base_uri}" autocomplete="off">
+                <input type="text" class="zInput displayNone" value="true" name="mailSettings">
+                <div class="zGroup bottom-10">
+                    <label class="zAddon" for="mail_host">{zThis z="SMTP Server"}</label>
+                    <input type="text" class="zInput" id="mail_host" name="host" value="{$zMail.host|escape}" placeholder="smtp.example.com">
+                </div>
+                <div class="zGroup bottom-10">
+                    <label class="zAddon" for="mail_port">{zThis z="Port"}</label>
+                    <input type="number" class="zInput" id="mail_port" name="port" value="{$zMail.port|escape}">
+                    <select class="zSelect" id="mail_secure" name="secure">
+                        <option value="tls" {if $zMail.secure == "tls"}selected{/if}>STARTTLS (587)</option>
+                        <option value="ssl" {if $zMail.secure == "ssl"}selected{/if}>SSL/TLS (465)</option>
+                        <option value="none" {if $zMail.secure == "none"}selected{/if}>{zThis z="None"} (25)</option>
+                    </select>
+                </div>
+                <div class="zGroup bottom-10">
+                    <label class="zAddon" for="mail_username">{zThis z="Username"}</label>
+                    <input type="text" class="zInput" id="mail_username" name="username" value="{$zMail.username|escape}" autocomplete="off">
+                </div>
+                <div class="zGroup bottom-10">
+                    <label class="zAddon" for="mail_password">{zThis z="Password"}</label>
+                    <input type="password" class="zInput" id="mail_password" name="password" value="" autocomplete="new-password"
+                        placeholder="{if $zMail.has_password}{zThis z="Saved, leave empty to keep it"}{/if}">
+                </div>
+                <div class="zGroup bottom-10">
+                    <label class="zAddon" for="mail_from_email">{zThis z="Sender E-mail"}</label>
+                    <input type="email" class="zInput" id="mail_from_email" name="from_email" value="{$zMail.from_email|escape}" placeholder="no-reply@{$smarty.server.HTTP_HOST|regex_replace:'/:\d+$/':''|escape}">
+                </div>
+                <div class="zGroup bottom-20">
+                    <label class="zAddon" for="mail_from_name">{zThis z="Sender Name"}</label>
+                    <input type="text" class="zInput" id="mail_from_name" name="from_name" value="{$zMail.from_name|escape}" placeholder="{$z->name|escape}">
+                </div>
+                <button class="zButton primary block">{zThis z="Submit"}</button>
+            </form>
+            <form class="zForm zUser-preferences-form top-10" method="POST" role="form" action="{$zContent->base_uri}">
+                <input type="text" class="zInput displayNone" value="true" name="mailTest">
+                <button class="zButton secondary block">{zThis z="Send a test e-mail to me"}</button>
             </form>
         </section>
     </div>
@@ -237,8 +284,8 @@
     _mFormId="zUser-update-form"
     _mForm=$zContent->base_uri
     _mLabel=sure
-    _mHidden='<input type="text" name="langcode" class="displayNone" value="{$zContent->language->iso_code}">
-<input type="text" name="updateSite" class="displayNone" value="true">'
+    _mHidden='<input type="text" name="langcode" class="zInput displayNone" value="{$zContent->language->iso_code}">
+<input type="text" name="updateSite" class="zInput displayNone" value="true">'
     _mTitle={zThis z="Update"}
     _mContent={zThis z="Are you sure you want to update ultimate Z?"}
     }

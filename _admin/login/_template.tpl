@@ -39,14 +39,14 @@
                     </div>
                     {if $z->login_type == "namesurname"}
                     <div>
-                        <input name="name" id="name" type="text" class="padL-45" placeholder="{zThis z="Name"}">
+                        <input name="name" id="name" type="text" class="zInput padL-45" placeholder="{zThis z="Name"}">
                         <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                             <i class="far fa-user"></i>
                         </div>
                     </div>
                     <div class="help-box top-10 bottom-25 rad-4"></div>
                     <div>
-                        <input name="surname" id="surname" type="text" class="padL-45" placeholder="{zThis z="Surname"}">
+                        <input name="surname" id="surname" type="text" class="zInput padL-45" placeholder="{zThis z="Surname"}">
                         <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                             <i class="far fa-user"></i>
                         </div>
@@ -54,7 +54,7 @@
                     <div class="help-box top-10 bottom-25 rad-4"></div>
                     {else if $z->login_type == "username"}
                     <div>
-                        <input name="username" id="username" type="text" class="padL-45" placeholder="{zThis z="Username"}">
+                        <input name="username" id="username" type="text" class="zInput padL-45" placeholder="{zThis z="Username"}">
                         <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                             <i class="far fa-user"></i>
                         </div>
@@ -62,7 +62,7 @@
                     <div class="help-box top-10 bottom-25 rad-small"></div>
                     {/if}
                     <div>
-                        <input name="password" id="password" type="password" class="padL-45"
+                        <input name="password" id="password" type="password" class="zInput padL-45"
                             placeholder="{zThis z="Password"}">
                         <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                             <i class="fas fa-shield-alt"></i>
@@ -75,13 +75,13 @@
                             {zThis z="Keep me logged in"}
                         </label>
                     </div>
-                    <button id="btnSubmit" class="zButton primary widthAll zShadow5">{zThis z="Log in"}</button>
+                    <button id="btnSubmit" class="zButton primary block">{zThis z="Log in"}</button>
                 </form>
                 <p class="font-27_2 gray2 top-20 bottom-48">
                     <a href="{$zContent->srcFull["main"]}_admin/forgot/"
                         class="forceLink">{zThis z="Forgot your password?"}</a>
                 </p>
-                <div class="centerText top-48 font-24">
+                <div class="centerText top-48 zFont-xl">
                     <p class="gray3">{zThis z="Thanks for choosing"},<br><span
                             class="boldText">{zThis z="ultimate Z."}</span></p>
                 </div>

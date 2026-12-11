@@ -511,3 +511,27 @@ $lang["Main Layout"] = "Ana İskelet";
 $lang["Edit Code"] = "Kodu Düzenle";
 $lang["file not found"] = "dosya bulunamadı";
 $lang["Only the first rows are listed:"] = "Yalnızca ilk satırlar listeleniyor:";
+
+# e-mail and updates (0.4.6)
+$lang["No release of ultimate Z is published on GitHub yet."] = "GitHub'da henüz yayınlanmış bir ultimate Z sürümü yok.";
+$lang["The signature of the package is not valid. Nothing was installed."] = "Paketin imzası geçerli değil. Hiçbir şey kurulmadı.";
+$lang["This link is not valid or has expired."] = "Bu bağlantı geçersiz veya süresi dolmuş.";
+$lang["Change my password"] = "Şifremi değiştir";
+$lang["ultimate Z %s is available. You have %s."] = "ultimate Z %s yayında. Sizdeki sürüm: %s.";
+$lang["ultimate Z is updated from %s to %s."] = "ultimate Z %s sürümünden %s sürümüne güncellendi.";
+$lang["ultimate Z is up to date."] = "ultimate Z güncel.";
+$lang["Test e-mail"] = "Deneme e-postası";
+$lang["The e-mail settings of your site work."] = "Sitenizin e-posta ayarları çalışıyor.";
+$lang["A test e-mail has been sent to %s."] = "%s adresine deneme e-postası gönderildi.";
+$lang["Installed version"] = "Kurulu sürüm";
+$lang["Updates come from the signed releases of ultimate Z on GitHub. Your theme, uploads and settings are kept, and the replaced files are backed up in _config/update."] = "Güncellemeler ultimate Z'nin GitHub'daki imzalı sürümlerinden gelir. Temanız, yüklediğiniz dosyalar ve ayarlarınız korunur; değiştirilen dosyalar _config/update klasörüne yedeklenir.";
+$lang["Check for updates"] = "Güncellemeleri kontrol et";
+$lang["E-mail"] = "E-posta";
+$lang["The SMTP server that sends the e-mails of your site (password renewal, orders). Without a server, the mail function of your hosting is used."] = "Sitenizin e-postalarını (şifre yenileme, siparişler) gönderen SMTP sunucusu. Sunucu girilmezse hostinginizin mail fonksiyonu kullanılır.";
+$lang["SMTP Server"] = "SMTP Sunucusu";
+$lang["Port"] = "Port";
+$lang["None"] = "Yok";
+$lang["Saved, leave empty to keep it"] = "Kayıtlı, değiştirmek istemiyorsanız boş bırakın";
+$lang["Sender E-mail"] = "Gönderen E-posta";
+$lang["Sender Name"] = "Gönderen Adı";
+$lang["Send a test e-mail to me"] = "Bana deneme e-postası gönder";

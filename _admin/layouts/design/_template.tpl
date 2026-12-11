@@ -31,15 +31,15 @@
     {foreach from=$ordered item=sub}
         <div class="zCol-3 padLR-10" zMob-1000="zCol-4" zMob-600="zCol-6">
             <a href="{zPageUrl ID=$sub->id}" class="animation">
-                <div class="whiteBack rad-big pad-20 font-16 centerText">
+                <div class="whiteBack rad-big pad-20 zFont-md centerText">
                     {if $sub->id == 18}
-                    <i class="fa-solid fa-circle font-30 padB-10 gray2"></i>
+                    <i class="fa-solid fa-circle zFont-2xl padB-10 gray2"></i>
                     {elseif $sub->id == 31}
-                    <i class="fa-solid fa-rectangle-list font-30 padB-10 gray2"></i>
+                    <i class="fa-solid fa-rectangle-list zFont-2xl padB-10 gray2"></i>
                     {elseif $sub->id == 35}
-                    <i class="fa-solid fa-table-columns font-30 padB-10 gray2"></i>
+                    <i class="fa-solid fa-table-columns zFont-2xl padB-10 gray2"></i>
                     {/if}
-                    <h4 class="font-19 top-0 bottom-0 boldText">{$sub->name}</h4>
+                    <h4 class="zFont-lg top-0 bottom-0 boldText">{$sub->name}</h4>
                 </div>
             </a>
         </div>

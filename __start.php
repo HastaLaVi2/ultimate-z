@@ -648,6 +648,8 @@ if (isset($_SERVER["REQUEST_URI"])) {
     $zSmarty->assign("zBuilds", isset($zBuilds) ? $zBuilds : null);
     $zSmarty->assign("zArea", $zArea);
     $zSmarty->assign("tempDirectory", $tempDirectory);
+    // the version, from $version in _starters/back/preferences/_starter.php
+    $zSmarty->assign("zVersion", zUpdate::currentVersion());
     $zSmarty->assign("zCanonical", $zCanonical);
     $zSmarty->assign("zAlternates", $zAlternates);
     if (isset($zPos)) {
@@ -748,6 +750,9 @@ if (isset($_SERVER["REQUEST_URI"])) {
             }
         }
     }
+
+    // build the site css when it is missing or older than z.css (see _classes/zStyle.php)
+    zStyle::ensure();
 
     // and if we have a template file to show on the page, include it
     if (file_exists($tempDirectory . "_template.tpl")) {

@@ -1,0 +1,4 @@
+# files of older versions that an update deletes (zUpdate keeps a copy in _config/update/backup-…)
+# 0.4.6: the old updater and the mail relay of onucyirmibir.com
+_update.php
+zMail.php

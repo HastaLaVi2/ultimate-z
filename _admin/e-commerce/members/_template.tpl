@@ -29,7 +29,7 @@
                         {if $zUser->id !== $user->id}
                             <div class="floatingTheRight top--10">
                                 <a href="#modal{$user->id}" class="zButton primary index-2 rad-big padLR-9 padT-0 padB-2 centerText">
-                                    <i class="fas fa-times font-12"></i>
+                                    <i class="fas fa-times zFont-xs"></i>
                                 </a>
                             </div>
                         {/if}
@@ -41,13 +41,13 @@
                                 </div>
                                 <div class="floatingSpace row-12 padL-110">
                                     <div class="hollyMid">
-                                        <h5 class="top-0 bottom-0 font-20 text4">{$user->nameSurname}</h5>
-                                        <h6 class="top-0 bottom-0 font-16 text6">{$user->rank_name}</h6>
+                                        <h5 class="top-0 bottom-0 zFont-lg text4">{$user->nameSurname}</h5>
+                                        <h6 class="top-0 bottom-0 zFont-md text6">{$user->rank_name}</h6>
                                     </div>
                                 </div>
                                 <div class="floatingTheRight row-12 padR-20">
                                     <div class="hollyMid">
-                                        <i class="fas fa-chevron-right font-22 text6"></i>
+                                        <i class="fas fa-chevron-right zFont-xl text6"></i>
                                     </div>
                                 </div>
                             </div>
@@ -67,7 +67,7 @@
             }
         {/foreach}
     </div>
-    <a class="zButton zShadow5 primary sweet font-16 index-2 widthAll" href="#modalzCreate">
+    <a class="zButton primary index-2 block" href="#modalzCreate">
         {zThis z="Add a User"}
     </a>
     {include file="{$zContent->src["admin"]}/_partials/modal.tpl"

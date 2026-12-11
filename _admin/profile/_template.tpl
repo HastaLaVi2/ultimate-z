@@ -21,21 +21,21 @@
     {/if}
     <div class="col-3 colTop padR-10 zMob-padB-20">
         {if $zUser->id !== $editUser->id}
-        <div class="whiteBack rad-big pad-20 font-16">
-            <h4 class="font-19 top-0 text4 boldText">{zThis z="Change Rank"}</h4>
+        <div class="whiteBack rad-big pad-20 zFont-md">
+            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Change Rank"}</h4>
             <form id="zUser-change-rank-form" class="zForm" method="POST" role="form" action="{$zContent->base_uri}">
                 <input name="id_user" id="id_user" type="text" value="{$editUser->id}" style="display:none">
                 <input name="form_type" id="form_type" type="text" value="change-rank" style="display:none">
-                <select class="pad-10 top-0 bottom-20" id="id_rank" name="id_rank">
+                <select class="zSelect bottom-20" id="id_rank" name="id_rank">
                     <option disabled>{zThis z="Choose..."}</option>
                     {$zTools->zToolsGetRanks($editUser->id_lang, $editUser->id_rank)}
                 </select>
-                <button class="zButton primary widthAll zShadow">{zThis z="Submit"}</button>
+                <button class="zButton primary block">{zThis z="Submit"}</button>
             </form>
         </div>
         {/if}
-        <div class="whiteBack rad-big pad-20 font-16 {if $zUser->id !== $editUser->id}top-20{/if}">
-            <h4 class="font-19 top-0 text4 boldText">{zThis z="Change Avatar"}</h4>
+        <div class="whiteBack rad-big pad-20 zFont-md {if $zUser->id !== $editUser->id}top-20{/if}">
+            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Change Avatar"}</h4>
             <form id="zUser-change-avatar-form" class="zForm" method="POST" role="form" action="{$zContent->base_uri}">
                 <input name="id_user" id="id_user" type="text" value="{$editUser->id}" style="display:none">
                 <input name="form_type" id="form_type" type="text" value="change-avatar" style="display:none">
@@ -100,90 +100,90 @@
                         });
                     </script>
                 </div>
-                <button class="zButton primary widthAll zShadow5">{zThis z="Submit"}</button>
+                <button class="zButton primary block">{zThis z="Submit"}</button>
             </form>
         </div>
     </div>
     <div class="col-9 padL-10 zMob-padB-20">
         <div class="col-6 colTop padR-10" zMob-1024="padR-0">
-            <div class="whiteBack rad-big pad-20 font-16">
-                <h4 class="font-19 top-0 text4 boldText">{zThis z="Change Language"}</h4>
+            <div class="whiteBack rad-big pad-20 zFont-md">
+                <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Change Language"}</h4>
                 <form id="zUser-change-language-form" class="zForm" method="POST" role="form" action="{$zContent->base_uri}">
                     <input name="id_user" id="id_user" type="text" value="{$editUser->id}" style="display:none">
                     <input name="form_type" id="form_type" type="text" value="change-language" style="display:none">
                     <div class="zGroup bottom-20">
-                        <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="id_lang">
+                        <label class="zAddon" for="id_lang">
                             {zThis z="Select Language"}
                         </label>
-                        <select class="pad-10 top-0 bottom-0" id="id_lang" name="id_lang">
+                        <select class="zSelect" id="id_lang" name="id_lang">
                             <option disabled>{zThis z="Choose..."}</option>
                             {$zTools->zToolsGetLanguages($editUser->id_lang)}
                         </select>
                     </div>
-                    <button class="zButton primary widthAll zShadow5">{zThis z="Submit"}</button>
+                    <button class="zButton primary block">{zThis z="Submit"}</button>
                 </form>
             </div>
-            <div class="whiteBack rad-big pad-20 font-16 top-20">
-                <h4 class="font-19 top-0 text4 boldText">{zThis z="Change Email"}</h4>
+            <div class="whiteBack rad-big pad-20 zFont-md top-20">
+                <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Change Email"}</h4>
                 <form id="zUser-change-email-form" class="zForm" method="POST" role="form" action="{$zContent->base_uri}">
                     <input name="id_user" id="id_user" type="text" value="{$editUser->id}" style="display:none">
                     <input name="form_type" id="form_type" type="text" value="change-email" style="display:none">
                     <div class="bottom-20">
-                        <input name="email_new" id="email_new" type="email" class="padL-45" placeholder="{zThis z="Email"}" value="{$editUser->email}">
+                        <input name="email_new" id="email_new" type="email" class="zInput padL-45" placeholder="{zThis z="Email"}" value="{$editUser->email}">
                         <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                             <i class="far fa-envelope"></i>
                         </div>
                     </div>
-                    <button class="zButton primary widthAll zShadow5">{zThis z="Submit"}</button>
+                    <button class="zButton primary block">{zThis z="Submit"}</button>
                 </form>
             </div>
         </div>
         <div class="col-6 colTop padL-10" zMob-1024="padL-0">
-            <div class="whiteBack rad-big pad-20 font-16 top-0" zMob-1024="top-20">
-                <h4 class="font-19 top-0 text4 boldText">{zThis z="Change Name"}</h4>
+            <div class="whiteBack rad-big pad-20 zFont-md top-0" zMob-1024="top-20">
+                <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Change Name"}</h4>
                 <form id="zUser-change-name-form" class="zForm" method="POST" role="form" action="{$zContent->base_uri}">
                     <input name="id_user" id="id_user" type="text" value="{$editUser->id}" style="display:none">
                     <input name="form_type" id="form_type" type="text" value="change-name" style="display:none">
                     <div class="bottom-20">
-                        <input name="name_new" id="name_new" type="text" class="padL-45" placeholder="{zThis z="Name"}" value="{$editUser->name}">
+                        <input name="name_new" id="name_new" type="text" class="zInput padL-45" placeholder="{zThis z="Name"}" value="{$editUser->name}">
                         <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                             <i class="far fa-user"></i>
                         </div>
                     </div>
                     <div class="bottom-20">
-                        <input name="surname_new" id="surname_new" type="text" class="padL-45" placeholder="{zThis z="Surname"}" value="{$editUser->surname}">
+                        <input name="surname_new" id="surname_new" type="text" class="zInput padL-45" placeholder="{zThis z="Surname"}" value="{$editUser->surname}">
                         <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                             <i class="far fa-user"></i>
                         </div>
                     </div>
-                    <button class="zButton primary widthAll zShadow5">{zThis z="Submit"}</button>
+                    <button class="zButton primary block">{zThis z="Submit"}</button>
                 </form>
             </div>
-            <div class="whiteBack rad-big pad-20 font-16 top-20">
-                <h4 class="font-19 top-0 text4 boldText">{zThis z="Change Username"}</h4>
+            <div class="whiteBack rad-big pad-20 zFont-md top-20">
+                <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Change Username"}</h4>
                 <form id="zUser-change-name-form" class="zForm" method="POST" role="form" action="{$zContent->base_uri}">
                     <input name="id_user" id="id_user" type="text" value="{$editUser->id}" style="display:none">
                     <input name="form_type" id="form_type" type="text" value="change-username" style="display:none">
                     <div class="bottom-20">
-                        <input name="username_new" id="username_new" type="text" class="padL-45" placeholder="{zThis z="Username"}" value="{$editUser->username}">
+                        <input name="username_new" id="username_new" type="text" class="zInput padL-45" placeholder="{zThis z="Username"}" value="{$editUser->username}">
                         <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                             <i class="far fa-user"></i>
                         </div>
                     </div>
-                    <button class="zButton primary widthAll zShadow5">{zThis z="Submit"}</button>
+                    <button class="zButton primary block">{zThis z="Submit"}</button>
                 </form>
             </div>
         </div>
         {if $z->eCommerce == "enabled"}
             <div class="whiteBack rad-big pad-10 top-20">
-                <h4 class="font-19 top-0 pad-10 bottom-0 text4 boldText">{zThis z="Orders"}</h4>
+                <h4 class="zFont-lg top-0 pad-10 bottom-0 text4 boldText">{zThis z="Orders"}</h4>
                 <div id="update_orders">
                     {if isset($smarty.get.order_number)}{$start = $smarty.get.order_number}{else}{$start = 3}{/if}
                     <input type="hidden" id="start_order" value="{$start}">
                     {foreach from=$editUser->zUserGetOrders($zContent->language->id, null, [0, $start]) item=order key=key}
                         <div class="zCol-4 padLR-10 padB-10" zMob-1000="zCol-12">
                             <a href="{zPageUrl ID=30}/?id_order={$order->id}">
-                                <div class="back7 rad-mid pad-10 font-15">
+                                <div class="back7 rad-mid pad-10 zFont-sm">
                                     <div class="boldText text5">{$order->zOrderGetUser()->nameSurname}</div>
                                     <div class="weight-400 gray3">{$order->date}</div>
                                     <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR top-5 bottom-5"></div>
@@ -195,31 +195,31 @@
                     <div class="pad-10">
                         <div class="{if count($editUser->zUserGetOrders($zContent->language->id)) < ($start+1)}grayBack1 gray2
                             {else}back7 text5 loadMore{/if}
-                            rad-mid pad-10 font-15 boldText centerText pointThis">
+                            rad-mid pad-10 zFont-sm boldText centerText pointThis">
                             {zThis z="Load More"}
                         </div>
                     </div>
                 </div>
             </div>
         {/if}
-        <div class="whiteBack rad-big pad-20 font-16 top-20">
-            <h4 class="font-19 top-0 text4 boldText">{zThis z="Change Password"}</h4>
+        <div class="whiteBack rad-big pad-20 zFont-md top-20">
+            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Change Password"}</h4>
             <form id="zUser-change-password-form" class="zForm" method="POST" role="form" action="{$zContent->base_uri}">
                 <input name="id_user" id="id_user" type="text" value="{$editUser->id}" style="display:none">
                 <input name="form_type" id="form_type" type="text" value="change-password" style="display:none">
                 <div class="bottom-20">
-                    <input name="password" id="password" type="password" class="padL-45" placeholder="{zThis z="Old Password"}">
+                    <input name="password" id="password" type="password" class="zInput padL-45" placeholder="{zThis z="Old Password"}">
                     <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                         <i class="fas fa-shield-alt"></i>
                     </div>
                 </div>
                 <div class="bottom-20">
-                    <input name="password_new" id="password_new" type="password" class="padL-45" placeholder="{zThis z="New Password"}">
+                    <input name="password_new" id="password_new" type="password" class="zInput padL-45" placeholder="{zThis z="New Password"}">
                     <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                         <i class="fas fa-shield-alt"></i>
                     </div>
                 </div>
-                <button class="zButton primary widthAll zShadow5">{zThis z="Submit"}</button>
+                <button class="zButton primary block">{zThis z="Submit"}</button>
             </form>
         </div>
     </div>

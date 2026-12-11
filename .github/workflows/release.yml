@@ -1,0 +1,56 @@
+# makes a signed release when a version tag is pushed:
+#   git tag v0.4.6 && git push origin v0.4.6
+# the sites update from it in Preferences > Software Update (_classes/zUpdate.php).
+#
+# needs the repository secret ULTIMATE_Z_SIGNING_KEY: the base64 Ed25519 private key
+# whose public key is zUpdate::PUBLIC_KEY.
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          CODE=$(grep -oP '\$version\s*=\s*"\K[^"]+' _starters/back/preferences/_starter.php)
+          if [ "$VERSION" != "$CODE" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match \$version = \"$CODE\" in _starters/back/preferences/_starter.php"
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Package
+        run: git archive --format=zip -o "ultimate-z-$VERSION.zip" HEAD
+
+      - name: Sign
+        env:
+          ULTIMATE_Z_SIGNING_KEY: ${{ secrets.ULTIMATE_Z_SIGNING_KEY }}
+        run: |
+          test -n "$ULTIMATE_Z_SIGNING_KEY" || { echo "secret ULTIMATE_Z_SIGNING_KEY is missing"; exit 1; }
+          php -r '
+            $key = base64_decode(getenv("ULTIMATE_Z_SIGNING_KEY"), true);
+            $file = "ultimate-z-" . getenv("VERSION") . ".zip";
+            $sig = sodium_crypto_sign_detached(file_get_contents($file), $key);
+            if (!sodium_crypto_sign_verify_detached($sig, file_get_contents($file), sodium_crypto_sign_publickey_from_secretkey($key))) { exit(1); }
+            file_put_contents($file . ".sig", base64_encode($sig));
+          '
+          sha256sum "ultimate-z-$VERSION.zip" > "ultimate-z-$VERSION.zip.sha256"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "ultimate-z-$VERSION.zip" "ultimate-z-$VERSION.zip.sig" "ultimate-z-$VERSION.zip.sha256" \
+            --title "ultimate Z $VERSION" --generate-notes

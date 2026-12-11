@@ -20,9 +20,9 @@
 {/block}
 
 {block name="zContent" append}
-    <div class="col-12 whiteBack rad-big pad-20 font-16">
+    <div class="col-12 whiteBack rad-big pad-20 zFont-md">
         <div class="width-80 pad-10 top-0 bottom-0 display-none"></div>
-        <h4 class="font-19 top-0 text4 boldText index-3">{zThis z="Product List"}</h4>
+        <h4 class="zFont-lg top-0 text4 boldText index-3">{zThis z="Product List"}</h4>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="orderTable">
             <table class="zTable" no_sort="6-7">
@@ -44,7 +44,7 @@
                             <td>{$order->id}</td>
                             <td>{$order->zOrderGetUser()->nameSurname}</td>
                             <td>
-                                <select class="zSelect zStatusSelect widthAll pad-10 top-0 bottom-0 font-16" style="background-color:white">
+                                <select class="zSelect zStatusSelect widthAll" style="background-color:white">
                                     {foreach from=$zTools->zToolsGetAllStatuses($zContent->language->id) item=s}
                                     <option value="{$s->id}" {if $s->id == $order->id_status}selected{/if}>{$s->name}</option>
                                     {/foreach}
@@ -52,7 +52,7 @@
                             </td>
                             <td>
                                 <input type="hidden" value="{$order->zOrderGetAddress()->id}">
-                                <input class="zInput change_city back-white pad-10 top-0 bottom-0 font-16 width-150" type="text" value="{$order->zOrderGetAddress()->city}">
+                                <input class="zInput change_city back-white width-150" type="text" value="{$order->zOrderGetAddress()->city}">
                             </td>
                             {if $z->eCommerce_type == "reservation"}<td>{$order->dates[0]} - {$order->dates[2]}</td>{/if}
                             <td>{$order->date}</td>
@@ -62,7 +62,7 @@
                                 </a>
                             </td>
                             <td>
-                                <a href="#modalDeleteOrder" class="zButton orderDeleteClick zHov-zShadow5 primary sweet">
+                                <a href="#modalDeleteOrder" class="zButton orderDeleteClick danger">
                                     {zThis z="Delete"}
                                 </a>
                             </td>

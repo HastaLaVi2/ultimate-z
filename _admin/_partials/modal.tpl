@@ -14,7 +14,7 @@
  *}
 
 {if isset($_mButton)}
-    <a href="#modal{if isset($_mLabel)}{$_mLabel}{/if}" class="zButton zHov-zShadow5 primary sweet font-16">{$_mButton}</a>
+    <a href="#modal{if isset($_mLabel)}{$_mLabel}{/if}" class="zButton primary">{$_mButton}</a>
 {/if}
 
 <div class="zModal" id="modal{if isset($_mLabel)}{$_mLabel}{/if}">
@@ -26,22 +26,22 @@
                     action="{$_mForm}">
                 {/if}
                 <div class="modal-header bg-primary">
-                    <h5 class="top-0 bottom-0 font-18">
+                    <h5 class="top-0 bottom-0 zFont-lg">
                         {if isset($_mTitle)}{$_mTitle}{/if}
                     </h5>
                 </div>
-                <div class="zInside gray2 font-15 padTB-20">
+                <div class="zInside gray2 zFont-sm padTB-20">
                     <div class="displayNone">{if isset($_mHidden)}{$_mHidden}{/if}</div>
                     {if isset($_mContent)}{$_mContent}{/if}
                 </div>
                 <div class="rightText">
                     {if !isset($_noClose)}
-                        <span class="zButton pointThis boldText backTrans boldMin-0 sweet font-16" href="#">
+                        <span class="zButton pointThis boldText backTrans boldMin-0 sweet zFont-md" href="#">
                             {zThis z="Close"}
                         </span>
                     {/if}
                     {if isset($_mForm)}
-                        <button type="submit" class="zButton zHov-zShadow5 primary sweet font-16">
+                        <button type="submit" class="zButton primary">
                             <span>{if isset($_mSubmit)}{$_mSubmit}{else}{zThis z="Accept"}{/if}</span>
                         </button>
                     {/if}

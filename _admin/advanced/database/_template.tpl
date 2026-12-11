@@ -24,9 +24,9 @@
 {block name="zContent" append}
     {capture assign=tableUrl}{zPageUrl ID=14}/index.php?table={/capture}
     {capture assign=queryUrl}{zPageUrl ID=12}/index.php?sql={/capture}
-    <div class="whiteBack rad-big pad-20 font-16">
-        <h4 class="font-19 top-0 text4 boldText index-3">{DABASE} · {count($dbStatus)} {zThis z="tables"}</h4>
-        <a href="{zPageUrl ID="12"}" class="zButton index-3 zHov-zShadow5 primary sweet font-16">
+    <div class="whiteBack rad-big pad-20 zFont-md">
+        <h4 class="zFont-lg top-0 text4 boldText index-3">{DABASE} · {count($dbStatus)} {zThis z="tables"}</h4>
+        <a href="{zPageUrl ID="12"}" class="zButton index-3 primary">
             <i class="fas fa-terminal right-10"></i>{zPageName ID="12"}
         </a>
         <div class="top-20"></div>
@@ -53,14 +53,14 @@
                             <td>{$t.engine|escape:'html'}</td>
                             <td>{$t.collation|escape:'html'}</td>
                             <td class="zdb-actions">
-                                <a href="{$tableUrl}{$t.name|escape:'url'}" class="zButton zHov-zShadow5 primary sweet">{zThis z="View / Edit"}</a>
+                                <a href="{$tableUrl}{$t.name|escape:'url'}" class="zButton primary">{zThis z="View / Edit"}</a>
                             </td>
                             <td class="zdb-actions">
-                                <a href="{$queryUrl}{('SELECT * FROM `'|cat:$t.name|cat:'` LIMIT 100;')|escape:'url'}" class="zButton zHov-zShadow5 primary sweet">{zThis z="Query"}</a>
+                                <a href="{$queryUrl}{('SELECT * FROM `'|cat:$t.name|cat:'` LIMIT 100;')|escape:'url'}" class="zButton primary">{zThis z="Query"}</a>
                             </td>
                             <td class="zdb-actions">
                                 {if !in_array($t.name, $defaultTables)}
-                                    <button type="button" class="zButton zHov-zShadow5 primary sweet zdbDrop" data-table="{$t.name|escape:'html'}">{zThis z="Delete"}</button>
+                                    <button type="button" class="zButton danger zdbDrop" data-table="{$t.name|escape:'html'}">{zThis z="Delete"}</button>
                                 {/if}
                             </td>
                         </tr>

@@ -413,6 +413,8 @@ class zPageTools {
             $result = $db->execute($query);
 
             if ($result) {
+                // the page content may use new classes
+                zStyle::rebuild();
                 return true;
             } else {
                 throw new Exception($zThis->value("Cannot connect to database."));

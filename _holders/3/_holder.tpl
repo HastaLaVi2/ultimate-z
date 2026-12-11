@@ -15,7 +15,7 @@
 
 {assign var=allPages value=$zPageTools->zPageGetByCategory($_1, $zContent->language->id)}
 <div class="pad-40">
-    <ul class="cleanList zList bottom-20 font-13 grayBack1 rad-20 pad-20">
+    <ul class="cleanList zList bottom-20 zFont-xs grayBack1 rad-20 pad-20">
         {foreach from=$allPages item=page}
             <li><a href="{$zContent->srcFull["main"]}{$page->url|ltrim:"/"}">{$page->name}</a></li>
         {/foreach}

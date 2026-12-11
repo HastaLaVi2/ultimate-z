@@ -20,9 +20,9 @@
 {/block}
 
 {block name="zContent" append}
-    <div class="whiteBack rad-big pad-20 font-16">
+    <div class="whiteBack rad-big pad-20 zFont-md">
         <div class="width-80 pad-10 top-0 bottom-0 display-none"></div>
-        <h4 class="font-19 top-0 text4 boldText index-3">{$zPage->name}</h4>
+        <h4 class="zFont-lg top-0 text4 boldText index-3">{$zPage->name}</h4>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="paymentTable">
             <table class="zTable" no_sort="2-3">
@@ -46,7 +46,7 @@
                             <td>{$payment->id}</td>
                             <td>{$payment->name}</td>
                             <td>
-                                <a href="#modalEditPaymentMethod" class="zButton paymentClick zHov-zShadow5 primary sweet"
+                                <a href="#modalEditPaymentMethod" class="zButton paymentClick primary"
                                     data-name='{json_encode($names[$payment->id])}' id='zPayment-{$payment->id}'
                                     data-active='{$payment->is_active}' data-haslink='{$payment->has_link}'
                                     data-prefs='{json_encode($payment->prefs)}'>
@@ -55,7 +55,7 @@
                             </td>
                             <td>
                                 {if $payment->id != 1 && $payment->id != 2}
-                                <a href="#modalDeletePayment" class="zButton paymentDeleteClick zHov-zShadow5 primary sweet">
+                                <a href="#modalDeletePayment" class="zButton paymentDeleteClick danger">
                                     {zThis z="Delete"}
                                 </a>
                                 {/if}

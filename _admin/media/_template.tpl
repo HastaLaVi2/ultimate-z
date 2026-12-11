@@ -73,18 +73,18 @@
 {/block}
 
 {block name="zContent" append}
-    <ul class="font-15 display-none hideRest floatingSpace index-1000 noWrap whiteBack rad-mid zShadow2 cleanList">
+    <ul class="zFont-sm display-none hideRest floatingSpace index-1000 noWrap whiteBack rad-mid zShadow2 cleanList">
         <li data-action="first">First thing</li>
         <li data-action="second">Second thing</li>
         <li data-action="third">Third thing</li>
     </ul>
     <nav>
-        <div id="breadcrumb" class="padB-8 font-16">&nbsp;</div>
+        <div id="breadcrumb" class="padB-8 zFont-md">&nbsp;</div>
     </nav>
-    <section class="whiteBack rad-big pad-20 font-16">
-        <input id="hashchange" type="text" class="display-none">
-        <input id="copy_files" type="text" class="display-none">
-        <input id="cut_files" type="text" class="display-none">
+    <section class="whiteBack rad-big pad-20 zFont-md">
+        <input id="hashchange" type="text" class="zInput display-none">
+        <input id="copy_files" type="text" class="zInput display-none">
+        <input id="cut_files" type="text" class="zInput display-none">
         <div id="upload_progress"></div>
         <div id="actions" class="padB-10">
             {if $allow_upload}
@@ -135,7 +135,7 @@
             </tbody>
         </table>
         <div id="Hover" class="floatingSpace widthAll row-12 mortalW-9 displayNone">
-            <div class="hollyMid centerText boldText text2 font-30 pointNo">Drop it like it's hot</div>
+            <div class="hollyMid centerText boldText text2 zFont-2xl pointNo">Drop it like it's hot</div>
         </div>
     </section>
     {include file="{$zContent->src["admin"]}/_partials/modal.tpl"
@@ -146,7 +146,7 @@
     _mLabel=ForCreate
     _mForm={$zContent->base_uri}
     _mFormId=mkdir
-    _mContent='<input id="dirname" class="pad-10" type=text name=name value="" />'
+    _mContent='<input id="dirname" class="zInput" type=text name=name value="" />'
     _mSubmit={zThis z="Create"}
     _mTitle={zThis z="Create New Folder"}
     }
@@ -155,7 +155,7 @@
     _mForm={$zContent->base_uri}
     _mFormId=renaming
     _mHidden='<input type=text name=file />'
-    _mContent='<input id="dirname" class="pad-10" type=text name=new value="" />'
+    _mContent='<input id="dirname" class="zInput" type=text name=new value="" />'
     _mSubmit={zThis z="Submit"}
     _mTitle={zThis z="Enter a New Name"}
     }

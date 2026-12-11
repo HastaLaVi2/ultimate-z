@@ -21,9 +21,9 @@
 <nav class="floatingTheRight top-30 right-30 fixed index-50">
     <a href="{$zContent->srcFull["_main"]}" target="_blank" class="inLine colTop pointThis right-30 rightText index-10">
         <div class="no zMob768-displayNone" id="siteNameLeft">
-            <div class="inLine verMid font-15">
+            <div class="inLine verMid zFont-sm">
                 {zThis z="View"}
-                <div class="font-12">{$z->name}</div>
+                <div class="zFont-xs">{$z->name}</div>
             </div>
             <div class="inLine verMid">
                 <i class="fas fa-home padL-10 font-1_2em"></i>
@@ -40,16 +40,16 @@
         </div>
     </div>
     <div class="zShow-userMenu displayNone">
-        <div class="floatingTheRight whiteBack rad-big pad-20 index-10 width-250 zShadow font-16">
-            <div class="font-14 weight-700 gray3 bottom-10">{zThis z="Hello"}, {$zUser->name}!</div>
+        <div class="floatingTheRight whiteBack rad-big pad-20 index-10 width-250 zShadow zFont-md">
+            <div class="zFont-sm weight-700 gray3 bottom-10">{zThis z="Hello"}, {$zUser->name}!</div>
             <a href="{$zContent->srcFull["_main"]}" target="_blank" class="displayNone zMob768-no">
                 <div id="siteNameRight" class="left--20 right--20 padTB-10 padLR-20 zHov-grayBack1 animSlow gray3 boldSoG1 boldNoL boldNoR boldNoT boldMin-1">
                     <div class="inLine verMid">
                         <i class="fas fa-home padR-10"></i>
                     </div>
-                    <div class="inLine verMid font-15">
+                    <div class="inLine verMid zFont-sm">
                         {zThis z="View"}
-                        <div class="font-12">{$z->name}</div>
+                        <div class="zFont-xs">{$z->name}</div>
                     </div>
                 </div>
             </a>

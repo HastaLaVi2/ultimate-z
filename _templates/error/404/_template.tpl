@@ -24,7 +24,7 @@
         <img src="{$zContent->srcFull["images"]}/error/error-404.png" class="widthAll">
         <div class="text-center padB-100">
             <h1 class="font-4rem">{zThis z="not-found"}</h1>
-            <p class="gray2 font-20 bottom-50 top-50">{zThis z="not-found-text"}</p>
+            <p class="gray2 zFont-lg bottom-50 top-50">{zThis z="not-found-text"}</p>
             <a href="{$zContent->srcFull["_main"]}" class="forceLink zButton secondary sweet">{zThis z="not-found-button"}</a>
         </div>
     </div>

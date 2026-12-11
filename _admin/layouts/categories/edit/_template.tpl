@@ -19,23 +19,23 @@
     <div class="col-12">
         <nav>
             <ol class="cleanList">
-                <li><a href="{zPageUrl ID="9"}/index.php" class="inLine font-16">
+                <li><a href="{zPageUrl ID="9"}/index.php" class="inLine zFont-md">
                     <i class="fas fa-caret-left"></i>
                     {zPageName ID="9"}
                 </a></li>
             </ol>
         </nav>
 
-        <div class="whiteBack rad-big pad-20 font-16">
-            <h4 class="font-19 top-0 text4 boldText">{zThis z="Editing category:"}</h4>
+        <div class="whiteBack rad-big pad-20 zFont-md">
+            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Editing category:"}</h4>
             <form id="zPage-edit-form" class="zForm" method="POST" role="form" action="{$zContent->base_uri}">
                 <div>
                     <div class="zCol-4 zMob-zCol-12">
                         <div class="zGroup bottom-20">
-                            <label class="back7 borderForm boldMin-1 boldNoR pad-10 text6" for="change_lang">
+                            <label class="zAddon" for="change_lang">
                                 {zThis z="Select Language"}
                             </label>
-                            <select class="pad-10 top-0 bottom-0" id="change_lang" name="change_lang">
+                            <select class="zSelect" id="change_lang" name="change_lang">
                                 <option disabled>{zThis z="Choose..."}</option>
                                 {$zTools->zToolsGetLanguages($zUser->id_lang, true)}
                             </select>
@@ -62,7 +62,7 @@
                         </div>
                     </div>
                 {/foreach}
-                <button class="zButton primary widthAll zShadow top-20">{zThis z="Save"}</button>
+                <button class="zButton primary block top-20">{zThis z="Save"}</button>
             </form>
         </div>
     </div>

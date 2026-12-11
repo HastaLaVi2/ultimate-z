@@ -24,7 +24,7 @@
 {block name="zContent" append}
     <nav>
         <ol class="cleanList">
-            <li><a href="{zPageUrl ID="13"}" class="inLine font-16">
+            <li><a href="{zPageUrl ID="13"}" class="inLine zFont-md">
                 <i class="fas fa-caret-left"></i>
                 {zPageName ID="13"}
             </a></li>
@@ -32,12 +32,12 @@
     </nav>
 
     {if !$dbTable}
-        <div class="whiteBack rad-big pad-20 font-16"><div class="zdb-error">{zThis z="Table not found."}</div></div>
+        <div class="whiteBack rad-big pad-20 zFont-md"><div class="zAlert">{zThis z="Table not found."}</div></div>
     {else}
-        <div class="whiteBack rad-big pad-20 font-16">
+        <div class="whiteBack rad-big pad-20 zFont-md">
             {* same layout as the other list pages: title, add button, then a zTable *}
-            <h4 class="font-19 top-0 text4 boldText index-3">{$dbTable|escape:'html'} · <span id="zdbInfo"></span></h4>
-            <a href="#" id="zdbAdd" class="zButton index-3 zHov-zShadow5 primary sweet font-16">
+            <h4 class="zFont-lg top-0 text4 boldText index-3">{$dbTable|escape:'html'} · <span id="zdbInfo"></span></h4>
+            <a href="#" id="zdbAdd" class="zButton index-3 primary">
                 <i class="fas fa-plus-square right-10"></i>{zThis z="Add Row"}
             </a>
             <div class="top-20"></div>
@@ -83,8 +83,8 @@
                             var v = row[c.name];
                             html += '<td title="' + (v === null ? "NULL" : zDB.esc(String(v).substr(0, 500))) + '">' + zDB.cell(v, 120) + "</td>";
                         });
-                        html += '<td class="zdb-actions"><button type="button" class="zButton primary sweet zdbEdit" data-i="' + i + '">' + t.edit + "</button></td>";
-                        html += '<td class="zdb-actions"><button type="button" class="zButton primary sweet zdbDel" data-i="' + i + '">' + t.del + "</button></td>";
+                        html += '<td class="zdb-actions"><button type="button" class="zButton small secondary zdbEdit" data-i="' + i + '">' + t.edit + "</button></td>";
+                        html += '<td class="zdb-actions"><button type="button" class="zButton small danger zdbDel" data-i="' + i + '">' + t.del + "</button></td>";
                         return html + "</tr>";
                     })
                 };
@@ -102,18 +102,18 @@
                 html += '<div class="zdb-field"><label for="' + id + '">' + zDB.esc(c.name) + " <small>" + zDB.esc(c.type)
                     + (c.auto && !row ? " · " + t.auto : "") + (c.binary ? " · " + t.readonly : "") + "</small></label>";
                 if (c.binary) {
-                    html += '<input type="text" id="' + id + '" value="' + zDB.esc(v === null ? "NULL" : v) + '" disabled>';
+                    html += '<input type="text" class="zInput" id="' + id + '" value="' + zDB.esc(v === null ? "NULL" : v) + '" disabled>';
                 } else if (c.long) {
-                    html += '<textarea id="' + id + '" name="' + i + '" class="zdb-mono">' + zDB.esc(v === null ? "" : v) + "</textarea>";
+                    html += '<textarea id="' + id + '" name="' + i + '" class="zTextarea zdb-mono">' + zDB.esc(v === null ? "" : v) + "</textarea>";
                 } else {
-                    html += '<input type="text" id="' + id + '" name="' + i + '" value="' + zDB.esc(v === null ? "" : v) + '">';
+                    html += '<input type="text" class="zInput" id="' + id + '" name="' + i + '" value="' + zDB.esc(v === null ? "" : v) + '">';
                 }
                 if (c.nullable && !c.binary) {
                     html += '<label class="zdb-meta" style="font-weight:400;justify-content:flex-start"><input type="checkbox" data-null="' + i + '"' + (isNull ? " checked" : "") + "> NULL</label>";
                 }
                 html += "</div>";
             });
-            html += '<div class="zdb-bar" style="justify-content:flex-end"><button type="button" class="zButton primary sweet zdbClose">' + t.close + '</button><button type="submit" class="zButton primary sweet">' + t.save + "</button></div></form></div></div>";
+            html += '<div class="zdb-bar" style="justify-content:flex-end"><button type="button" class="zButton secondary zdbClose">' + t.close + '</button><button type="submit" class="zButton primary">' + t.save + "</button></div></form></div></div>";
 
             var $d = $(html).appendTo("body");
             $d.find("[data-null]").each(function() {

@@ -41,7 +41,7 @@
 {block name="zContent" append}
     <nav>
         <ol class="cleanList">
-            <li><a href="{zPageUrl ID="17"}" class="inLine font-16">
+            <li><a href="{zPageUrl ID="17"}" class="inLine zFont-md">
                 <i class="fas fa-caret-left"></i>
                 {zPageName ID="17"}
             </a></li>
@@ -49,9 +49,9 @@
     </nav>
 
     <div class="col-12">
-        <div class="whiteBack rad-15 pad-20 font-16">
+        <div class="whiteBack rad-15 pad-20 zFont-md">
             <div>
-                <input class="displayNone" value="{$content}">
+                <input class="zInput displayNone" value="{$content}">
                 <input type="file" class="filepond">
             </div>
             <form id="zPage-favicon-form" class="zForm favSettings displayNone" method="POST" role="form" action="">
@@ -62,12 +62,12 @@
                 <!-- DESKTOP -->
                 <div class="col-4 colTop">
                     <h6 class="bottom-10 top-10 font-1em">{zThis z="Desktop Browsers"}</h6>
-                    <p class="font-15 bottom-0">{zThis z="Normal Theme"}</p>
+                    <p class="zFont-sm bottom-0">{zThis z="Normal Theme"}</p>
                     <div class="rad-5 hideRest borderForm boldMin-1 bottom-10">
                         <div class="padT-8 boldSoW boldMin-5 boldNoT boldNoR boldNoL font0 left--25" style="background: #dee1e6;">
                             <svg version="1.1" xmlns="http://www.w3.org/2000/svg" style="height:35px;margin-bottom:-1px;fill:white;"><defs><symbol id="chrome-tab-geometry-left" viewBox="0 0 150 36"><path d="M17 0h197v36H0v-2c4.5 0 9-3.5 9-8V8c0-4.5 3.5-8 8-8z"/></symbol><symbol id="chrome-tab-geometry-right" viewBox="0 0 150 36"><use xlink:href="#chrome-tab-geometry-left"/></symbol><clipPath id="crop"><rect class="mask" x="0"/></clipPath></defs><svg height="36px"><use xlink:href="#chrome-tab-geometry-left" width="214" height="36" class="chrome-tab-geometry"/></svg><g transform="scale(-1, 1)"><svg style="fill:white;left:-50px" width="52%" height="36px" x="-100%" y="0"><use xlink:href="#chrome-tab-geometry-right" width="214" height="36" class="chrome-tab-geometry"/></svg></g></svg>
                         </div>
-                        <div class="floatingSpace top-15 left-50 font-18">
+                        <div class="floatingSpace top-15 left-50 zFont-lg">
                             <div class="desktopIcon inLine hideRest verMid font-0 width-18 height-18 centerText index-10">
                                 <img src="{$zContent->srcFull["favicon"]}/favicon.png" class="widthAll hollyMid">
                             </div>
@@ -76,15 +76,15 @@
                             </div>
                         </div>
                         <div class="floatingSpace left-215 top-12">
-                            <i class="fas fa-times font-13"></i>
+                            <i class="fas fa-times zFont-xs"></i>
                         </div>
                     </div>
-                    <p class="font-15 bottom-0">{zThis z="Dark Theme"}</p>
+                    <p class="zFont-sm bottom-0">{zThis z="Dark Theme"}</p>
                     <div class="rad-5 hideRest borderForm boldMin-1 bottom-10">
                         <div class="padT-8 boldMin-5 boldNoT boldNoR boldNoL font0 left--25" style="background: #26292b;border-color:#4a4d51;">
                             <svg version="1.1" xmlns="http://www.w3.org/2000/svg" style="height:35px;margin-bottom:-1px;fill:#4a4d51;"><svg height="36px"><use xlink:href="#chrome-tab-geometry-left" width="214" height="36" class="chrome-tab-geometry"/></svg><g transform="scale(-1, 1)"><svg style="fill:#4a4d51;left:-50px" width="52%" height="36px" x="-100%" y="0"><use xlink:href="#chrome-tab-geometry-right" width="214" height="36" class="chrome-tab-geometry"/></svg></g></svg>
                         </div>
-                        <div class="floatingSpace color-white top-15 left-50 font-18">
+                        <div class="floatingSpace color-white top-15 left-50 zFont-lg">
                             <div class="desktopIcon inLine hideRest verMid font-0 width-18 height-18 centerText index-10">
                                 <img src="{$zContent->srcFull["favicon"]}/favicon.png" class="widthAll hollyMid">
                             </div>
@@ -93,14 +93,14 @@
                             </div>
                         </div>
                         <div class="floatingSpace left-215 top-12">
-                            <i class="fas fa-times gray2 font-13"></i>
+                            <i class="fas fa-times gray2 zFont-xs"></i>
                         </div>
                     </div>
                 </div>
                 <div class="col-8 colTop padL-20 zMob-padL-0">
                     <h6 class="bottom-10 top-10 font-1em">{zThis z="Search Engines"}</h6>
-                    <div class="rad-5 hideRest borderForm boldMin-1 bottom-10 font-15 pad-15">
-                        <div class="font-12">
+                    <div class="rad-5 hideRest borderForm boldMin-1 bottom-10 zFont-sm pad-15">
+                        <div class="zFont-xs">
                             <div class="desktopIcon inLine hideRest verMid font-0 width-18 height-18 centerText index-10">
                                 <img src="{$zContent->srcFull["favicon"]}/favicon.png" class="widthAll hollyMid">
                             </div>
@@ -125,7 +125,7 @@
                                 <span class="back7 borderForm boldMin-1 boldNoR pad-10 text6">
                                     {zThis z="Background"}
                                 </span>
-                                <input type="text" class="pad-10 top-0 bottom-0" value="{$desktopDiffer_bg}" name="desktopDiffer_bg">
+                                <input type="text" class="zInput" value="{$desktopDiffer_bg}" name="desktopDiffer_bg">
                             </div>
                         </div>
                         <div class="col-4 colTop padL-20 zMob-pad-0">
@@ -145,8 +145,8 @@
                 <!-- DESKTOP -->
                 <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR padB-15"></div>
                 <!-- iOS -->
-                <h6 class="bottom-10 top-10 font-18">{zThis z="iOS Icon"}</h6>
-                <p class="font-15">{zThis z="iPhone and iPad users can pin your web site on their home screen. The link looks like a native app."}</p>
+                <h6 class="bottom-10 top-10 zFont-lg">{zThis z="iOS Icon"}</h6>
+                <p class="zFont-sm">{zThis z="iPhone and iPad users can pin your web site on their home screen. The link looks like a native app."}</p>
                 <div class="width-356 inLine bottom-15">
                     <img src="{$zContent->srcFull["media"]}/user/ios.png" class="widthAll rad-5 back-black">
                     <div class="floatingSpace">
@@ -170,7 +170,7 @@
                                 <span class="back7 borderForm boldMin-1 boldNoR pad-10 text6">
                                     {zThis z="Background"}
                                 </span>
-                                <input type="text" class="pad-10 top-0 bottom-0" value="{$iosDiffer_bg}" name="iosDiffer_bg">
+                                <input type="text" class="zInput" value="{$iosDiffer_bg}" name="iosDiffer_bg">
                             </div>
                         </div>
                         <div class="col-6 colTop padL-20 zMob-pad-0">
@@ -184,8 +184,8 @@
                 <!-- iOS -->
                 <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR padB-15"></div>
                 <!-- ANDROID -->
-                <h6 class="bottom-10 top-10 font-18">{zThis z="Android Chrome Icon"}</h6>
-                <p class="font-15">{zThis z="Add to Homescreen is a also a feature of Android Chrome."}</p>
+                <h6 class="bottom-10 top-10 zFont-lg">{zThis z="Android Chrome Icon"}</h6>
+                <p class="zFont-sm">{zThis z="Add to Homescreen is a also a feature of Android Chrome."}</p>
                 <div class="width-356 inLine bottom-15">
                     <img src="{$zContent->srcFull["media"]}/user/android.png" class="widthAll rad-5 back-black">
                     <div class="floatingSpace">
@@ -209,7 +209,7 @@
                                 <span class="back7 borderForm boldMin-1 boldNoR pad-10 text6">
                                     {zThis z="Background"}
                                 </span>
-                                <input type="text" class="pad-10 top-0 bottom-0" value="{$androidDiffer_bg}" name="androidDiffer_bg">
+                                <input type="text" class="zInput" value="{$androidDiffer_bg}" name="androidDiffer_bg">
                             </div>
                         </div>
                         <div class="col-6 colTop padL-20 zMob-pad-0 padTB-10">
@@ -227,8 +227,8 @@
                 <!-- ANDROID -->
                 <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR padB-15"></div>
                 <!-- WINDOWS -->
-                <h6 class="bottom-10 top-10 font-18">{zThis z="Windows 8 and 10 Icon"}</h6>
-                <p class="font-15">{zThis z="Windows 8 and 10 users can pin your web site on their start menu."}</p>
+                <h6 class="bottom-10 top-10 zFont-lg">{zThis z="Windows 8 and 10 Icon"}</h6>
+                <p class="zFont-sm">{zThis z="Windows 8 and 10 users can pin your web site on their start menu."}</p>
                 <div class="width-356 inLine bottom-15">
                     <img src="{$zContent->srcFull["media"]}/user/windows.png" class="widthAll rad-5 back-black">
                     <div class="floatingSpace">
@@ -238,12 +238,12 @@
                     </div>
                 </div>
                 <div class="inLine widthRest zMob-widthAll colTop padL-20 zMob-padL-0">
-                    <p class="font-15">{zThis z="Preferably, choose one suggested for the Windows Metro UI."}</p>
+                    <p class="zFont-sm">{zThis z="Preferably, choose one suggested for the Windows Metro UI."}</p>
                     <div class="zGroup bottom-10">
                         <span class="back7 borderForm boldMin-1 boldNoR pad-10 text6">
                             {zThis z="Background"}
                         </span>
-                        <input type="text" class="pad-10 top-0 bottom-0 minW-150" value="{$winDiffer_bg}" name="winDiffer_bg">
+                        <input type="text" class="zInput minW-150" value="{$winDiffer_bg}" name="winDiffer_bg">
                     </div>
                     <div class="zGroup bottom-10">
                         <input type="radio" class="pad-10 boldMin-1 left-0 right-0 top-0 bottom-0" value="#00aba9" style="height:auto;background:#00aba9;" name="winDiffer_winbg">
@@ -268,8 +268,8 @@
                 <!-- WINDOWS -->
                 <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR padB-15"></div>
                 <!-- macOS SAFARI -->
-                <h6 class="bottom-10 top-10 font-18">{zThis z="macOS Safari Icon"}</h6>
-                <p class="font-15">{zThis z="Safari implements pinned tabs and takes advantage of the MacBook Touch Bar. This feature relies on an SVG icon."}</p>
+                <h6 class="bottom-10 top-10 zFont-lg">{zThis z="macOS Safari Icon"}</h6>
+                <p class="zFont-sm">{zThis z="Safari implements pinned tabs and takes advantage of the MacBook Touch Bar. This feature relies on an SVG icon."}</p>
                 <div class="width-220 inLine bottom-15">
                     <p class="bottom-0">{zThis z="Pinned Tab, No Focus"}</p>
                     <div>
@@ -303,12 +303,12 @@
                         <span class="back7 borderForm boldMin-1 boldNoR pad-10 text6">
                             {zThis z="Theme Color"}
                         </span>
-                        <input type="text" class="pad-10 top-0 bottom-0 minW-150" value="{$macDiffer_bg}" name="macDiffer_bg">
+                        <input type="text" class="zInput minW-150" value="{$macDiffer_bg}" name="macDiffer_bg">
                     </div>
                 </div>
-                <div class="font-16 rightText">(RealFaviconGenerator.net)</div>
+                <div class="zFont-md rightText">(RealFaviconGenerator.net)</div>
                 <!-- macOS SAFARI -->
-                <button class="zButton primary widthAll zShadow top-20">{zThis z="Create"}</button>
+                <button class="zButton primary block top-20">{zThis z="Create"}</button>
             </form>
         </div>
     </div>

@@ -35,23 +35,23 @@
                                 <i class="far fa-times"></i>
                             </div>
                         </div>
-                        <input name="email" type="text" class="display-none" value="{$smarty.get.email}">
-                        <input name="token" type="text" class="display-none" value="{$smarty.get.token}">
+                        <input name="email" type="text" class="zInput display-none" value="{$smarty.get.email}">
+                        <input name="token" type="text" class="zInput display-none" value="{$smarty.get.token}">
                         <div>
-                            <input name="password" id="password" type="password" class="padL-45" placeholder="{zThis z="Password"}">
+                            <input name="password" id="password" type="password" class="zInput padL-45" placeholder="{zThis z="Password"}">
                             <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                                 <i class="fas fa-shield-alt"></i>
                             </div>
                         </div>
                         <div class="help-box top-10 bottom-25 rad-small"></div>
                         <div>
-                            <input name="confirm_password" id="confirm_password" type="password" class="padL-45" placeholder="{zThis z="Confirm Password"}">
+                            <input name="confirm_password" id="confirm_password" type="password" class="zInput padL-45" placeholder="{zThis z="Confirm Password"}">
                             <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                                 <i class="fas fa-shield-alt"></i>
                             </div>
                         </div>
                         <div class="help-box top-10 bottom-25 rad-small"></div>
-                        <button id="btnSubmit" class="zButton primary widthAll zShadow5">{zThis z="Send"}</button>
+                        <button id="btnSubmit" class="zButton primary block">{zThis z="Send"}</button>
                     </form>
                 {else}
                     <p class="font-27_2 gray2 bottom-48">{zThis z="Input your email and we will send you reset password link."}</p>
@@ -62,21 +62,21 @@
                                 <i class="far fa-times"></i>
                             </div>
                         </div>
-                        <input name="langcode" id="langcode" type="text" class="display-none" value="{$zContent->language->iso_code}">
+                        <input name="langcode" id="langcode" type="text" class="zInput display-none" value="{$zContent->language->iso_code}">
                         <div>
-                            <input name="email" id="email" type="email" class="padL-45" placeholder="{zThis z="Email"}">
+                            <input name="email" id="email" type="email" class="zInput padL-45" placeholder="{zThis z="Email"}">
                             <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
                                 <i class="fas fa-envelope"></i>
                             </div>
                         </div>
                         <div class="help-box top-10 bottom-25 rad-small"></div>
-                        <button id="btnSubmit" class="zButton primary widthAll zShadow5">{zThis z="Send"}</button>
+                        <button id="btnSubmit" class="zButton primary block">{zThis z="Send"}</button>
                     </form>
                 {/if}
                 <p class="font-27_2 gray2 top-20 bottom-48">
                     <a href="{$zContent->srcFull["main"]}_admin/login/" class="forceLink">{zThis z="Remember your account?"}</a>
                 </p>
-                <div class="centerText top-48 font-24">
+                <div class="centerText top-48 zFont-xl">
                     <p class="gray3">{zThis z="Thanks for choosing"},<br><span class="boldText">{zThis z="ultimate Z."}</span></p>
                 </div>
             </div>

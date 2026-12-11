@@ -64,9 +64,36 @@ Last update: 9 April 2021
     --thinFamily: 'Nunito', sans-serif;
     --textFamily: 'Nunito', sans-serif;
     --headFamily: 'Nunito', sans-serif;
-    --biggerSize: 24px;
-    --normalSize: 18px;
-    --smallerSize: 15px;
+
+    /* UI scale: every component (buttons, inputs, labels, text sizes) reads these.
+       change them here and the whole site follows. */
+    --zFontXs: 13px;
+    --zFontSm: 15px;
+    --zFontMd: 16px;
+    --zFontLg: 19px;
+    --zFontXl: 24px;
+    --zFont2xl: 30px;
+    --zSpaceXs: 5px;
+    --zSpaceSm: 10px;
+    --zSpaceMd: 15px;
+    --zSpaceLg: 20px;
+    --zSpaceXl: 30px;
+    --zSpace2xl: 40px;
+    --zControlFont: var(--zFontMd);
+    --zControlPadY: 10px;
+    --zControlPadX: 14px;
+    --zControlHeight: 46px;
+    --zButtonFont: var(--zFontMd);
+    --zButtonPadY: 10px;
+    --zButtonPadX: 18px;
+    --zButtonRadius: var(--radiusSmall);
+    --zButtonShadow: 0 .5rem 1.25rem rgba(67, 94, 190, .3);
+    --zButtonDangerColor: var(--alertColor);
+
+    /* older names, kept for themes that use them */
+    --biggerSize: var(--zFontXl);
+    --normalSize: var(--zFontMd);
+    --smallerSize: var(--zFontSm);
     --selection: #e4e8ee;
     --littleBoxSize: 5px;
     --littleBoxRadius: 10px;
@@ -508,11 +535,6 @@ hr {
 .flexD-col {flex-direction: column;}
 .flexD-colR {flex-direction: column-reverse;}
 
-/* grid */
-.flexD-row {flex-direction: row;}
-.flexD-rowR {flex-direction: row-reverse;}
-.flexD-col {flex-direction: column;}
-.flexD-colR {flex-direction: column-reverse;}
 
 /*-------------*/
 /* Font sizes */
@@ -523,6 +545,15 @@ hr {
 .boldText, .zHov-boldText:hover {font-family: var(--textFamily); font-weight: bolder;}
 .uppercase {text-transform: uppercase;}
 .biggerText {font-size: var(--biggerSize);}
+
+/* text sizes: use these instead of font-13, font-16, font-19 ...
+   the sizes are the --zFont* variables in :root */
+.zFont-xs {font-size: var(--zFontXs) !important;}
+.zFont-sm {font-size: var(--zFontSm) !important;}
+.zFont-md {font-size: var(--zFontMd) !important;}
+.zFont-lg {font-size: var(--zFontLg) !important;}
+.zFont-xl {font-size: var(--zFontXl) !important;}
+.zFont-2xl {font-size: var(--zFont2xl) !important;}
 
 /*---------------------*/
 /* Colors and shadows */
@@ -814,7 +845,6 @@ hr {
 /* For fixed items */
 .fixed, .pos-fixed {position: fixed; z-index: 100;}
 
-.pos-relative {position: relative;}
 .pos-absolute {position: absolute;}
 .pos-sticky {position: -webkit-sticky; /* Safari */ position: sticky;}
 
@@ -831,6 +861,8 @@ hr {
 [class*="boldMin"], [class*="boldSo"], .borderForm {
     border-style: solid;
 }
+
+.borderForm {border-color: var(--zFormBorderColor);}
 
 .boldSo1, .zHov-boldSo1:hover {border-color: var(--color1);}
 .boldSo2, .zHov-boldSo2:hover {border-color: var(--color2);}
@@ -1013,105 +1045,145 @@ ul.zActions > li:before, ul.zIcons > li:before, ul.zContacts > li:before {
     position: absolute;
 }
 
-a.zButton, button.zButton {
+/* zButton: the one button of ultimate Z.
+   <a|button class="zButton primary">, then add at most one of:
+   size: small | large    width: block    look: primary | secondary | danger | ghost | circle
+   sizes, padding, font and radius come from the --zButton* variables in :root. */
+.zButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zSpaceSm);
+    margin: 0;
+    min-height: var(--zControlHeight);
+    padding: var(--zButtonPadY) var(--zButtonPadX);
+    font-family: var(--textFamily);
+    font-size: var(--zButtonFont);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    vertical-align: middle;
     cursor: pointer;
-    padding-left: 10px;
-    padding-right: 10px;
-    padding-top: 10px;
-    padding-bottom: 10px;
     color: var(--zButtonColor);
-    border-color: var(--zButtonBorderColor);
-    border-width: 2px;
-    border-style: solid;
+    background-color: transparent;
+    border: 2px solid var(--zButtonBorderColor);
+    border-radius: var(--zButtonRadius);
+    transition: color .15s, background-color .15s, border-color .15s, box-shadow .15s;
     top: 0;
 }
 
-a.sweet, button.sweet {
-    border-radius: var(--radiusSmall);
-}
-
-a.sweetFH, button.sweetFH {
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-}
-
-a.sweetSH, button.sweetSH {
-    border-top-right-radius: 5px;
-    border-bottom-right-radius: 5px;
-}
-
-a.large {
-    padding-top: 20px;
-    padding-bottom: 20px;
-    padding-left: 50px;
-    padding-right: 50px;
-    font-size: var(--biggerSize);
-}
-
-a.small {
-    padding-top: 5px;
-    padding-bottom: 5px;
-    padding-left: 20px;
-    padding-right: 20px;
-    font-size: var(--smallerSize);
-}
-
-a.zButton:hover, button.zButton:hover {
-    border-color: var(--zButtonHoverBorderColor);
+.zButton:hover {
     color: var(--zButtonHoverColor);
-    top: -5px;
+    border-color: var(--zButtonHoverBorderColor);
 }
 
-a.primary, button.primary {
+.zButton:disabled, .zButton.disabled {
+    opacity: .5;
+    cursor: default;
+    box-shadow: none !important;
+}
+
+.zButton.primary {
     color: var(--zButtonPrimaryColor);
     background-color: var(--zButtonPrimaryBgColor);
-    border: none;
+    border-color: var(--zButtonPrimaryBgColor);
 }
 
-a.primary:hover, button.primary:hover {
+.zButton.primary:hover {
     color: var(--zButtonPrimaryHoverColor);
     background-color: var(--zButtonPrimaryHoverBgColor);
+    border-color: var(--zButtonPrimaryHoverBgColor);
+    box-shadow: var(--zButtonShadow);
 }
 
-a.secondary, button.secondary {
+.zButton.secondary {
     color: var(--zButtonSecondaryColor);
     background-color: var(--zButtonSecondaryBgColor);
     border-color: var(--zButtonSecondaryBorderColor);
 }
 
-a.secondary:hover, button.secondary:hover, a.active, button.active {
-    border-color: var(--zButtonSecondaryHoverBorderColor);
+.zButton.secondary:hover, .zButton.active {
     color: var(--zButtonSecondaryHoverColor);
     background-color: var(--zButtonSecondaryHoverBgColor);
+    border-color: var(--zButtonSecondaryHoverBorderColor);
+}
+
+.zButton.danger {
+    color: white;
+    background-color: var(--zButtonDangerColor);
+    border-color: var(--zButtonDangerColor);
+}
+
+.zButton.danger:hover {
+    color: white;
+    filter: brightness(.92);
+    box-shadow: 0 .5rem 1.25rem rgba(243, 97, 109, .35);
+}
+
+.zButton.secondary.danger {
+    color: var(--zButtonDangerColor);
+    background-color: transparent;
+}
+
+.zButton.secondary.danger:hover {
+    color: white;
+    background-color: var(--zButtonDangerColor);
+    filter: none;
+}
+
+/* text-only button (icons, "edit" links inside lists) */
+.zButton.ghost {
+    padding-left: 0;
+    padding-right: 0;
+    border-color: transparent;
+    background-color: transparent;
+}
+
+.zButton.ghost:hover {border-color: transparent;}
+
+.zButton.small {
+    min-height: 0;
+    padding: calc(var(--zButtonPadY) / 2) calc(var(--zButtonPadX) / 1.5);
+    font-size: var(--zFontSm);
+}
+
+.zButton.large {
+    padding: calc(var(--zButtonPadY) * 1.6) calc(var(--zButtonPadX) * 2);
+    font-size: var(--zFontLg);
+}
+
+.zButton.block {
+    display: flex;
+    width: 100%;
+}
+
+.zButton.circle {
+    min-height: 0;
+    width: 2.5em;
+    height: 2.5em;
+    padding: 0;
+    border-radius: 50%;
 }
 
 ul.stacked li {
     display: block;
 }
 
-a.disabled, a.disabledP {
-    cursor: default;
+/* zAlert: one message box for errors and notices
+   <div class="zAlert">…</div>  <div class="zAlert success">…</div> */
+.zAlert {
+    padding: var(--zControlPadY) var(--zControlPadX);
+    margin-bottom: var(--zSpaceMd);
+    border-radius: var(--radiusMiddle);
+    font-weight: 700;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--alertColor);
+    background-color: #fdecea;
 }
 
-a.disabled, a.disabled:hover {
-    border: rgba(255, 255, 255, 0.3) solid 2px;
-}
-
-a.disabledP {
-    background-color: rgba(255, 255, 255, 0.3);
-    color: white;
-}
-
-a.circle {
-    width: 2.5em;
-    height: 2.5em;
-    padding: 0;
-    padding-top: 0.7em;
-    text-align: center;
-    vertical-align: middle;
-    border-radius: 50%;
-    font-size: var(--biggerSize);
-}
+.zAlert.success {color: var(--successColor); background-color: #e8f7ef;}
 
 /*----------------*/
 /* zIcons styles */
@@ -1202,9 +1274,9 @@ ul.zBoxes li img {
 
 form.zForm input, input.zInput, input.zCheckbox, input.zRadio,
 form.zForm select, select.zSelect,
-form.zForm button, form.zForm textarea, textarea.zTextarea {
+form.zForm textarea, textarea.zTextarea {
     font-family: var(--textFamily) !important;
-    font-size: var(--normalSize);
+    font-size: var(--zControlFont);
     border-radius: var(--zFormRadius);
     border-width: var(--zFormBorder);
 }
@@ -1212,10 +1284,16 @@ form.zForm button, form.zForm textarea, textarea.zTextarea {
 form.zForm input[type="text"], input.zInput[type="text"],
 form.zForm input[type="email"], input.zInput[type="email"],
 form.zForm input[type="password"], input.zInput[type="password"],
+form.zForm input[type="number"], input.zInput[type="number"],
+form.zForm input[type="search"], input.zInput[type="search"],
+form.zForm input[type="tel"], input.zInput[type="tel"],
+form.zForm input[type="url"], input.zInput[type="url"],
+form.zForm input[type="date"], input.zInput[type="date"],
 form.zForm select, select.zSelect,
 form.zForm textarea, textarea.zTextarea,
 .zSwitch {
-    padding: 16px;
+    padding: var(--zControlPadY) var(--zControlPadX);
+    min-height: var(--zControlHeight);
     width: 100%;
     border-color: var(--zFormBorderColor) !important;
     border-style: solid;
@@ -1313,15 +1391,26 @@ form.zForm option[value=""][disabled] {
 
 /* Button styles */
 
-form.zForm button {
-    padding: 10px;
-    cursor: pointer;
-    height: 45px;
-    margin-left: auto;
+/* controls start without browser margins; :where() has no weight,
+   so any margin a page or a utility class gives them still wins */
+:where(form.zForm input, input.zInput, form.zForm select, select.zSelect, form.zForm textarea, textarea.zTextarea) {
+    margin: 0;
 }
 
-form.zForm button:hover, .borderForm {
-    border-color: var(--zFormBorderColor);
+/* zAddon: the label box in front of an input inside .zGroup
+   <div class="zGroup"><label class="zAddon" for="x">Name</label><input class="zInput" id="x"></div> */
+.zAddon {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0 var(--zControlPadX);
+    min-height: var(--zControlHeight);
+    font-size: var(--zControlFont);
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--color6);
+    background-color: var(--color7);
+    border: var(--zFormBorder) solid var(--zFormBorderColor);
 }
 
 /* Radio styles */
@@ -1331,10 +1420,10 @@ form.zForm label, label.zLabel {
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
-    padding: 10px;
+    padding: var(--zControlPadY);
     cursor: pointer;
     vertical-align: middle;
-    font-size: var(--normalSize);
+    font-size: var(--zControlFont);
 }
 
 form.zForm input[type="radio"], input.zRadio, form.zForm input[type="checkbox"], input.zCheckbox {
@@ -1366,6 +1455,7 @@ form.zForm input[type="checkbox"]:checked, input.zCheckbox:checked {
 
 .zSwitch {
     top: 0 !important;
+    min-height: 0;
     padding: 10px;
     padding-left: 2em !important;
 	height: 1.2em;
