@@ -364,7 +364,10 @@ class zUpdate {
     private function clearCaches() {
         foreach (array("_templates/cache", "_scripts/smarty/cache") as $folder) {
             foreach (glob($this->root . $folder . "/*") ?: array() as $file) {
-                if (basename($file) !== "index.php" && is_file($file)) {
+                if (basename($file) === "index.php") { continue; }
+                if (is_dir($file) && !is_link($file)) {
+                    $this->remove($file);
+                } else {
                     @unlink($file);
                 }
             }
