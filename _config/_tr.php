@@ -666,3 +666,4 @@ $lang["External Link"] = "Harici Bağlantı";
 $lang["Available"] = "Kullanılabilir";
 $lang["File Extension"] = "Dosya Uzantısı";
 $lang["Type"] = "Tür";
+$lang["Apply filter"] = "Filtreyi uygula";

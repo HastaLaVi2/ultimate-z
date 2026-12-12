@@ -666,3 +666,4 @@ $lang["External Link"] = "External Link";
 $lang["Available"] = "Available";
 $lang["File Extension"] = "File Extension";
 $lang["Type"] = "Type";
+$lang["Apply filter"] = "Apply filter";

@@ -231,6 +231,7 @@
 window.zTableFilterText = {
     'Filters': '{zThis z="Filters"}', 'Field': '{zThis z="Field"}', 'Condition': '{zThis z="Condition"}',
     'Value': '{zThis z="Value"}', 'Add filter': '{zThis z="Add filter"}', 'Clear filters': '{zThis z="Clear filters"}',
+    'Apply filter': '{zThis z="Apply filter"}', 'Close': '{zThis z="Close"}',
     'Remove filter': '{zThis z="Remove filter"}', 'Choose a value': '{zThis z="Choose a value"}',
     'Yes': '{zThis z="Yes"}', 'No': '{zThis z="No"}',
     'eq': '{zThis z="equals"}', 'ne': '{zThis z="does not equal"}', 'contains': '{zThis z="contains"}',

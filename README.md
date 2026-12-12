@@ -373,7 +373,8 @@ transitions fade in the space remaining beside the navigation.
 ### Shared table filters
 
 Every admin `zTable`, including media, SQL results and server-paged database rows, has the same
-property filter bar. Conditions combine with AND and can be removed individually or cleared together.
+compact toolbar combining search, an Add filter popup and the page-size selector. The popup keeps
+field, operator and value controls out of the table toolbar. Conditions combine with AND and can be removed individually or cleared together.
 Text, exact choices, numbers, dates and empty values use appropriate controls; search, sorting and
 pagination remain available. Page/product categories now live in this bar alongside template, status
 and creation date filters. Database row filters run on the server across the entire table.
