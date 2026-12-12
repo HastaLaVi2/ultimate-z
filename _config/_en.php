@@ -644,3 +644,25 @@ $lang["Libraries"] = "Libraries";
 $lang["Core library"] = "Core library";
 $lang["Filter applications"] = "Filter applications";
 $lang["Bundled"] = "Bundled";
+
+# Shared table property filters
+$lang["Field"] = "Field";
+$lang["Condition"] = "Condition";
+$lang["Add filter"] = "Add filter";
+$lang["Clear filters"] = "Clear filters";
+$lang["Remove filter"] = "Remove filter";
+$lang["Choose a value"] = "Choose a value";
+$lang["equals"] = "equals";
+$lang["does not equal"] = "does not equal";
+$lang["contains"] = "contains";
+$lang["starts with"] = "starts with";
+$lang["greater than / after"] = "greater than / after";
+$lang["at least / on or after"] = "at least / on or after";
+$lang["less than / before"] = "less than / before";
+$lang["at most / on or before"] = "at most / on or before";
+$lang["is empty"] = "is empty";
+$lang["is not empty"] = "is not empty";
+$lang["External Link"] = "External Link";
+$lang["Available"] = "Available";
+$lang["File Extension"] = "File Extension";
+$lang["Type"] = "Type";

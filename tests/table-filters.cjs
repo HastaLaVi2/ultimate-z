@@ -1,0 +1,15 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const context={window:{},Map,Set,console};vm.createContext(context);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../_scripts/z-table-filters.js'),'utf8'),context);
+const f=context.window.ZTableFilters;
+assert.equal(f.matches('İSTANBUL',{op:'contains',value:'istanbul'},{type:'text'}),true);
+assert.equal(f.matches(['3','7'],{op:'eq',value:'7'},{type:'select'}),true);
+assert.equal(f.matches(['3','7'],{op:'ne',value:'7'},{type:'select'}),false);
+assert.equal(f.matches('12.12.2026',{op:'gte',value:'2026-12-12'},{type:'date'}),true);
+assert.equal(f.matches('2 MB',{op:'gt',value:'1024 KB'},{type:'number'}),true);
+assert.equal(f.matches('1.250,50',{op:'eq',value:'1250.5'},{type:'number'}),true);
+const options=[{nodeName:'OPTION',attributes:{},childNodes:[{nodeName:'#text',data:'Pending'}]},{nodeName:'OPTION',attributes:{selected:''},childNodes:[{nodeName:'#text',data:'Paid'}]}];
+assert.equal(f.read([{nodeName:'SELECT',childNodes:options}]),'Paid');
+assert.equal(f.read([{nodeName:'INPUT',attributes:{type:'hidden',value:'123'}},{nodeName:'INPUT',attributes:{type:'text',value:'Ankara'}}]),'Ankara');
+assert.equal(f.read([{nodeName:'SPAN',attributes:{class:'zdb-null'},childNodes:[{nodeName:'#text',data:'NULL'}]}]),'');
+console.log('Client filter text, category membership, localized numbers, dates, selected controls and null values passed');

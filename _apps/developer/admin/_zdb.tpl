@@ -119,7 +119,7 @@ window.zDB = {
 
         function refresh() {
             $c.find(".datatable-wrapper").addClass("datatable-loading");
-            return load({ page: st.page, per: st.per, q: st.q, sort: st.sort, dir: st.dir }).then(function(r) {
+            return load({ page: st.page, per: st.per, q: st.q, sort: st.sort, dir: st.dir, filters: st.filters || [] }).then(function(r) {
                 st.total = r.total;
                 var pages = Math.max(1, Math.ceil(r.total / st.per));
                 if (st.page > pages) { st.page = pages; return refresh(); }
@@ -154,6 +154,10 @@ window.zDB = {
                 refresh();
             });
 
+        if (window.ZTableFilters) {
+            var filterBar=ZTableFilters.server($c.find('.datatable-wrapper')[0],headers,container,function(clauses) { st.filters=clauses; st.page=1; refresh(); });
+            st.filters=filterBar.state.clauses;
+        }
         refresh();
         return { refresh: refresh, state: st };
     },
@@ -162,7 +166,9 @@ window.zDB = {
         if (!table || !window.simpleDatatables) {
             return null;
         }
+        var filterSchema=window.ZTableFilters ? ZTableFilters.describe(table,Array.from(document.querySelectorAll("table.zTable")).indexOf(table)) : null;
         var dt = new simpleDatatables.DataTable(table, $.extend({ perPage: 25 }, options || {}));
+        if (filterSchema) { ZTableFilters.attach(dt,filterSchema); }
         var $t = $(table);
         if ($t.width() > $("#zContent").width()) {
             $t.css({ display: "block", "overflow-x": "auto" });
@@ -179,7 +185,11 @@ window.zDB = {
     // rows: array of arrays (run queries) or array of objects (table page)
     grid: function(columns, rows, max) {
         var html = '<table class="zTable zdb-cells"><thead><tr>';
-        columns.forEach(function(c) { html += "<th>" + zDB.esc(c) + "</th>"; });
+        columns.forEach(function(c, i) {
+            var values=rows.map(function(row) { return Array.isArray(row) ? row[i] : row[c]; }).filter(function(v) { return v!==null && v!==""; });
+            var type=values.length && values.every(function(v) { return /^-?\d+(?:\.\d+)?$/.test(String(v)); }) ? "number" : values.length && values.every(function(v) { return /^\d{4}-\d{2}-\d{2}(?:$|[ T])/.test(String(v)); }) ? "date" : "text";
+            html += '<th data-z-filter-type="'+type+'">' + zDB.esc(c) + "</th>";
+        });
         html += "</tr></thead><tbody>";
         rows.forEach(function(row) {
             html += "<tr>";

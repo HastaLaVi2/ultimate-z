@@ -30,15 +30,16 @@
         <div class="top-20"></div>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="featureTable">
-            <table class="zTable" no_sort="4-5">
+            {capture assign=zExtraFilters}[{ldelim}"key":"multiple","label":{$zThis->value("Multiple")|json_encode},"column":0,"type":"boolean","attribute":"data-multi"{rdelim}]{/capture}
+            <table data-z-filters="{$zExtraFilters|escape:'html'}" class="zTable" no_sort="4-5">
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>{zThis z="Sort"}</th>
+                        <th data-z-filter-type="number">{zThis z="Sort"}</th>
                         <th>{zThis z="Name"}</th>
-                        <th>{zThis z="Feature Type"}</th>
-                        <th>{zThis z="Edit"}</th>
-                        <th>{zThis z="Delete"}</th>
+                        <th data-z-filter-type="select">{zThis z="Feature Type"}</th>
+                        <th data-z-filter="off">{zThis z="Edit"}</th>
+                        <th data-z-filter="off">{zThis z="Delete"}</th>
                     </tr>
                 </thead>
                 <tbody>

@@ -67,11 +67,11 @@
 
         // zTable look; each page, search and sort is asked from the server (only that page is loaded)
         var headers = columns.map(function(c) {
-            return { label: c.name + (c.key === "PRI" ? " 🔑" : ""), key: c.binary ? null : c.name, title: c.type };
+            return { label: c.name + (c.key === "PRI" ? " 🔑" : ""), key: c.binary ? null : c.name, title: c.type, filterType: /int|decimal|float|double|real|numeric/i.test(c.type) ? "number" : /date|timestamp/i.test(c.type) ? "date" : "text" };
         }).concat([{ label: t.edit, key: null }, { label: t.del, key: null }]);
 
         var grid = zDB.serverTable("#zdbGrid", headers, function(p) {
-            return zDB.post({ "do": "rows", page: p.page, per: p.per, sort: p.sort, dir: p.dir, q: p.q }).then(function(r) {
+            return zDB.post({ "do": "rows", page: p.page, per: p.per, sort: p.sort, dir: p.dir, q: p.q, filters: JSON.stringify(p.filters || []) }).then(function(r) {
                 if (!r.ok) { zDB.toast(r.error, true); return { rows: [], total: 0 }; }
                 state.rows = r.rows;
                 $("#zdbInfo").text(r.total + " " + t.rows);

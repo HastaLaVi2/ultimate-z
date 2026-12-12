@@ -119,15 +119,16 @@
                 <i class="fas fa-trash-alt padR-5"></i> {zThis z="delete"}
             </span>
         </div>
-        <table class="zTable" no_sort="0">
+        {capture assign=zExtraFilters}[{ldelim}"key":"kind","label":{$zThis->value("Type")|json_encode},"column":1,"type":"select","attribute":"data-z-kind","options":[{ldelim}"value":"folder","label":{$zThis->value("Folder")|json_encode}{rdelim},{ldelim}"value":"file","label":{$zThis->value("File")|json_encode}{rdelim}]{rdelim},{ldelim}"key":"extension","label":{$zThis->value("File Extension")|json_encode},"column":1,"type":"select","attribute":"data-z-extension"{rdelim}]{/capture}
+        <table data-z-filters="{$zExtraFilters|escape:'html'}" class="zTable" no_sort="0">
             <thead>
                 <tr>
                     <th class="width-20">
                         <input type="checkbox" class="zCheckbox allBoxes boldMin-2 rad-small pad-10">
                     </th>
                     <th>{zThis z="Name"}</th>
-                    <th>{zThis z="Size"}</th>
-                    <th>{zThis z="Modified"}</th>
+                    <th data-z-filter-type="number" data-z-filter-size="1">{zThis z="Size"}</th>
+                    <th data-z-filter-type="date">{zThis z="Modified"}</th>
                     <th>{zThis z="Permissions"}</th>
                 </tr>
             </thead>
@@ -334,6 +335,8 @@
         if (data.is_deleteable) $link.attr("data-deletable", "true");
         
         finalArray.push("<input type='checkbox' class='zCheckbox zTableCheckboxes boldMin-2 rad-small pad-10'>");
+        $link.attr("data-z-kind", data.is_dir ? "folder" : "file");
+        $link.attr("data-z-extension", data.is_dir ? "" : (String(data.name || "").split(".").slice(1).pop() || "").toLowerCase());
         finalArray.push((data.is_dir ?
                 "<i class='fas fa-folder font-24 gray2 padR-15'></i>" :
                 "<i class='fas fa-file font-24 gray2 padR-15'></i>") + $link[0].outerHTML);

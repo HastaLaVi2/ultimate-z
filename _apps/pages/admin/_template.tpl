@@ -26,23 +26,6 @@
                 <div class="zCol-4 colTop" zMob-1024="zCol-12">
                     <h4 class="zFont-lg top-0 text4 boldText index-3">{zThis z="Page List"}</h4>
                 </div>
-                <div class="zCol-8 colTop rightText" zMob-1024="zCol-12">
-                    <div class="width-400 inLine" zMob-1024="width-all">
-                        <div class="zGroup bottom-20">
-                            <label class="zAddon" for="sort_cat">
-                                {zThis z="Sort by Category"}
-                            </label>
-                            <select class="zSelect" id="sort_cat" name="sort_cat"
-                                autocomplete="off">
-                                <option disabled>{zThis z="Choose..."}</option>
-                                <option value="0">{zThis z="All"}</option>
-                                {foreach from=$zCategoryTools->zCategoryGetAll($zContent->language->id) item=cat}
-                                    <option value="{$cat->id}">{$cat->name}</option>
-                                {/foreach}
-                            </select>
-                        </div>
-                    </div>
-                </div>
             </div>
             <a href="{$zContent->srcFull["_main"]}_admin/layouts/pages/create/" class="zButton index-3 zHov-zShadow5 primary sweet zFont-md">
                 <i class="fas fa-plus-square right-10"></i>
@@ -51,23 +34,23 @@
             <div class="top-20"></div>
             <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
             <div id="pagesTable">
-                <table class="zTable" no_sort="4-5">
+                <table class="zTable" no_sort="4-5" data-z-filters='{$pageFilterFields|json_encode|escape:"html"}'>
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>{zThis z="Sort"}</th>
+                            <th data-z-filter-type="number">{zThis z="Sort"}</th>
                             <th>{zThis z="Name"}</th>
-                            <th>{zThis z="Template"}</th>
-                            <th>{zThis z="Edit"}</th>
-                            <th>{zThis z="Delete"}</th>
+                            <th data-z-filter-type="select">{zThis z="Template"}</th>
+                            <th data-z-filter="off">{zThis z="Edit"}</th>
+                            <th data-z-filter="off">{zThis z="Delete"}</th>
                         </tr>
                     </thead>
                     <tbody>
                         {foreach from=$allPages item=page}
                             <tr>
-                                <td>{$page["id_page"]-1000}</td>
+                                <td><span data-z-categories="{$page.category_ids|escape}" data-z-status="{$page.status}" data-z-created="{$page.creation_date|escape}">{$page["id_page"]-1000}</span></td>
                                 <td>
-                                    <span class="remove_data">{$page["sort"]}</span>
+                                    <span class="remove_data" data-z-filter-value="{$page["sort"]}">{$page["sort"]}</span>
                                     <div class="zGroup" style="width:100px">
                                         <input class="zInput width-80" style="background-color:white" value="{$page["sort"]}" type="text" onblur="validateInput()">
                                         <div class="back7 borderForm boldMin-1 text6 centerText" for="sort_cat">
@@ -76,7 +59,7 @@
                                         </div>
                                     </div>
                                 </td>
-                                <td>{$page["page_name"]} <br><small><a href="{zPageUrl ID=$page["id_page"]}" target="_blank">({zThis z="View Page"})</a></small></td>
+                                <td><span data-z-filter-value="{$page["page_name"]|escape}">{$page["page_name"]}</span> <br><small><a href="{zPageUrl ID=$page["id_page"]}" target="_blank">({zThis z="View Page"})</a></small></td>
                                 <td>{$page["template_name"]}</td>
                                 <td>
                                     <a href="{$zContent->srcFull["_main"]}_admin/layouts/pages/edit/index.php?id_page={$page["id_page"]}" class="zButton zHov-zShadow5 primary sweet">
@@ -216,17 +199,6 @@
         function zPageJS() {
             pageTable();
 
-            $("#sort_cat").change(function() {
-                $(".whiteLoad").fadeIn(400, function() {
-                    window.zTables[0].destroy();
-                    $("#pagesTable").load(window.location.href + " #pagesTable > *", { "sort_cat": $("#sort_cat").val()}, function() {
-                        zTable();
-                        pageTable();
-                        $(".whiteLoad").fadeOut();
-                    });
-                });
-            });
-            
             // delete form functions
             $(".zForm").submit(function(e) {
                 e.preventDefault();

@@ -644,3 +644,25 @@ $lang["Libraries"] = "Kütüphaneler";
 $lang["Core library"] = "Çekirdek kütüphanesi";
 $lang["Filter applications"] = "Uygulamaları filtrele";
 $lang["Bundled"] = "Birlikte gelen";
+
+# Shared table property filters
+$lang["Field"] = "Alan";
+$lang["Condition"] = "Koşul";
+$lang["Add filter"] = "Filtre ekle";
+$lang["Clear filters"] = "Filtreleri temizle";
+$lang["Remove filter"] = "Filtreyi kaldır";
+$lang["Choose a value"] = "Değer seçin";
+$lang["equals"] = "eşittir";
+$lang["does not equal"] = "eşit değildir";
+$lang["contains"] = "içerir";
+$lang["starts with"] = "ile başlar";
+$lang["greater than / after"] = "büyüktür / sonra";
+$lang["at least / on or after"] = "en az / tarih ve sonrası";
+$lang["less than / before"] = "küçüktür / önce";
+$lang["at most / on or before"] = "en çok / tarih ve öncesi";
+$lang["is empty"] = "boş";
+$lang["is not empty"] = "boş değil";
+$lang["External Link"] = "Harici Bağlantı";
+$lang["Available"] = "Kullanılabilir";
+$lang["File Extension"] = "Dosya Uzantısı";
+$lang["Type"] = "Tür";

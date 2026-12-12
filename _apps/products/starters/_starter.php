@@ -32,17 +32,20 @@ class zPageStarter extends zPage {
         $allPagesCount = zDB::get()->select("SELECT * FROM zPages WHERE area = 'front' AND id_page > 1000");
 
         $id_lang = $zUser->id_lang_closest;
-        if (isset($data["sort_cat"])) {
-            $id_cat = $data["sort_cat"];
-        }
-        $sql = "SELECT p.id_page, p.id_template, p.sort, t.value as page_name, f.value as template_name
-            FROM zPages p " .(isset($id_cat) && $id_cat != "0" ?
-            "INNER JOIN zPagesCategories c ON c.id_page = p.id_page AND c.id_category = '$id_cat'" : "") .
-            "INNER JOIN zPages_tr t ON t.id_page = p.id_page AND t.id_lang = '$id_lang'
-            INNER JOIN zTemplates_tr f ON p.id_template = f.id_template AND f.id_lang = '$id_lang'
-            WHERE p.area = 'front' AND p.id_page > 1000 AND p.is_product = 1 ORDER BY p.sort";
+        $sql = "SELECT p.id_page, p.id_template, p.sort, p.status, p.creation_date, t.value as page_name, f.value as template_name,
+            (SELECT GROUP_CONCAT(pc.id_category) FROM zPagesCategories pc WHERE pc.id_page=p.id_page) AS category_ids
+            FROM zPages p
+            INNER JOIN zPages_tr t ON t.id_page=p.id_page AND t.id_lang='$id_lang'
+            INNER JOIN zTemplates_tr f ON p.id_template=f.id_template AND f.id_lang='$id_lang'
+            WHERE p.area='front' AND p.id_page>1000 AND p.is_product=1 ORDER BY p.sort";
         $allPages = zDB::get()->select($sql);
-        unset($data["sort_cat"]);
+        $categoryOptions=array();
+        foreach ((new zCategoryTools())->zCategoryGetAll($id_lang) as $category) { $categoryOptions[]=array('value'=>(string)$category->id,'label'=>$category->name); }
+        $zSmarty->assign('pageFilterFields', array(
+            array('key'=>'category','label'=>$zThis->value('Category'),'column'=>0,'type'=>'select','attribute'=>'data-z-categories','multiple'=>true,'options'=>$categoryOptions),
+            array('key'=>'status','label'=>$zThis->value('Status'),'column'=>0,'type'=>'select','attribute'=>'data-z-status','options'=>array(array('value'=>'1','label'=>$zThis->value('Enabled')),array('value'=>'0','label'=>$zThis->value('Disabled')))),
+            array('key'=>'created','label'=>$zThis->value('Date'),'column'=>0,'type'=>'date','attribute'=>'data-z-created')
+        ));
 
         $zSmarty->assign("allPages", $allPages);
         $zSmarty->assign("allPagesCount", count($allPagesCount));

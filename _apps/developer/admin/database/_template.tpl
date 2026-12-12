@@ -35,13 +35,13 @@
                 <thead>
                     <tr>
                         <th>{zThis z="Table"}</th>
-                        <th>{zThis z="Number of Rows"}</th>
-                        <th>{zThis z="Size"}</th>
-                        <th>{zThis z="Engine"}</th>
-                        <th>{zThis z="Collation"}</th>
-                        <th>{zThis z="View / Edit"}</th>
-                        <th>{zThis z="Query"}</th>
-                        <th>{zThis z="Delete"}</th>
+                        <th data-z-filter-type="number">{zThis z="Number of Rows"}</th>
+                        <th data-z-filter-type="number" data-z-filter-size="1">{zThis z="Size"}</th>
+                        <th data-z-filter-type="select">{zThis z="Engine"}</th>
+                        <th data-z-filter-type="select">{zThis z="Collation"}</th>
+                        <th data-z-filter="off">{zThis z="View / Edit"}</th>
+                        <th data-z-filter="off">{zThis z="Query"}</th>
+                        <th data-z-filter="off">{zThis z="Delete"}</th>
                     </tr>
                 </thead>
                 <tbody>

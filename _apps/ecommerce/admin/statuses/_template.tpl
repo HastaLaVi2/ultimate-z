@@ -30,13 +30,14 @@
         <div class="top-20"></div>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="statusTable">
-            <table class="zTable" no_sort="2-3">
+            {capture assign=zExtraFilters}[{ldelim}"key":"available","label":{$zThis->value("Available")|json_encode},"column":2,"type":"boolean","attribute":"data-available"{rdelim}]{/capture}
+            <table data-z-filters="{$zExtraFilters|escape:'html'}" class="zTable" no_sort="2-3">
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>{zThis z="Name"}</th>
-                        <th>{zThis z="Edit"}</th>
-                        <th>{zThis z="Delete"}</th>
+                        <th data-z-filter="off">{zThis z="Edit"}</th>
+                        <th data-z-filter="off">{zThis z="Delete"}</th>
                     </tr>
                 </thead>
                 <tbody>

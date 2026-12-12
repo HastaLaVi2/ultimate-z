@@ -73,6 +73,11 @@ class zPageStarter extends zPage {
                         $params[] = "%" . $search . "%";
                     }
 
+                    try {
+                        list($filterSql,$filterParams)=zDBAdmin::filterWhere($data['filters'] ?? null,$columns);
+                        if ($filterSql!=='') { $where.=($where===''?' WHERE ':' AND ').$filterSql; $params=array_merge($params,$filterParams); }
+                    } catch (InvalidArgumentException $e) { zDBAdmin::json(array('ok'=>false,'error'=>$e->getMessage()),400); }
+
                     list($ok, $error, $count) = zDBAdmin::prepared("SELECT COUNT(*) AS n FROM " . $quoted . $where, $params);
                     if (!$ok) {
                         zDBAdmin::json(array("ok" => false, "error" => $error));

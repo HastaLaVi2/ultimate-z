@@ -25,13 +25,14 @@
         <h4 class="zFont-lg top-0 text4 boldText index-3">{$zPage->name}</h4>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="paymentTable">
-            <table class="zTable" no_sort="2-3">
+            {capture assign=zExtraFilters}[{ldelim}"key":"active","label":{$zThis->value("Status")|json_encode},"column":2,"type":"boolean","attribute":"data-active"{rdelim},{ldelim}"key":"haslink","label":{$zThis->value("External Link")|json_encode},"column":2,"type":"boolean","attribute":"data-haslink"{rdelim}]{/capture}
+            <table data-z-filters="{$zExtraFilters|escape:'html'}" class="zTable" no_sort="2-3">
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>{zThis z="Name"}</th>
-                        <th>{zThis z="Edit"}</th>
-                        <th>{zThis z="Delete"}</th>
+                        <th data-z-filter="off">{zThis z="Edit"}</th>
+                        <th data-z-filter="off">{zThis z="Delete"}</th>
                     </tr>
                 </thead>
                 <tbody>

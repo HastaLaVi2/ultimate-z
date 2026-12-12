@@ -33,8 +33,8 @@
                     <tr>
                         <th>ID</th>
                         <th>{zThis z="Name"}</th>
-                        <th>{zThis z="Edit"}</th>
-                        <th>{zThis z="Delete"}</th>
+                        <th data-z-filter="off">{zThis z="Edit"}</th>
+                        <th data-z-filter="off">{zThis z="Delete"}</th>
                     </tr>
                 </thead>
                 <tbody>

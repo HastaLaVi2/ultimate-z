@@ -33,9 +33,9 @@
                         <th>{zThis z="Status"}</th>
                         <th>{zThis z="City"}</th>
                         {if $z->eCommerce_type == "reservation"}<th>{zThis z="Daterange"}</th>{/if}
-                        <th>{zThis z="Date"}</th>
-                        <th>{zThis z="View"}</th>
-                        <th>{zThis z="Delete"}</th>
+                        <th data-z-filter-type="date">{zThis z="Date"}</th>
+                        <th data-z-filter="off">{zThis z="View"}</th>
+                        <th data-z-filter="off">{zThis z="Delete"}</th>
                     </tr>
                 </thead>
                 <tbody>

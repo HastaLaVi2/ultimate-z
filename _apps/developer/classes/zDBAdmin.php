@@ -149,6 +149,44 @@ class zDBAdmin {
         return $keys;
     }
 
+    /** Validate property conditions and return a parameterized SQL fragment. */
+    public static function filterWhere($input, array $columns) {
+        if ($input === null || $input === '') { return array('',array()); }
+        if (is_string($input)) {
+            if (strlen($input)>20000) { throw new InvalidArgumentException('Too many filters.'); }
+            $input=json_decode($input,true);
+        }
+        if (!is_array($input) || count($input)>20) { throw new InvalidArgumentException('Invalid table filters.'); }
+        $known=array_column($columns,null,'name');$conditions=array();$params=array();
+        foreach ($input as $filter) {
+            if (!is_array($filter) || !isset($filter['field'],$filter['op']) || !is_string($filter['field']) || !is_string($filter['op']) || !isset($known[$filter['field']]) || $known[$filter['field']]['binary']) { throw new InvalidArgumentException('Invalid filter field.'); }
+            $field=self::quote($filter['field']);$op=$filter['op'];
+            if ($op==='empty' || $op==='notempty') {
+                $conditions[]=$op==='empty' ? "($field IS NULL OR CAST($field AS CHAR)='')" : "($field IS NOT NULL AND CAST($field AS CHAR)<>'')";
+                continue;
+            }
+            if (!isset($filter['value']) || !is_scalar($filter['value']) || strlen((string)$filter['value'])>500) { throw new InvalidArgumentException('Invalid filter value.'); }
+            $value=(string)$filter['value'];
+            if (in_array($op,array('contains','starts'),true)) {
+                $value=str_replace(array('!','%','_'),array('!!','!%','!_'),$value);
+                $conditions[]="CAST($field AS CHAR) LIKE ? ESCAPE '!'";
+                $params[]=($op==='contains'?'%':'').$value.'%';
+                continue;
+            }
+            $operators=array('eq'=>'=','ne'=>'<>','gt'=>'>','gte'=>'>=','lt'=>'<','lte'=>'<=');
+            if (!isset($operators[$op])) { throw new InvalidArgumentException('Invalid filter condition.'); }
+            $type=$known[$filter['field']]['type'];
+            if (preg_match('/int|decimal|float|double|real|numeric/i',$type) && !preg_match('/^-?[0-9]+(?:\.[0-9]+)?$/D',$value)) { throw new InvalidArgumentException('Invalid numeric filter.'); }
+            if (preg_match('/date|timestamp/i',$type)) {
+                $date=DateTime::createFromFormat('!Y-m-d',$value);
+                if (!$date || $date->format('Y-m-d')!==$value) { throw new InvalidArgumentException('Invalid date filter.'); }
+                $field="DATE($field)";
+            }
+            $conditions[]=$op==='ne' ? '(' . $field . ' <> ? OR ' . $field . ' IS NULL)' : $field.' '.$operators[$op].' ?';$params[]=$value;
+        }
+        return array(implode(' AND ',$conditions),$params);
+    }
+
     # run a prepared statement; every value is bound as a string (NULL stays NULL).
     public static function prepared($sql, array $params) {
         $stmt = mysqli_prepare(self::conn(), $sql);

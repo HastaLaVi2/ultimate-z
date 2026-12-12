@@ -370,6 +370,19 @@ rail has a Z monogram and square 48×48 icons. Preferences are separate site, re
 commerce, email and system/update pages. The initial loader covers the viewport; subsequent admin
 transitions fade in the space remaining beside the navigation.
 
+### Shared table filters
+
+Every admin `zTable`, including media, SQL results and server-paged database rows, has the same
+property filter bar. Conditions combine with AND and can be removed individually or cleared together.
+Text, exact choices, numbers, dates and empty values use appropriate controls; search, sorting and
+pagination remain available. Page/product categories now live in this bar alongside template, status
+and creation date filters. Database row filters run on the server across the entire table.
+
+Applications can declare column types with `data-z-filter-type="number|date|select"` on `<th>`,
+exclude action columns with `data-z-filter="off"`, and provide extra properties through the table's
+JSON `data-z-filters` attribute. Each extra field specifies `key`, `label`, `column`, `type`, and
+optionally a cell `attribute`, `multiple` category values or explicit `options`.
+
 ### Checks
 
 With Docker running:
@@ -380,6 +393,9 @@ docker compose exec -T web php tests/apps.php
 docker compose exec -T web php tests/app-packages.php
 docker compose exec -T web php tests/legacy-apps.php
 docker compose exec -T web php tests/updater-cache.php
+docker compose exec -T web php tests/app-catalog.php
+docker compose exec -T web php tests/table-filters.php
+node tests/table-filters.cjs
 ```
 
 The installer integration check requires credentials permitted to create/drop a disposable database:

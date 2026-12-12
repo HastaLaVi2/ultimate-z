@@ -41,7 +41,7 @@
                     <th>{zThis z="Site Theme"}</th>
                     <th>{zThis z="Folder"}</th>
                     <th>{zThis z="File"}</th>
-                    <th>{zThis z="Code"}</th>
+                    <th data-z-filter="off">{zThis z="Code"}</th>
                 </tr>
             </thead>
             <tbody>

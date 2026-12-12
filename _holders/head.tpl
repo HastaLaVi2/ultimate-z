@@ -223,3 +223,20 @@
 </script>
 {foreach $zAppAssets.css as $asset}<link data-z-app-asset rel="stylesheet" href="{$zContent->srcFull['_main']}{$asset|escape}">{/foreach}
 {foreach $zAppAssets.js as $asset}<script data-z-app-asset defer src="{$zContent->srcFull['_main']}{$asset|escape}"></script>{/foreach}
+
+{if $zAdmin}
+<link rel="stylesheet" href="{$zContent->srcFull.scripts}/z-table-filters.css?v={$zTableFilterVersion}">
+<script src="{$zContent->srcFull.scripts}/z-table-filters.js?v={$zTableFilterVersion}"></script>
+<script>
+window.zTableFilterText = {
+    'Filters': '{zThis z="Filters"}', 'Field': '{zThis z="Field"}', 'Condition': '{zThis z="Condition"}',
+    'Value': '{zThis z="Value"}', 'Add filter': '{zThis z="Add filter"}', 'Clear filters': '{zThis z="Clear filters"}',
+    'Remove filter': '{zThis z="Remove filter"}', 'Choose a value': '{zThis z="Choose a value"}',
+    'Yes': '{zThis z="Yes"}', 'No': '{zThis z="No"}',
+    'eq': '{zThis z="equals"}', 'ne': '{zThis z="does not equal"}', 'contains': '{zThis z="contains"}',
+    'starts': '{zThis z="starts with"}', 'gt': '{zThis z="greater than / after"}', 'gte': '{zThis z="at least / on or after"}',
+    'lt': '{zThis z="less than / before"}', 'lte': '{zThis z="at most / on or before"}',
+    'empty': '{zThis z="is empty"}', 'notempty': '{zThis z="is not empty"}'
+};
+</script>
+{/if}

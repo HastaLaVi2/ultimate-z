@@ -39,14 +39,15 @@
         <div class="top-20"></div>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="holderTable">
-            <table class="zTable" no_sort="2-4">
+            {capture assign=zExtraFilters}[{ldelim}"key":"partial","label":{$zThis->value("Partial Type")|json_encode},"column":0,"type":"text","attribute":"data-partials"{rdelim}]{/capture}
+            <table data-z-filters="{$zExtraFilters|escape:'html'}" class="zTable" no_sort="2-4">
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>{zThis z="Name"}</th>
-                        <th>{zThis z="Edit"}</th>
-                        <th>{zThis z="Code"}</th>
-                        <th>{zThis z="Delete"}</th>
+                        <th data-z-filter="off">{zThis z="Edit"}</th>
+                        <th data-z-filter="off">{zThis z="Code"}</th>
+                        <th data-z-filter="off">{zThis z="Delete"}</th>
                     </tr>
                 </thead>
                 <tbody>
