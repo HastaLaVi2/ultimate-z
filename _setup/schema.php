@@ -293,7 +293,6 @@ $pages = array(
     16 => array("/_admin/media", "back", 0, "Media", "Medya"),
     17 => array("/_admin/layouts/design", "back", 0, "Design", "Tasarım"),
     18 => array("/_admin/layouts/design/favicon", "back", 17, "Favicon", "Site Simgesi"),
-    19 => array("/_admin/builds", "back", 0, "Builds", "Geliştirmeler"),
     20 => array("/_admin/e-commerce/features", "back", 0, "Product Features;Reservation Features", "Ürün Özellikleri;Rezervasyon Özellikleri"),
     21 => array("/signup", "front", 0, "Sign Up", "Üye Ol"),
     22 => array("/login", "front", 0, "Log in", "Giriş Yap"),

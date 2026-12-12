@@ -2,7 +2,7 @@
   "id": "media",
   "name": "Media",
   "icon": "fas fa-photo-video",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "entry": "/_admin/media",
   "pages": [
     16
@@ -13,5 +13,19 @@
   ],
   "order": 60,
   "required": false,
-  "children": []
+  "children": [],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": [
+    {
+      "id": 16,
+      "url": "/_admin/media",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    }
+  ]
 }

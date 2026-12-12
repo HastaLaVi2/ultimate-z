@@ -1,0 +1,11 @@
+{
+  "id": "sample-accent",
+  "name": "Sample Accent Library",
+  "version": "1.0.0",
+  "type": "library",
+  "scope": "both",
+  "assets": {
+    "css": ["assets/accent.css"],
+    "js": ["assets/accent.js"]
+  }
+}

@@ -17,3 +17,19 @@ _scripts/ultimate-z/build/
 # e-mail settings (SMTP password) and update downloads/backups
 _config/mail.php
 _config/update/
+
+# Site-installed applications are independent packages, not part of a core release.
+_apps/*/
+!_apps/app-store/
+!_apps/categories/
+!_apps/code-editor/
+!_apps/dashboard/
+!_apps/design/
+!_apps/developer/
+!_apps/ecommerce/
+!_apps/media/
+!_apps/pages/
+!_apps/preferences/
+!_apps/products/
+!_apps/users/
+_apps/.install-*/

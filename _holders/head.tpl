@@ -221,3 +221,5 @@
         return (baseURL.endsWith("/") ? baseURL.slice(0, -1) : baseURL) + "/?" + newAdditionalURL + rows_txt;
     }
 </script>
+{foreach $zAppAssets.css as $asset}<link data-z-app-asset rel="stylesheet" href="{$zContent->srcFull['_main']}{$asset|escape}">{/foreach}
+{foreach $zAppAssets.js as $asset}<script data-z-app-asset defer src="{$zContent->srcFull['_main']}{$asset|escape}"></script>{/foreach}

@@ -2,7 +2,7 @@
   "id": "dashboard",
   "name": "Dashboard",
   "icon": "fas fa-th-large",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "entry": "/_admin",
   "pages": [
     1
@@ -13,5 +13,18 @@
   ],
   "order": 10,
   "required": true,
-  "children": []
+  "children": [],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": [
+    {
+      "id": 1,
+      "url": "/_admin",
+      "template": "admin/_template.tpl"
+    }
+  ]
 }

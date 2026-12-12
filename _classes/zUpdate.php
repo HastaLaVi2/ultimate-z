@@ -231,6 +231,7 @@ class zUpdate {
             return false;
         }
         $never = array(
+            '#^_apps/(?!(?:app-store|categories|code-editor|dashboard|design|developer|ecommerce|media|pages|preferences|products|users)/|(?:index\.php|\.htaccess|web\.config)$)#', // preserve independently installed applications
             '#^\.#',                                  // .htaccess, .gitignore, .github …
             '#^web\.config$#',
             '#^docker#',

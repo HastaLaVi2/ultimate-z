@@ -112,6 +112,11 @@ include "_config/zDB.php";
 
 spl_autoload_register(function ($class_name) {
     // autoload the classes under "_classes" folder
+    $appClasses = array('zDBAdmin'=>'developer', 'zAppEditorGuard'=>'code-editor', 'zFavicon'=>'design');
+    if (isset($appClasses[$class_name])) {
+        require_once __DIR__ . '/_apps/' . $appClasses[$class_name] . '/classes/' . $class_name . '.php';
+        return;
+    }
     $classFile = str_replace("\\", "/", $class_name) . ".php";
     $classPath = realpath(__DIR__ . "/_classes/" . $classFile);
 
@@ -147,6 +152,7 @@ $zSmarty->cache_lifetime = 120;
 
 # DEVELOP THIS "Z"
 $z = new z(1);
+$zApps = new zApps();
 
 $subfolder = SUBFOLDER;
 $zAdmin = false;
@@ -315,7 +321,7 @@ if (isset($_SERVER["REQUEST_URI"])) {
 
     // if the page is inactive, then we still have to show the 404 error page
     if (isset($zPage)) {
-        if (!$zPage->status) {
+        if (!$zPage->status || ($zPage->area === "front" && !$zApps->frontEnabled($zPage))) {
             $direct = "/";
             $_GET["view"] = "404";
         }
@@ -465,53 +471,12 @@ if (isset($_SERVER["REQUEST_URI"])) {
         CREATE ADMIN PAGE
     */
     if ($zAdmin == true) {
-        // load every zBuild classes
-        $zBuilds = array();
-
-        // search for each zBuild in the directory
-        foreach (array_filter(glob($root . "_builds/*"), "is_dir") as $folder) {
-            if (file_exists($folder . "/_build.php")) {
-                // if the build class exists, let"s load it
-                include_once ($folder . "/_build.php");
-
-                // get the zBuild"s necessary parameters
-                $fp = fopen($folder . "/_build.php", "r");
-                $class = $buffer = "";
-                $i = 0;
-                while (!$class) {
-                    if (feof($fp))
-                        break;
-
-                    $buffer .= fread($fp, 512);
-                    $tokens = token_get_all($buffer);
-
-                    if (strpos($buffer, "{") === false)
-                        continue;
-
-                    for (; $i < count($tokens); $i++) {
-                        if ($tokens[$i][0] === T_CLASS) {
-                            for ($j = $i + 1; $j < count($tokens); $j++) {
-                                if ($tokens[$j] === "{") {
-                                    $class = $tokens[$i + 2][1];
-                                    $$class = $class;
-                                }
-                            }
-                        }
-                    }
+        $zBuilds = $zApps->legacyBuilds($zTools->zToolsGetLangByCode($langcode)->id);
+        foreach ($zBuilds as $object) {
+            if ($object->secondLogin) {
+                foreach ($object->pagesToBeSkipped as $url) {
+                    $skippingBuildPages = (!isset($skippingBuildPages) || $skippingBuildPages) && $zPage->url !== $url;
                 }
-                $object = new $class($zContent->language->id);
-                // does this build requires a second login screen?
-                if ($object->active == true && $object->secondLogin == true) {
-                    foreach ($object->pagesToBeSkipped as $key => $url) {
-                        if (!isset($skippingBuildPages)) {
-                            $skippingBuildPages = $zPage->url !== $url;
-                        } else {
-                            $skippingBuildPages = $skippingBuildPages && $zPage->url !== $url;
-                        }
-                    }
-                }
-                // add each zBuild to zBuilds array
-                array_push($zBuilds, $object);
             }
         }
 
@@ -629,9 +594,7 @@ if (isset($_SERVER["REQUEST_URI"])) {
     }
 
     // Application access is enforced before any page starter can process a write.
-    $zApps = null;
     if ($zAdmin && isset($zUser)) {
-        $zApps = new zApps();
         if (isset($zPage) && !isset($_GET["view"]) && !$zApps->allows($zPage, $zUser, $z, $_GET, $_POST)) {
             http_response_code(403);
             $tempDirectory = "_templates/error/403/";
@@ -642,10 +605,13 @@ if (isset($_SERVER["REQUEST_URI"])) {
 
     // assign smarty variables
     $zSmarty->setTemplateDir($root . ($zAdmin == true ? "_admin" : "_templates"));
+    $zSmarty->addTemplateDir(__DIR__ . '/_apps');
     $zSmarty->setCompileDir($root . "_templates/cache/smarty5");
     $zSmarty->setCacheDir($root . "_scripts/smarty/cache/smarty5");
+    $zSmarty->assign("zRoot", __DIR__);
+    $zSmarty->assign("zAppAssets", $zApps->assets($zAdmin));
     $zSmarty->assign("zApps", $zApps);
-    $zSmarty->assign("zAppMenu", $zApps ? $zApps->menu($zUser, $z) : array());
+    $zSmarty->assign("zAppMenu", isset($zUser) ? $zApps->menu($zUser, $z) : array());
     $zSmarty->assign("z", $z);
     $zSmarty->assign("zThis", $zThis);
     $zSmarty->assign("zAdmin", $zAdmin);
@@ -705,7 +671,7 @@ if (isset($_SERVER["REQUEST_URI"])) {
                 // check for if the build has template files
                 // run through the tree
                 $tree = $zPage->zPageGetTree();
-                $buildbase = $root . "_builds/" . $object->folder . "/";
+                $buildbase = $object->appRoot;
 
                 // do we have a zStarter of the build for the current page?
                 $starterBuild = $object->zBuildGetStarter($buildbase, $tree, $zPage->area);

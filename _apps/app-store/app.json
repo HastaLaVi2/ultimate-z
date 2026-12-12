@@ -2,7 +2,7 @@
   "id": "app-store",
   "name": "App Store",
   "icon": "fas fa-store",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "entry": "/_admin/apps",
   "pages": [
     36
@@ -12,5 +12,19 @@
   ],
   "order": 1000,
   "required": true,
-  "children": []
+  "children": [],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": [
+    {
+      "id": 36,
+      "url": "/_admin/apps",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    }
+  ]
 }

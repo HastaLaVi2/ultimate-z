@@ -100,8 +100,8 @@ class zStyle {
 
     # what each build reads (folders and files, relative to the site root)
     const SOURCES = array(
-        "admin" => array("_admin", "_starters/back", "_classes", "_holders", "_builds", "__start.php"),
-        "front" => array("_templates", "_holders", "_starters/front", "_builds", "_classes", "_admin/_partials", "__start.php"),
+        "admin" => array("_apps", "_admin", "_starters/back", "_classes", "_holders", "_builds", "__start.php"),
+        "front" => array("_apps", "_templates", "_holders", "_starters/front", "_builds", "_classes", "_admin/_partials", "__start.php"),
     );
 
     # scripts that add classes to the page while it runs

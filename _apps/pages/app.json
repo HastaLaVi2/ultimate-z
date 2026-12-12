@@ -2,7 +2,7 @@
   "id": "pages",
   "name": "Pages",
   "icon": "fas fa-file-alt",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "entry": "/_admin/layouts/pages",
   "pages": [
     4,
@@ -15,5 +15,31 @@
   ],
   "order": 20,
   "required": false,
-  "children": []
+  "children": [],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": [
+    {
+      "id": 4,
+      "url": "/_admin/layouts/pages/create",
+      "template": "admin/create/_template.tpl",
+      "starter": "starters/create/_starter.php"
+    },
+    {
+      "id": 5,
+      "url": "/_admin/layouts/pages/edit",
+      "template": "admin/edit/_template.tpl",
+      "starter": "starters/edit/_starter.php"
+    },
+    {
+      "id": 6,
+      "url": "/_admin/layouts/pages",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    }
+  ]
 }

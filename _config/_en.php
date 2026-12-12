@@ -629,3 +629,13 @@ $lang["System & Updates"] = "System & Updates";
 
 $lang["Order List"] = "Order List";
 $lang["Reservation List"] = "Reservation List";
+
+# Portable application packages (0.4.9)
+$lang["Application ZIP"] = "Application ZIP";
+$lang["Install Application"] = "Install Application";
+$lang["Application"] = "Application";
+$lang["Library"] = "Library";
+$lang["Application installed. Enable it when ready."] = "Application installed. Enable it when ready.";
+$lang["Application upload failed. Check the server upload limit."] = "Application upload failed. Check the server upload limit.";
+$lang["Invalid application manifest."] = "Invalid application manifest.";
+$lang["An application with this ID is already installed."] = "An application with this ID is already installed.";

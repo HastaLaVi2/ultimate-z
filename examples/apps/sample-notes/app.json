@@ -1,0 +1,18 @@
+{
+  "id": "sample-notes",
+  "name": "Sample Notes",
+  "version": "1.0.0",
+  "type": "application",
+  "icon": "fas fa-sticky-note",
+  "entry": "/_admin/apps/sample-notes",
+  "ranks": [1, 2],
+  "dependencies": ["sample-accent"],
+  "routes": [
+    {
+      "url": "/_admin/apps/sample-notes",
+      "name": "Sample Notes",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    }
+  ]
+}

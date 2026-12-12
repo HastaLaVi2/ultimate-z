@@ -12,14 +12,14 @@ ultimate Z is an all-in-one PHP web package. It is a small CMS that includes:
 The front end and the back end share the same template language (Smarty) and the same CSS/JS toolkit
 (`z.css` / `z.js`).
 
-Current version: **0.4.8**. The version number is the `$version` value in
+Development version: **0.4.9** (latest published release: **0.4.8** until the next release). The version number is the `$version` value in
 `_starters/back/preferences/_starter.php`.
 
 ## Requirements
 
 | | |
 |---|---|
-| PHP | **7.3 or newer**, tested on **8.0**. Use 8.0–8.2: the bundled Smarty 4.3 does not officially support PHP 8.3+. |
+| PHP | **8.2 or newer**; local checks run on PHP 8.2 with Smarty 5.9.1. |
 | Database | MySQL 5.7+ or MariaDB 10.3+ (InnoDB, `utf8mb4`) |
 | Web server | Apache or LiteSpeed with `mod_rewrite` and `.htaccess` support (for IIS, `web.config` is included) |
 | HTTPS | required: `.htaccess` redirects http → https and www → the bare domain |
@@ -34,21 +34,22 @@ PHP extensions:
 | `gd` with WebP | converting image uploads to WebP (`imagick` is used if GD has no WebP) |
 | `exif`, `fileinfo` | detecting the image type on upload |
 | `curl` | favicon generation, updates, virtual POS |
-| `zip` | unpacking the favicon package |
+| `zip` | application ZIP installation, release updates and favicon packages |
+| `sodium` | checking the Ed25519 signatures of release packages |
 | `openssl` | virtual POS (bank) requests |
 
 ## Installation
 
 1. Copy the files to the web root.
 2. Make these folders writable by PHP: `_config`, `_media`, `_favicon`, `_templates`,
-   `_scripts/smarty`.
+   `_scripts/smarty`, and `_apps` (needed to install application packages).
 3. Open the site in the browser. Every address leads to the setup wizard (`/_setup/`) until it is done:
    1. **Database.** Host, user, password and database name. The wizard can create the database. It
       writes these values to `_config/z.php`, which it creates from `_config/z.sample.php`.
    2. **Site.** Site name, the administrator (name, surname, e-mail, password) and, optionally, a code
       editor password. The wizard then:
       - creates every table, with all admin pages (Pages, Categories, Products, Design with Site Icon,
-        Templates and Holders, Media, Users, Preferences, E-commerce, Builds, Database, Run Queries),
+        Templates and Holders, Media, Users, Preferences, E-commerce, App Store, Database, Run Queries),
         the member pages (`/signup`, `/login`, `/account`…), the default holders and template,
         English and Turkish, the Administrator / Editor / Member ranks, five currencies and two payment methods;
       - creates the administrator and the `z` row (site settings), and `_config/editor.php` if a code
@@ -69,8 +70,10 @@ The tables and default rows are in `_setup/schema.php`. When you add an admin pa
 | Path | Content |
 |---|---|
 | `__start.php` | the router: language, URL → page, login, starters, Smarty |
-| `_admin/` | admin panel pages (Smarty templates); each folder is a page |
-| `_starters/back/`, `_starters/front/` | the PHP for a page: `_starter.php` runs before its template and answers its form and AJAX posts |
+| `_admin/` | shared admin layout/navigation and compatibility entry URLs; app-owned templates live under `_apps` |
+| `_apps/<id>/` | one self-contained application: `app.json`, `admin/`, `starters/`, `classes/`, `assets/` |
+| `_starters/front/` | shared front-end page handlers |
+| `_starters/back/preferences/_starter.php` | version metadata retained for updater compatibility |
 | `_classes/` | core classes (`zPage`, `zHolder`, `zContent`, `zTools`, `zUser`…), auto-loaded |
 | `_templates/` | front-end themes: `_templates/<id>/_template.tpl`; `_main.tpl` is the layout they share |
 | `_holders/` | content blocks used inside templates: `_holders/<id>/_holder.tpl`, plus `head.tpl`, `footer.tpl` and `favicon.tpl` |
@@ -78,7 +81,7 @@ The tables and default rows are in `_setup/schema.php`. When you add an admin pa
 | `_config/` | `z.php` (site settings), `zDB.php`, the admin language files `_en.php` / `_tr.php` |
 | `_media/` | uploaded images and videos; `upload.php` / `delete.php` are for admins only |
 | `_favicon/` | generated site icons |
-| `_builds/` | optional add-ons ("builds") |
+| `_builds/` | legacy import location; 0.4.9 moves installed builds to individual application folders |
 | `_scripts/` | bundled libraries (below) and `ultimate-z/` (`z.css`, `z.js`) |
 
 ## Bundled packages
@@ -87,7 +90,7 @@ PHP:
 
 | Package | Version | Used for |
 |---|---|---|
-| [Smarty](https://www.smarty.net/) | 4.3.0 | templates |
+| [Smarty](https://www.smarty.net/) | 5.9.1 | templates |
 | [PHPMailer](https://github.com/PHPMailer/PHPMailer) | 6.5.1 | e-mail (forgotten password, orders) |
 | [mews/pos](https://github.com/mewebstudio/pos) | 0.13.0 | virtual POS for Turkish banks (`_scripts/virtual-pos`, with its Symfony and PSR dependencies) |
 
@@ -138,7 +141,7 @@ Buttons, inputs, labels and text sizes read the variables at the top of `_script
 ## CSS build (zStyle)
 
 `_classes/zStyle.php` writes the CSS of the site ahead of time, like Tailwind: it reads the templates, holders,
-starters, builds and the page content, writes the utility classes they use (`pad-10`, `font-16`, `rad-20` …,
+application folders, shared starters and the page content, writes the utility classes they use (`pad-10`, `font-16`, `rad-20` …,
 same rules as `z.js`) and keeps only the used rules of `z.css`. One file for the admin panel, one for the site:
 `_scripts/ultimate-z/build/z.admin.css` and `z.front.css`. `z.js` then only creates styles for classes
 that are not in the build (for example HTML typed into a page after the last build).
@@ -180,7 +183,7 @@ Locally, `docker compose up -d` also starts Mailpit: use SMTP server `mailpit`, 
 
 1. Change `$version` in `_starters/back/preferences/_starter.php`, add `_setup/migrations/<version>.php`
    if the database changes, and list removed files in `_setup/obsolete.txt`.
-2. Merge into `dev`, then tag and push: `git tag v0.4.6 && git push origin v0.4.6`.
+2. Merge into `dev`, then tag and push: `git tag v0.4.9 && git push origin v0.4.9`.
 3. `.github/workflows/release.yml` checks that the tag matches `$version`, packs the repository with
    `git archive` (without `docker/` and `.github/`, see `.gitattributes`), signs the zip and publishes the
    release.
@@ -196,8 +199,8 @@ put the new public key in `zUpdate::PUBLIC_KEY` and release that version by hand
   - **Site icon**: generated through realfavicongenerator.net. It needs `FAVICON_API_KEY` in `_config/z.php`.
   - **Templates** and **Holders**: each one has an **Edit Code** button that opens the code editor.
 - **Media**, **Users**, **Preferences**, **E-commerce** (orders, members, statuses, payment methods, features).
-- **Develop**:
-  - **Builds**: add-ons.
+- **App Store**: install application/library ZIP packages and manage their activation.
+- **Developer tools**:
   - **Advanced → Database**: every table with its row count and size; view, search, sort, add, edit and delete rows.
   - **Advanced → Run Queries**: runs SQL. Separate several statements with `;`. Past queries are kept in a history.
   - **Code Editor** (`/_admin/code/`): see below.
@@ -236,41 +239,157 @@ class of ultimate Z, so it still opens after a change has broken the site.
 [Open Software License 3.0](https://opensource.org/licenses/OSL-3.0)
 
 
-## Applications (0.4.8)
+## Application packages (0.4.9)
 
-Admin tools are registered by `_apps/<id>/app.json`. Each manifest declares `id`, translated
-`name`, Font Awesome `icon`, `version`, permitted `ranks`, menu `order`, `entry` URL, owned
-page IDs (`pages`), optional child links (`children`), and whether the app is `required`.
-`requires_ecommerce` keeps commerce tools hidden and inaccessible until e-commerce is enabled.
-The existing controllers, templates and URLs remain in place to preserve installed sites and builds.
+Each application owns its files in **`_apps/<id>/`**. The old **Builds / Geliştirmeler** application
+has been removed. Extensions are independent App Store entries, and CSS/JavaScript libraries can
+be installed as library applications without adding a sidebar item.
 
-Administrators can enable or disable bundled applications at **App Store** (`/_admin/apps/`).
-Activation is stored in `zApps`; disabling an app preserves its data. Dashboard, Preferences and
-App Store cannot be disabled. Both the sidebar and route guards use the same registry. Media
-and favicon write endpoints also enforce activation. The standalone code editor respects its
-activation while retaining its rescue login if the site database cannot be reached.
+Bundled tools keep their existing URLs. For example, `/_admin/users/` renders
+`_apps/users/admin/_template.tpl` and runs `_apps/users/starters/_starter.php`. The admin shell,
+shared services, template engine and common runtime libraries remain shared core infrastructure.
+Application-specific classes, including developer database helpers and the standalone code editor,
+are stored in their owning application folders.
 
-Run `_setup/migrations/0.4.8.php` through the updater when upgrading existing sites. New
-installations get the same app table and App Store page from `_setup/schema.php`.
-The migration preserves activation choices if run again.
+```text
+_apps/my-tool/
+  app.json                  # identity, type, pages, permissions and assets
+  admin/_template.tpl       # Smarty page, extending _main.tpl
+  starters/_starter.php     # page controller, class zPageStarter extends zPage
+  classes/                  # optional private classes loaded by the controller
+  assets/                   # public CSS, JS, fonts and images
+```
 
-Smarty **5.9.1** is bundled in `_scripts/smarty`. `zSmarty::create()` registers the four custom
-Z tags and the PHP callbacks supported by the shipped templates. Custom themes using additional
-PHP functions must register them there. Compile and output caches use separate `smarty5`
-subdirectories; rendered output caching is disabled to keep user data and form tokens private.
-PHP's `mbstring` extension must be available when using the bundled non-Composer loader.
+### Install and activate
 
-Local checks (with Docker running):
+1. Open **App Store** (`/_admin/apps/`) as an administrator.
+2. Choose a ZIP with `app.json` at its root, or one top-level application folder containing it.
+3. Click **Install Application / Uygulama Yükle**. New applications are installed **disabled**;
+   installation does not execute their PHP files.
+4. Enable any required library applications, then enable the application. Libraries load their declared
+   assets automatically; admin tools appear in the sidebar according to their permissions.
+
+Only administrators can install or change activation. Required core tools cannot be disabled.
+An existing application ID or occupied URL is rejected rather than overwritten. Installing packages
+is limited to 32 MiB compressed, 128 MiB expanded and 4,000 entries; PHP's `upload_max_filesize` and
+`post_max_size` may impose lower limits. The `_apps` directory must be writable by PHP. Its access
+rule (`.htaccess`, or IIS URL Authorization through `web.config`) must remain in place: application PHP files and templates are private, served through the router.
+
+Packages are checked for invalid paths, traversal, symbolic links, duplicate entries and server
+configuration files. Library packages cannot contain PHP or HTML files. Application PHP runs only
+when an enabled application is requested. Use packages from sources you trust.
+
+### A management application
+
+```json
+{
+  "id": "my-tool",
+  "name": "My Tool",
+  "version": "1.0.0",
+  "type": "application",
+  "icon": "fas fa-puzzle-piece",
+  "entry": "/_admin/apps/my-tool",
+  "ranks": [1, 2],
+  "scope": "admin",
+  "routes": [
+    {
+      "url": "/_admin/apps/my-tool",
+      "name": "My Tool",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    }
+  ],
+  "assets": { "css": ["assets/app.css"], "js": ["assets/app.js"] }
+}
+```
+
+Uploaded application URLs must stay under `/_admin/apps/<id>`. Each route uses a `_template.tpl`
+file and an optional PHP starter. The installer assigns site-local page IDs and stores their bindings
+in the installed manifest. IDs are reassigned when a package is installed on another site.
+A starter uses the existing `zPageStarter::_zStarter($data, $zSmarty)` interface; load private classes
+with paths relative to that starter. Core services are available through the shared autoloader.
+
+### A CSS/JavaScript library
+
+```json
+{
+  "id": "my-library",
+  "name": "My Library",
+  "version": "1.0.0",
+  "type": "library",
+  "scope": "both",
+  "assets": {
+    "css": ["assets/library.css"],
+    "js": ["assets/library.js"]
+  }
+}
+```
+
+`scope` is `admin`, `front`, or `both`. CSS/JS paths must be inside `assets/`. Libraries have no routes,
+page IDs or sidebar links. Add `"dependencies": ["my-library"]` to an application to load a library
+before its own assets. Required dependencies must be installed and enabled; a dependency cannot be
+disabled while an enabled application uses it.
+
+Public files are delivered through `_scripts/app-assets.php/<id>/assets/<file>`, with the correct
+content type and an activation check. Path-based asset URLs preserve CSS relative font/image URLs.
+The gateway never serves application PHP or template files. CSS and JavaScript URLs use content hashes.
+Enabling/disabling a library takes effect on a full page reload.
+
+Working examples are in [`examples/apps/sample-accent`](examples/apps/sample-accent) (library) and
+[`examples/apps/sample-notes`](examples/apps/sample-notes) (management page). Install and enable the
+accent library first, then the notes application. To make ZIP files from these folders:
+
+```sh
+cd examples/apps
+zip -r sample-accent.zip sample-accent
+zip -r sample-notes.zip sample-notes
+```
+
+### Migration and updates
+
+The 0.4.9 updater moves core application files to their app folders and retires the grouped Builds
+screen. Installed legacy `_builds/*/_build.php` extensions are moved into individual `_apps/legacy-*`
+folders, registered independently, and retain their active state. Their compatibility adapter still
+supports the `zBuild` hooks. Extensions with hard-coded `_builds` file/asset references should update
+those references to their new application paths and the public asset gateway.
+
+New sites get the App Store table and page registrations from `_setup/schema.php`. Existing sites
+run migrations in version order. Repeated migrations preserve application activation choices.
+New tools ship as disabled packages; custom installed app folders are ignored by the core Git checkout and are not part of its release ZIP.
+
+### Templates and admin navigation
+
+Smarty **5.9.1** is bundled. `zSmarty::create()` registers the Z tags and explicitly supported PHP
+callbacks; custom themes using extra PHP functions must register them there. Output caching is off,
+and compiled files use separate `smarty5` directories.
+
+Applications with child pages use an animated icon rail and separate text navigation panel. The narrow
+rail has a Z monogram and square 48×48 icons. Preferences are separate site, regional, membership,
+commerce, email and system/update pages. The initial loader covers the viewport; subsequent admin
+transitions fade in the space remaining beside the navigation.
+
+### Checks
+
+With Docker running:
 
 ```sh
 docker compose exec -T web php tests/templates.php
 docker compose exec -T web php tests/apps.php
+docker compose exec -T web php tests/app-packages.php
+docker compose exec -T web php tests/legacy-apps.php
+docker compose exec -T web php tests/updater-cache.php
 ```
 
+The installer integration check requires credentials permitted to create/drop a disposable database:
 
-Admin applications with child pages use an icon rail and a separate text navigation panel.
-Panels and content spacing animate together during navigation. Preferences are split into site,
-regional formats, membership, commerce, email, and system/update pages under `/_admin/preferences/`.
-The 0.4.8 migration also registers these pages, and can be rerun without resetting activation choices.
-The initial loader covers the entire viewport; subsequent admin transitions fade within the content
-area, keeping navigation visible. SPA JavaScript and navigation CSS URLs use content hashes.
+```sh
+docker compose exec -T -e UZ_TEST_HOST=db -e UZ_TEST_USER=root -e UZ_TEST_PASSWORD=root web php tests/app-installation.php
+```
+
+It creates a random test database and removes it afterwards. Test and example folders are excluded
+from release archives.
+
+`tests/upgrade-app-layout.php <old-zip> <new-zip>` additionally exercises the 0.4.8 updater against a
+staged 0.4.9 package in a disposable installation and database. It uses an ephemeral test signing key,
+local package transport, and checks that the theme, configuration, media and custom applications survive.
+The production release key is never changed by this test.

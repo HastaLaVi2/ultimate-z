@@ -629,3 +629,13 @@ $lang["System & Updates"] = "Sistem ve Güncellemeler";
 
 $lang["Order List"] = "Sipariş Listesi";
 $lang["Reservation List"] = "Rezervasyon Listesi";
+
+# Portable application packages (0.4.9)
+$lang["Application ZIP"] = "Uygulama ZIP Paketi";
+$lang["Install Application"] = "Uygulama Yükle";
+$lang["Application"] = "Uygulama";
+$lang["Library"] = "Kütüphane";
+$lang["Application installed. Enable it when ready."] = "Uygulama kuruldu. Hazır olduğunuzda etkinleştirin.";
+$lang["Application upload failed. Check the server upload limit."] = "Uygulama yüklenemedi. Sunucunun dosya yükleme sınırını kontrol edin.";
+$lang["Invalid application manifest."] = "Geçersiz uygulama tanımı.";
+$lang["An application with this ID is already installed."] = "Bu kimliğe sahip bir uygulama zaten kurulu.";

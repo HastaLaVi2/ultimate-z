@@ -2,7 +2,7 @@
   "id": "developer",
   "name": "Advanced",
   "icon": "fas fa-server",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "entry": "/_admin/advanced/database",
   "pages": [
     12,
@@ -17,5 +17,31 @@
   "children": [
     13,
     12
+  ],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": [
+    {
+      "id": 12,
+      "url": "/_admin/advanced/run-queries",
+      "template": "admin/run-queries/_template.tpl",
+      "starter": "starters/run-queries/_starter.php"
+    },
+    {
+      "id": 13,
+      "url": "/_admin/advanced/database",
+      "template": "admin/database/_template.tpl",
+      "starter": "starters/database/_starter.php"
+    },
+    {
+      "id": 14,
+      "url": "/_admin/advanced/database/table",
+      "template": "admin/database/table/_template.tpl",
+      "starter": "starters/database/table/_starter.php"
+    }
   ]
 }

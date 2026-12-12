@@ -38,3 +38,6 @@ body.z-admin-split .z-admin-content { padding-left:372px !important; }
 @media (forced-colors:active) { .z-app-scroll { scrollbar-color:auto; } }
 
 @media (prefers-reduced-motion:reduce) { .z-sidebar-shell, .z-primary-sidebar, .z-secondary-sidebar, .z-admin-content { transition:none; } }
+
+.z-sidebar-monogram { display:none; }
+.z-sidebar-split .z-sidebar-monogram { display:flex; align-items:center; justify-content:center; width:48px; height:48px; flex:none; margin:0 auto 16px; color:var(--color1); font-size:32px; font-weight:900; line-height:1; }

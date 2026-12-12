@@ -21,6 +21,7 @@ if (strpos("$_SERVER[REQUEST_URI]", "zBuild.php") !== false) {
 class zBuild {
     # name of the zBuild.
     public $name;
+    public $appRoot;
 
     # class name of the zBuild.
     public $active;

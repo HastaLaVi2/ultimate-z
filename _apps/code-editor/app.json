@@ -2,7 +2,7 @@
   "id": "code-editor",
   "name": "Code Editor",
   "icon": "fas fa-code",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "entry": "/_admin/code",
   "pages": [],
   "ranks": [
@@ -11,5 +11,12 @@
   "order": 120,
   "required": false,
   "standalone": true,
-  "children": []
+  "children": [],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": []
 }

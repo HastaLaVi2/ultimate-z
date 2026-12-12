@@ -2,7 +2,7 @@
   "id": "products",
   "name": "Products",
   "icon": "fas fa-box",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "entry": "/_admin/layouts/products",
   "pages": [
     32
@@ -14,5 +14,19 @@
   "order": 40,
   "required": false,
   "requires_ecommerce": true,
-  "children": []
+  "children": [],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": [
+    {
+      "id": 32,
+      "url": "/_admin/layouts/products",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    }
+  ]
 }

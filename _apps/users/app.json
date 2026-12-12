@@ -2,7 +2,7 @@
   "id": "users",
   "name": "Users",
   "icon": "fas fa-users",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "entry": "/_admin/users",
   "pages": [
     15
@@ -12,5 +12,19 @@
   ],
   "order": 70,
   "required": false,
-  "children": []
+  "children": [],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": [
+    {
+      "id": 15,
+      "url": "/_admin/users",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    }
+  ]
 }

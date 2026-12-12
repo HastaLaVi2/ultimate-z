@@ -2,7 +2,7 @@
   "id": "design",
   "name": "Design",
   "icon": "fas fa-palette",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "entry": "/_admin/layouts/design",
   "pages": [
     17,
@@ -20,5 +20,37 @@
     18,
     31,
     35
+  ],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": [
+    {
+      "id": 17,
+      "url": "/_admin/layouts/design",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    },
+    {
+      "id": 18,
+      "url": "/_admin/layouts/design/favicon",
+      "template": "admin/favicon/_template.tpl",
+      "starter": "starters/favicon/_starter.php"
+    },
+    {
+      "id": 31,
+      "url": "/_admin/layouts/design/holders",
+      "template": "admin/holders/_template.tpl",
+      "starter": "starters/holders/_starter.php"
+    },
+    {
+      "id": 35,
+      "url": "/_admin/layouts/design/templates",
+      "template": "admin/templates/_template.tpl",
+      "starter": "starters/templates/_starter.php"
+    }
   ]
 }

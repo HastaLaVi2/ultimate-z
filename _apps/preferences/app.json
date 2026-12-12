@@ -2,7 +2,7 @@
   "id": "preferences",
   "name": "Preferences",
   "icon": "fas fa-cog",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "entry": "/_admin/preferences",
   "pages": [
     10,
@@ -32,5 +32,49 @@
     "39": "commerce",
     "40": "email",
     "41": "system"
-  }
+  },
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": [
+    {
+      "id": 10,
+      "url": "/_admin/preferences",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    },
+    {
+      "id": 37,
+      "url": "/_admin/preferences/regional",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    },
+    {
+      "id": 38,
+      "url": "/_admin/preferences/membership",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    },
+    {
+      "id": 39,
+      "url": "/_admin/preferences/commerce",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    },
+    {
+      "id": 40,
+      "url": "/_admin/preferences/email",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    },
+    {
+      "id": 41,
+      "url": "/_admin/preferences/system",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    }
+  ]
 }

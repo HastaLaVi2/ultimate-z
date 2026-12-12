@@ -1,4 +1,5 @@
 <?php
+require dirname(__DIR__) . '/_classes/zAppManifest.php';
 require dirname(__DIR__) . '/_classes/zApps.php';
 class AppTestDB {
     public function select($sql) {
@@ -12,7 +13,7 @@ $admin = (object) array('id_rank' => '1');
 $editor = (object) array('id_rank' => '2');
 $member = (object) array('id_rank' => '3');
 $site = (object) array('eCommerce' => 'enabled');
-check(count($apps->all()) === 13, 'All manifests are loaded');
+check(count($apps->all()) === 12, 'All manifests are loaded');
 check($apps->allows((object) array('id' => 1), $admin, $site), 'Required dashboard cannot be disabled');
 check(!$apps->allows((object) array('id' => 16), $admin, $site), 'Disabled application route denied');
 check(!$apps->allows((object) array('id' => 15), $editor, $site), 'Editor cannot access users');

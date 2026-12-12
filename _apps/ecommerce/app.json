@@ -2,7 +2,7 @@
   "id": "ecommerce",
   "name": "E-commerce",
   "icon": "fas fa-shopping-cart",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "entry": "/_admin/e-commerce/orders",
   "pages": [
     20,
@@ -25,5 +25,49 @@
     20,
     23,
     33
+  ],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": [
+    {
+      "id": 20,
+      "url": "/_admin/e-commerce/features",
+      "template": "admin/features/_template.tpl",
+      "starter": "starters/features/_starter.php"
+    },
+    {
+      "id": 23,
+      "url": "/_admin/e-commerce/members",
+      "template": "admin/members/_template.tpl",
+      "starter": "starters/members/_starter.php"
+    },
+    {
+      "id": 24,
+      "url": "/_admin/e-commerce/statuses",
+      "template": "admin/statuses/_template.tpl",
+      "starter": "starters/statuses/_starter.php"
+    },
+    {
+      "id": 25,
+      "url": "/_admin/e-commerce/orders",
+      "template": "admin/orders/_template.tpl",
+      "starter": "starters/orders/_starter.php"
+    },
+    {
+      "id": 30,
+      "url": "/_admin/e-commerce/orders/view_order",
+      "template": "admin/orders/view_order/_template.tpl",
+      "starter": "starters/orders/view_order/_starter.php"
+    },
+    {
+      "id": 33,
+      "url": "/_admin/e-commerce/payment_methods",
+      "template": "admin/payment_methods/_template.tpl",
+      "starter": "starters/payment_methods/_starter.php"
+    }
   ]
 }
