@@ -39,7 +39,39 @@
 </div>
 <style>
 #zSidebar .z-app-sidebar { display:flex; flex-direction:column; height:calc(100vh - 40px); }
-#zSidebar .z-app-scroll { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; }
+#zSidebar .z-app-scroll {
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+    scrollbar-width:thin;
+    scrollbar-color:var(--color6) var(--color7);
+    scrollbar-gutter:stable;
+}
+#zSidebar .z-app-scroll:hover,
+#zSidebar .z-app-scroll:focus-within { scrollbar-color:var(--color5) var(--color7); }
+/* Use rounded, inset handles in browsers with WebKit scrollbar styling. */
+@supports selector(::-webkit-scrollbar) {
+    #zSidebar .z-app-scroll { scrollbar-width:auto; scrollbar-color:auto; }
+    #zSidebar .z-app-scroll::-webkit-scrollbar { width:8px; }
+    #zSidebar .z-app-scroll::-webkit-scrollbar-track {
+        background:var(--color7);
+        border-radius:999px;
+        margin-block:8px;
+    }
+    #zSidebar .z-app-scroll::-webkit-scrollbar-thumb {
+        background:var(--color6);
+        border:2px solid var(--color7);
+        border-radius:999px;
+        min-height:40px;
+    }
+    #zSidebar .z-app-scroll::-webkit-scrollbar-thumb:hover { background:var(--color5); }
+    #zSidebar .z-app-scroll::-webkit-scrollbar-thumb:active { background:var(--color2); }
+    #zSidebar .z-app-scroll::-webkit-scrollbar-button { display:none; }
+}
+@media (forced-colors: active) {
+    #zSidebar .z-app-scroll { scrollbar-color:auto; }
+}
 </style>
 <script>
     function sidebarBtn() {
