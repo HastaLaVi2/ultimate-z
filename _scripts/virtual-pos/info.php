@@ -15,5 +15,5 @@
  */
 
 $script["name"] = "Sanal Pos";
-$script["version"] = "0.12.1";
+$script["version"] = "0.13.0";
 $script["license"] = "MIT License";

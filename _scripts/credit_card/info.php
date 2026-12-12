@@ -14,7 +14,5 @@
  *
  */
 
-$script["name"] = "Owl Carousel";
-$script["version"] = "2.3.4";
-$script["signature"] = "Copyright 2013-2018 David Deutsch";
-$script["license"] = "Copyright (c) 2014 Owl";
+$script["name"] = "Credit Card";
+$script["version"] = "Bundled";

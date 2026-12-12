@@ -269,6 +269,8 @@ _apps/my-tool/
 4. Enable any required library applications, then enable the application. Libraries load their declared
    assets automatically; admin tools appear in the sidebar according to their permissions.
 
+The catalog also lists the bundled JS/CSS and PHP runtime packages, with an **Applications / Libraries** filter. These shared system dependencies are labeled **Core library**; user-installed library apps keep their enable/disable controls.
+
 Only administrators can install or change activation. Required core tools cannot be disabled.
 An existing application ID or occupied URL is rejected rather than overwritten. Installing packages
 is limited to 32 MiB compressed, 128 MiB expanded and 4,000 entries; PHP's `upload_max_filesize` and

@@ -33,6 +33,9 @@ class zPageStarter extends zPage {
         $zSmarty->assign('appFlash', $_SESSION['zAppsFlash'] ?? null);
         unset($_SESSION['zAppsFlash']);
         $zSmarty->assign('appToken', $_SESSION['zAppsToken']);
-        $zSmarty->assign('appCatalog', $apps->all());
+        require_once dirname(__DIR__) . '/classes/zAppCatalog.php';
+        $catalog=zAppCatalog::entries($apps);
+        $zSmarty->assign('appCatalog', $catalog);
+        $zSmarty->assign('appCounts', array('all'=>count($catalog), 'application'=>count(array_filter($catalog,function($app){return $app['type']==='application';})), 'library'=>count(array_filter($catalog,function($app){return $app['type']==='library';}))));
     }
 }

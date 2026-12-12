@@ -15,6 +15,6 @@
  */
 
 $script["name"] = "Smarty";
-$script["version"] = "4.3.0";
+$script["version"] = "5.9.1";
 $script["signature"] = "2018 New Digital Group, Inc.";
 $script["license"] = "Smarty: the PHP compiling template engine";
