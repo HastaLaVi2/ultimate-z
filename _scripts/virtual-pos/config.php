@@ -123,7 +123,8 @@ if ($zPaymentMethod->is_active) {
         }
     }
     
-    if ($zPosAccount) {
+    // no bank is set up yet: no virtual pos
+    if (!empty($zPosAccount)) {
         $zPos = $zPosFunctions->getGateway($zPosAccount);
     }
 }

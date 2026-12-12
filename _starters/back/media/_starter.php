@@ -97,7 +97,7 @@ class zPageStarter extends zPage {
                 array_push($file, "../../_media/".$d);
             }
         } else {
-            $file = $_REQUEST["file"] ? "../../_media/".$_REQUEST["file"]: "../../_media/.";
+            $file = !empty($_REQUEST["file"]) ? "../../_media/".$_REQUEST["file"]: "../../_media/.";
         }
 
         $cache = "../../_media/cache";
@@ -115,6 +115,10 @@ class zPageStarter extends zPage {
         if (function_exists("disk_total_space")) {
             $zSmarty->assign("disk_total_space", disk_total_space("/"));
         }
+
+        // the action of the request; empty when there is none
+        $data["do"] = isset($data["do"]) ? $data["do"] : "";
+        $_GET["do"] = isset($_GET["do"]) ? $_GET["do"] : "";
 
         if($_GET["do"] == "list") {
         	if (gettype($file) == "string" && is_dir($file)) {
@@ -318,7 +322,7 @@ class zPageStarter extends zPage {
         }
     }
 
-    private function addToZip($zip = NULL, $dir, $under = NULL) {
+    private function addToZip($zip, $dir, $under = NULL) {
         $name = ($under ? $under . "/" : "") . basename($dir);
         if (is_dir($dir)) {
             $files = array_diff(scandir($dir), [".", ".."]);

@@ -25,12 +25,13 @@ class zPageStarterSpecial extends zPage {
         $zUserTools = $zSmarty->tpl_vars["zUserTools"]->value;
         $zThis = $zSmarty->tpl_vars["zThis"]->value;
 
-        if ($z->eCommerce !== "enabled") {
+        if ($z->members !== "enabled") {
             header("Location: " . $zContent->srcFull["_main"] . "index.php?view=404");
         }
 
-        if (isset($zUser)) {
+        if (isset($zSmarty->tpl_vars["zUser"])) {
             header("Location: " . $zContent->srcFull["_main"]);
+            exit;
         }
 
         if(!empty($data)) {
@@ -48,6 +49,9 @@ class zPageStarterSpecial extends zPage {
             }
             
             if (isset($data["form_type"]) && $data["form_type"] == "user-create") {
+                // people who sign up on the site are members (rank 3); the form never chooses the rank
+                $data["rank"] = 3;
+                $data["langcode"] = $zContent->language->id;
                 try {
                     $data = $zUserTools->zUserCreate($data);
                     if ($data) {

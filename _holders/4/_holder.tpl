@@ -13,6 +13,7 @@
  *
  *}
 
-<div class="pad-40">
-    <h1>{$_1}</h1>
-</div>
+{* Tag: a big title; the first word is bold *}
+<section class="zh zh-title">
+    <h2>{$_1|escape|regex_replace:"/^(\\S+)/u":"<b>$1</b>"}</h2>
+</section>

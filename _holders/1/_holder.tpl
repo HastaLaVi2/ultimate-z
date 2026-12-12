@@ -13,6 +13,7 @@
  *
  *}
 
-<div class="pad-40">
-    {$_1}
-</div>
+{* Text: a block of rich text written in the editor *}
+<section class="zh zh-text">
+    <div class="zh-body">{$_1}</div>
+</section>

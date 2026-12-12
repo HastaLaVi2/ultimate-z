@@ -1397,6 +1397,23 @@ form.zForm option[value=""][disabled] {
     margin: 0;
 }
 
+/* zInputIcon: an icon inside the start of an input, always in the vertical middle
+   <div class="pos-relative"><input class="zInput padL-45" …><div class="zInputIcon"><i class="far fa-user"></i></div></div> */
+.zInputIcon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 45px;
+    height: var(--zControlHeight);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--zFontLg);
+    color: var(--gray2);
+    pointer-events: none;
+}
+
 /* zAddon: the label box in front of an input inside .zGroup
    <div class="zGroup"><label class="zAddon" for="x">Name</label><input class="zInput" id="x"></div> */
 .zAddon {

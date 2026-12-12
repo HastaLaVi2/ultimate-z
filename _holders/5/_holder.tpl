@@ -13,34 +13,32 @@
  *
  *}
 
-{assign var="images" value=";"|explode:$_1}
-{assign var="_id" value="{$images[0][0]}{$images[0][-1]}{$images[0][1]}{$images[0][-2]}"}
-<div class="pad-40">
-    {if $_1}
-    <div id="owl{$_id}" class="owl-carousel owl-theme rad-20 hideRest grayBack1 padB-10">
-        {foreach from=$images key=key item=image}
-            <div class="item item{$_id}-{$key} coverBack whiteText">
-                <img src="{$zContent->srcFull["images"]}/uploads/{$zPage->id}/{$image}" />
-            </div>
+{*
+    Slider: pictures that slide (owl carousel).
+    option 1 (Small) shows three at a time on wide screens, 2 (Big) shows one.
+*}
+{assign var="zhImages" value=(is_array($_1)) ? $_1 : []}
+{if !is_array($_1) && $_1}{$zhImages[] = $_1}{/if}
+{assign var="zhId" value="zh-slider-{$zPage->id}-{$zHolder->id_page_holder}"}
+{if $zhImages}
+<section class="zh zh-slider">
+    <div id="{$zhId}" class="owl-carousel owl-theme">
+        {foreach from=$zhImages item=image}
+            {if $image}<div class="zh-slide"><img src="{$zContent->srcFull["media"]}/uploads/{$zPage->id}/{$image|escape:"url"}" alt="" loading="lazy"></div>{/if}
         {/foreach}
     </div>
     <script>
-    $(document).ready(function() {
-        var owl{$_id} = $('#owl{$_id}');
-        owl{$_id}.owlCarousel({
-            loop:true,
-            nav:true,
-            autoHeight:true,
-            responsive:{
-                0:{
-                    items:1
-                }
-            }
-        });
-        $('#owl{$_id}').find(".owl-dots").children().each(function(key, v) {
-            $(this).find("span").text(key+1);
+    $(window).on("load", function() {
+        if (!$.fn.owlCarousel) { return; }
+        $("#{$zhId}").owlCarousel({
+            loop: {if count($zhImages) > 1}true{else}false{/if},
+            nav: true,
+            dots: true,
+            margin: 16,
+            autoHeight: true,
+            responsive: { 0: { items: 1 }, 900: { items: {if $_2 == "1"}3{else}1{/if} } }
         });
     });
     </script>
-    {/if}
-</div>
+</section>
+{/if}

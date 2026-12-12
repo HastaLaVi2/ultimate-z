@@ -26,7 +26,7 @@ class zPageStarterSpecial extends zPage {
 
         $zContent = $zSmarty->tpl_vars["zContent"]->value;
 
-        if ($z->eCommerce !== "enabled") {
+        if ($z->members !== "enabled") {
             header("Location: " . $zContent->srcFull["_main"] . "index.php?view=404");
             exit;
         }

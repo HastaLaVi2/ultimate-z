@@ -117,7 +117,7 @@
                         <input name="zContent[{$zUser->id_lang_closest}][]" type="text"
                             class="top-0 index-1 bottom-0 back-white page-title padL-45" value="{$content|escape:"html"}"
                             autocomplete="off" id="partial-{$holder->id_page_holder}-{$id}-{$l->id}">
-                        <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2 index-1">
+                        <div class="zInputIcon">
                             <i class="far fa-square"></i>
                         </div>
                     {elseif $partial['type'] == "image"}
@@ -144,7 +144,7 @@
                             style="background-color: white" id="partial-{$holder->id_page_holder}-{$id}-{$l->id}">
                             <option disabled>{zThis z="Choose..."}</option>
                             {foreach from=$all item=item}
-                                <option value="{$item->id}" {if isset($item->id) && $content->id == $item->id}selected{/if}>{$item->name}</option>
+                                <option value="{$item->id}" {if isset($item->id) && is_object($content) && $content->id == $item->id}selected{/if}>{$item->name}</option>
                             {/foreach}
                         </select>
                     {elseif $partial['type'] == "link"}

@@ -137,6 +137,9 @@ require "_scripts/phpmailer/src/SMTP.php";
 // load Smarty
 require "_scripts/smarty/libs/Smarty.class.php";
 $zSmarty = new Smarty;
+// the templates were written for Smarty 3, where an undefined variable, key or property is just empty:
+// keep that (no warnings printed into the pages); errors in PHP code are still shown
+$zSmarty->muteUndefinedOrNullWarnings();
 $zSmarty->force_compile = true;
 $zSmarty->debugging = false;
 $zSmarty->caching = true;

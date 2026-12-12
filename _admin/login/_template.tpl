@@ -40,14 +40,14 @@
                     {if $z->login_type == "namesurname"}
                     <div>
                         <input name="name" id="name" type="text" class="zInput padL-45" placeholder="{zThis z="Name"}">
-                        <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                        <div class="zInputIcon">
                             <i class="far fa-user"></i>
                         </div>
                     </div>
                     <div class="help-box top-10 bottom-25 rad-4"></div>
                     <div>
                         <input name="surname" id="surname" type="text" class="zInput padL-45" placeholder="{zThis z="Surname"}">
-                        <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                        <div class="zInputIcon">
                             <i class="far fa-user"></i>
                         </div>
                     </div>
@@ -55,7 +55,7 @@
                     {else if $z->login_type == "username"}
                     <div>
                         <input name="username" id="username" type="text" class="zInput padL-45" placeholder="{zThis z="Username"}">
-                        <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                        <div class="zInputIcon">
                             <i class="far fa-user"></i>
                         </div>
                     </div>
@@ -64,7 +64,7 @@
                     <div>
                         <input name="password" id="password" type="password" class="zInput padL-45"
                             placeholder="{zThis z="Password"}">
-                        <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                        <div class="zInputIcon">
                             <i class="fas fa-shield-alt"></i>
                         </div>
                     </div>

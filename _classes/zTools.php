@@ -155,9 +155,11 @@ class zTools {
 
         foreach ($query ?: array() as $row) {
             $template = new zTemplate((int) $row["id_template"], (int) $id_lang);
-            $file = "_templates/" . (int) $row["id_template"] . "/_template.tpl";
+            $file = zTemplate::dir((int) $row["id_template"]) . "_template.tpl";
             $result[] = (object) array(
                 "id" => (int) $row["id_template"],
+                "folder" => basename(dirname($file)),
+                "main" => isset($GLOBALS["z"]) && (int) $GLOBALS["z"]->main_template === (int) $row["id_template"],
                 "name" => $template->name,
                 "blocks" => $template->blocks,
                 "file" => $file,

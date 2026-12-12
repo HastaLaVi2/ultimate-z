@@ -125,7 +125,7 @@
                         <div class="bottom-10">
                             <input name="page_url" id="page_url" type="text" class="zInput padL-45"
                                 value="{$editPage[$zUser->id_lang_closest]->url}" placeholder="{zThis z="URL with / at start"}">
-                            <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                            <div class="zInputIcon">
                                 <i class="fas fa-file-code"></i>
                             </div>
                         </div>
@@ -136,7 +136,7 @@
                             <div class="bottom-10">
                                 <input name="page_name[{$l->id}]" id="page_name_{$l->id}" type="text" class="page-title padL-45"
                                     value="{$editPage[$l->id]->name}" placeholder="{zThis z="Title"}">
-                                <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                                <div class="zInputIcon">
                                     <i class="fas fa-file-alt"></i>
                                 </div>
                             </div>
@@ -149,7 +149,7 @@
                                 <div class="bottom-10 top-10">
                                     <input name="page_meta[{$l->id}]" id="page_meta_{$l->id}" type="text" class="padL-45"
                                         value="{$editPage[$l->id]->meta}">
-                                    <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                                    <div class="zInputIcon">
                                         <i class="fas fa-keyboard"></i>
                                     </div>
                                 </div>
@@ -262,9 +262,9 @@
                                         {$multiple = null}
                                         {foreach from=$zTools->zToolsGetAllLangs(true) item=l}
                                             {if $editPage[$l->id]}
-                                                {$data = $editPage[$l->id]->zPageGetFeature($l->id, $f->id)}
-                                                {if $f->multiple && gettype($data->data) == "array"}
-                                                    {$multiple = $data->data}
+                                                {$data = $editPage[$l->id]->zPageGetFeature($l->id, $f->id)}{$featureData = ($data) ? $featureData : null}
+                                                {if $f->multiple && gettype($featureData) == "array"}
+                                                    {$multiple = $featureData}
                                                     {$a = array_shift($multiple)}
                                                     {if $f->type == "daterange"}
                                                         {$a = array_shift($multiple)}
@@ -274,7 +274,7 @@
                                             {/if}
                                             <textarea name="feature[{$f->id}][{$l->id}]{if $f->multiple}[]{/if}"
                                                 data-type="{$f->type}" autocomplete="off">
-                                                {if $f->multiple && gettype($data->data) == "array"}{implode(";", $data->data)}{else}{$data->data}{/if}
+                                                {if $f->multiple && gettype($featureData) == "array"}{implode(";", $featureData)}{else}{$featureData}{/if}
                                             </textarea>
                                         {/foreach}
                                     </div>
@@ -290,15 +290,15 @@
                                         {if $f->type == "date"}
                                             <input class="vanillaDate index-1 pad-10{if !$f->multiple} boldMin-1 rad-r-4{/if}"
                                                 name="zFeature[{$f->id}][{$l->id}][]"
-                                                id="fet-{$f->id}-{$l->id}" type="text" value="{if $f->multiple}{$data->data[0]}{else}{$data->data}{/if}">
+                                                id="fet-{$f->id}-{$l->id}" type="text" value="{if $f->multiple}{$featureData[0]}{else}{$featureData}{/if}">
                                         {elseif $f->type == "daterange"}
                                             <input type="text" name="zFeature[{$f->id}][{$l->id}][]" class="vanillaDaterange pad-10 rad-0 index-1"
-                                                id="fet-{$f->id}-{$l->id}" value="{$data->data[0]} - {$data->data[1]}">
+                                                id="fet-{$f->id}-{$l->id}" value="{$featureData[0]} - {$featureData[1]}">
                                         {elseif $f->type == "option"}
                                             {if $f->multiple}
-                                                {$optionN = $data->data[0]}
+                                                {$optionN = $featureData[0]}
                                             {else}
-                                                {$optionN = $data->data}
+                                                {$optionN = $featureData}
                                             {/if}
                                             <select class="zSelect" name="zFeature[{$f->id}][{$l->id}][]"
                                                 id="fet-{$f->id}-{$l->id}" autocomplete="off">
@@ -309,9 +309,9 @@
                                             </select>
                                         {elseif $f->type == "number"}
                                             {if $f->multiple}
-                                                {$optionN = $data->data[0]}
+                                                {$optionN = $featureData[0]}
                                             {else}
-                                                {$optionN = $data->data}
+                                                {$optionN = $featureData}
                                             {/if}
                                             <select class="zSelect" name="zFeature[{$f->id}][{$l->id}][]"
                                                 id="fet-{$f->id}-{$l->id}" autocomplete="off">
@@ -327,7 +327,7 @@
                                                         <div>
                                                             <input type="checkbox" id="fet-{$f->id}-{$l->id}-{$key+1}"
                                                                 name="zFeature[{$f->id}][{$l->id}][]" value="{$key+1}"
-                                                                {if isset($data->data) && in_array($key+1, $data->data)}checked{/if}>
+                                                                {if isset($featureData) && in_array($key+1, $featureData)}checked{/if}>
                                                             <label for="fet-{$f->id}-{$l->id}-{$key+1}">{$option}</label>
                                                         </div>
                                                     </li>
@@ -336,14 +336,14 @@
                                         {elseif $f->type == "currency"}
                                             <input class="zInput padL-45 index-1 currencyType rad-r-4" name="zFeature[{$f->id}][{$l->id}][]"
                                                 id="fet-{$f->id}-{$l->id}" type="text"
-                                                value="{if $f->multiple}{$data->data[0]}{else}{$data->data}{/if}">
+                                                value="{if $f->multiple}{$featureData[0]}{else}{$featureData}{/if}">
                                             <div class="floatingSpace font-25_6 padTB-7 padL-10 index-2 gray2">
                                                 <i class="fa-solid {$f->currency->fontawesome}"></i>
                                             </div>
                                         {else}
                                             <input class="zInput index-1" name="zFeature[{$f->id}][{$l->id}][]"
                                                 id="fet-{$f->id}-{$l->id}" type="text"
-                                                value="{if $f->multiple}{$data->data[0]}{else}{$data->data}{/if}">
+                                                value="{if $f->multiple}{$featureData[0]}{else}{$featureData}{/if}">
                                         {/if}
                                     </div>
                                     {if $f->multiple}</div>{/if}
