@@ -32,4 +32,6 @@ _apps/*/
 !_apps/preferences/
 !_apps/products/
 !_apps/users/
+!_apps/notifications/
+!_apps/translations/
 _apps/.install-*/

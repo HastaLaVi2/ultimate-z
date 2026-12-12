@@ -1,7 +1,7 @@
 <?php
 /** Local application manifests, persisted activation and admin route permissions. */
 class zApps {
-    const BUNDLED = array('app-store','categories','code-editor','dashboard','design','developer','ecommerce','media','pages','preferences','products','users');
+    const BUNDLED = array('app-store','categories','code-editor','dashboard','design','developer','ecommerce','media','pages','preferences','products','users','notifications','translations');
     private $apps = array();
     private $db;
     private $root;

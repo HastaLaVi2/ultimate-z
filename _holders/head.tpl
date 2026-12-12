@@ -158,6 +158,7 @@
                     Toastify({
                         text: data["message"],
                         duration: 3000,
+                        notificationType: data["type"],
                         backgroundColor: errorColor
                     }).showToast();
                 }
@@ -229,15 +230,15 @@
 <script src="{$zContent->srcFull.scripts}/z-table-filters.js?v={$zTableFilterVersion}"></script>
 <script>
 window.zTableFilterText = {
-    'Filters': '{zThis z="Filters"}', 'Field': '{zThis z="Field"}', 'Condition': '{zThis z="Condition"}',
-    'Value': '{zThis z="Value"}', 'Add filter': '{zThis z="Add filter"}', 'Clear filters': '{zThis z="Clear filters"}',
-    'Apply filter': '{zThis z="Apply filter"}', 'Close': '{zThis z="Close"}',
-    'Remove filter': '{zThis z="Remove filter"}', 'Choose a value': '{zThis z="Choose a value"}',
-    'Yes': '{zThis z="Yes"}', 'No': '{zThis z="No"}',
-    'eq': '{zThis z="equals"}', 'ne': '{zThis z="does not equal"}', 'contains': '{zThis z="contains"}',
-    'starts': '{zThis z="starts with"}', 'gt': '{zThis z="greater than / after"}', 'gte': '{zThis z="at least / on or after"}',
-    'lt': '{zThis z="less than / before"}', 'lte': '{zThis z="at most / on or before"}',
-    'empty': '{zThis z="is empty"}', 'notempty': '{zThis z="is not empty"}'
+    'Filters': {$zThis->value("Filters")|json_encode}, 'Field': {$zThis->value("Field")|json_encode}, 'Condition': {$zThis->value("Condition")|json_encode},
+    'Value': {$zThis->value("Value")|json_encode}, 'Add filter': {$zThis->value("Add filter")|json_encode}, 'Clear filters': {$zThis->value("Clear filters")|json_encode},
+    'Apply filter': {$zThis->value("Apply filter")|json_encode}, 'Close': {$zThis->value("Close")|json_encode},
+    'Remove filter': {$zThis->value("Remove filter")|json_encode}, 'Choose a value': {$zThis->value("Choose a value")|json_encode},
+    'Yes': {$zThis->value("Yes")|json_encode}, 'No': {$zThis->value("No")|json_encode},
+    'eq': {$zThis->value("equals")|json_encode}, 'ne': {$zThis->value("does not equal")|json_encode}, 'contains': {$zThis->value("contains")|json_encode},
+    'starts': {$zThis->value("starts with")|json_encode}, 'gt': {$zThis->value("greater than / after")|json_encode}, 'gte': {$zThis->value("at least / on or after")|json_encode},
+    'lt': {$zThis->value("less than / before")|json_encode}, 'lte': {$zThis->value("at most / on or before")|json_encode},
+    'empty': {$zThis->value("is empty")|json_encode}, 'notempty': {$zThis->value("is not empty")|json_encode}
 };
 </script>
 {/if}

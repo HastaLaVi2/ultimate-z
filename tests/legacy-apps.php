@@ -3,6 +3,8 @@ require dirname(__DIR__) . '/_classes/zAppManifest.php';
 $root=sys_get_temp_dir().'/uz-legacy-test-'.bin2hex(random_bytes(5));
 mkdir($root.'/_setup/migrations',0755,true);mkdir($root.'/_apps');mkdir($root.'/_builds/old-widget',0755,true);
 copy(dirname(__DIR__).'/_setup/migrations/0.4.9.php',$root.'/_setup/migrations/0.4.9.php');
+foreach(array('register-app-pages.php','app-pages.php') as $file){copy(dirname(__DIR__).'/_setup/'.$file,$root.'/_setup/'.$file);}
+foreach(array('notifications','translations') as $app){mkdir($root.'/_apps/'.$app);copy(dirname(__DIR__).'/_apps/'.$app.'/schema.php',$root.'/_apps/'.$app.'/schema.php');}
 file_put_contents($root.'/_builds/old-widget/_build.php','<?php file_put_contents(__DIR__."/EXECUTED","bad"); class OldWidget { public function __construct() { $this->nameStarter = "Old Widget"; $this->active = false; $this->createdPages = array(900); } }');
 $db=new class {public $sql=array();public function trim($v){return addslashes($v);}public function select($sql){if(strpos($sql,'id_page=900')!==false){return array(array('id_page'=>900,'url'=>'/_admin/old-widget','area'=>'back'));}return array();}public function execute($sql){$this->sql[]=$sql;return true;}};
 try {

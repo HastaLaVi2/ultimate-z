@@ -1,0 +1,35 @@
+{
+  "id": "notifications",
+  "name": "Notifications",
+  "icon": "fas fa-bell",
+  "version": "0.4.9",
+  "entry": "/_admin/notifications",
+  "pages": [
+    42
+  ],
+  "ranks": [
+    1,
+    2
+  ],
+  "order": 130,
+  "required": false,
+  "children": [],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [
+      "assets/notifications.css"
+    ],
+    "js": [
+      "assets/notifications.js"
+    ]
+  },
+  "routes": [
+    {
+      "id": 42,
+      "url": "/_admin/notifications",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    }
+  ]
+}

@@ -112,7 +112,7 @@ include "_config/zDB.php";
 
 spl_autoload_register(function ($class_name) {
     // autoload the classes under "_classes" folder
-    $appClasses = array('zDBAdmin'=>'developer', 'zAppEditorGuard'=>'code-editor', 'zFavicon'=>'design');
+    $appClasses = array('zDBAdmin'=>'developer', 'zAppEditorGuard'=>'code-editor', 'zFavicon'=>'design', 'zNotifications'=>'notifications', 'zTranslationOverrides'=>'translations');
     if (isset($appClasses[$class_name])) {
         require_once __DIR__ . '/_apps/' . $appClasses[$class_name] . '/classes/' . $class_name . '.php';
         return;
@@ -580,6 +580,7 @@ if (isset($_SERVER["REQUEST_URI"])) {
     }
 
     // DEVELOP THIS "Z"
+    $lang = (new zTranslationOverrides(zDB::get()->conn))->merge($langcode, $lang);
     $zThis = new zThis($lang);
 
     // zArea
@@ -611,6 +612,11 @@ if (isset($_SERVER["REQUEST_URI"])) {
     $zSmarty->assign("zRoot", __DIR__);
     $zSmarty->assign("zAppAssets", $zApps->assets($zAdmin));
     $zSmarty->assign("zApps", $zApps);
+    $notificationsApp = $zApps->get('notifications');
+    $notificationsEnabled = $zAdmin && isset($zUser) && $notificationsApp && $notificationsApp['enabled'] && $zApps->available($notificationsApp, $zUser, $z);
+    if ($notificationsEnabled && empty($_SESSION['zNotificationsToken'])) { $_SESSION['zNotificationsToken'] = bin2hex(random_bytes(32)); }
+    $zSmarty->assign('zNotificationsEnabled', $notificationsEnabled);
+    $zSmarty->assign('zNotificationsToken', $notificationsEnabled ? $_SESSION['zNotificationsToken'] : '');
     $zSmarty->assign("zAppMenu", isset($zUser) ? $zApps->menu($zUser, $z) : array());
     $zSmarty->assign("z", $z);
     $zSmarty->assign("zThis", $zThis);

@@ -32,6 +32,9 @@ try {
  if($result['from']!=='0.4.8'||$result['to']!=='0.4.9'){throw new Exception('Wrong upgrade versions');}
  if(!is_file($root.'/_apps/users/admin/_template.tpl')||is_file($root.'/_admin/users/_template.tpl')||is_file($root.'/_apps/builds/app.json')){throw new Exception('App-owned file transition failed');}
  if(file_get_contents($root.'/_templates/default/_template.tpl')!=='custom theme to preserve'||!is_file($root.'/_apps/existing-custom/app.json')||!is_file($root.'/_media/uploaded-test.txt')||file_get_contents($root.'/_config/z.php')!=='<?php // configuration to preserve'){throw new Exception('Site files were not preserved');}
+ if(!is_file($root.'/_apps/notifications/classes/zNotifications.php') || !is_file($root.'/_apps/translations/classes/zTranslationOverrides.php') || !is_file($root.'/_scripts/tr_virtual-pos/autoload.php') || is_file($root.'/_scripts/virtual-pos/info.php')){throw new Exception('New applications or renamed Turkish POS package missing');}
+ foreach(array('zNotifications','zTranslationOverrides') as $table){if(!$conn->query("SHOW TABLES LIKE '$table'")->num_rows){throw new Exception('New application table missing: '.$table);}}
+ if($conn->query("SELECT id_page FROM zPages WHERE id_page IN (42,43) AND subpage=0")->num_rows!==2){throw new Exception('New application routes missing');}
  if($conn->query("SELECT app_id FROM zApps WHERE app_id='builds'")->num_rows){throw new Exception('Grouped Builds app remained');}
  echo "0.4.8 updater installs 0.4.9 app layout and database migration; theme, configuration, media and custom applications preserved\n";
  echo "Fixture uses a temporary signing key; the production release key is unchanged\n";

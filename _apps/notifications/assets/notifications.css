@@ -1,0 +1,12 @@
+.z-notification-bell { display:inline-flex; align-items:center; gap:5px; padding:8px; margin-right:16px; font-size:20px; }
+[data-z-unread] { display:inline-block; min-width:18px; padding:2px 4px; border-radius:20px; background:var(--color5); color:white; font-size:11px; text-align:center; }
+[data-z-unread][hidden] { display:none; }
+.z-notification-list { display:grid; gap:12px; margin-top:20px; }
+.z-notification { background:white; border-radius:var(--radiusMiddle); padding:20px; border-left:4px solid var(--color6); }
+.z-notification.is-unread { border-left-color:var(--color5); }
+.z-notification[data-level=error] { border-left-color:#f3616d; }
+.z-notification[data-level=warning] { border-left-color:#d49b26; }
+.z-notification p { white-space:pre-wrap; overflow-wrap:anywhere; margin:10px 0; }
+.z-notification-meta, .z-notification-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.z-notification-meta { color:var(--color6); font-size:var(--zFontSm); }
+.z-notification-actions .zButton { padding:7px 12px; margin:0; }

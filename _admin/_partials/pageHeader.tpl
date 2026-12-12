@@ -30,6 +30,9 @@
             </div>
         </div>
     </a>
+    {if !empty($zNotificationsEnabled)}
+    <a href="{$zContent->srcFull['_main']}_admin/notifications/" class="z-notification-bell" aria-label="{zThis z='Notifications'}"><i class="fas fa-bell" aria-hidden="true"></i><span data-z-unread hidden>0</span></a>
+    {/if}
     <div id="zUser" class="inLine colTop pointThis zTog-userMenu index-10">
         <div class="inLine colTop rightText padR-15">
             <h5 class="top-0 bottom-0">{$zUser->nameSurname}</h5>

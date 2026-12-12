@@ -1,0 +1,30 @@
+{
+  "id": "translations",
+  "name": "Translations",
+  "icon": "fas fa-language",
+  "version": "0.4.9",
+  "entry": "/_admin/translations",
+  "pages": [
+    43
+  ],
+  "ranks": [
+    1
+  ],
+  "order": 140,
+  "required": false,
+  "children": [],
+  "type": "application",
+  "menu": true,
+  "assets": {
+    "css": [],
+    "js": []
+  },
+  "routes": [
+    {
+      "id": 43,
+      "url": "/_admin/translations",
+      "template": "admin/_template.tpl",
+      "starter": "starters/_starter.php"
+    }
+  ]
+}

@@ -315,6 +315,8 @@ $pages = array(
 
 $pages += require __DIR__ . '/app-pages.php';
 
+foreach (array('notifications','translations') as $app) { $tables += require dirname(__DIR__).'/_apps/'.$app.'/schema.php'; }
+
 $sql = array();
 
 foreach ($tables as $name => $columns) {

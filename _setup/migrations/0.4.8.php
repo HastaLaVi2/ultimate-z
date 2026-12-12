@@ -16,15 +16,6 @@ return function ($db) {
     } elseif (count($existing) !== 1 || (int) $existing[0]['id_page'] !== 36 || $existing[0]['url'] !== '/_admin/apps') {
         throw new RuntimeException('App Store page conflicts with an existing page (36 / /_admin/apps).');
     }
-    foreach (require dirname(__DIR__) . '/app-pages.php' as $id => $page) {
-        $url = $db->trim($page[0]);
-        $existing = $db->select("SELECT id_page, url FROM zPages WHERE id_page = $id OR url = '$url'");
-        if (!$existing) {
-            $db->execute("INSERT INTO zPages (id_page, url, area, id_template, subpage, status, sort, is_product, is_all, all_options) VALUES ($id, '$url', 'back', 0, 10, 1, 0, 0, 0, 'null')");
-            $en = $db->trim($page[3]); $tr = $db->trim($page[4]);
-            $db->execute("INSERT INTO zPages_tr (id_page, id_lang, value, meta) SELECT $id, id_lang, IF(iso_code = 'tr', '$tr', '$en'), '' FROM zLanguages");
-        } elseif (count($existing) !== 1 || (int) $existing[0]['id_page'] !== $id || $existing[0]['url'] !== $page[0]) {
-            throw new RuntimeException('Preferences page conflicts with existing page: ' . $id);
-        }
-    }
+    $register = require dirname(__DIR__) . '/register-app-pages.php';
+    $register($db);
 };

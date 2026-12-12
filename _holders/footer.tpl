@@ -36,14 +36,21 @@
     <!-- toastify -->
     <script src="{$zContent->srcFull["scripts"]}/toastify/toastify.js"></script>
 
+    {if !empty($zNotificationsEnabled)}
+    <script>
+        window.zNotificationConfig = { url: '{$zContent->srcFull['_main']}_admin/notifications/', token: '{$zNotificationsToken}' };
+        if (window.zNotifications) { zNotifications.install(); }
+    </script>
+    {/if}
+
     <!-- simple-datatables -->
     <script>
-    var entriesPerPage = "{zThis z="entries per page"}";
-    var searchOn = "{zThis z="Search..."}";
-    var searchTable = "{zThis z="Search..."}";
-    var showingOf = "{zThis z="Showing [start] to [end] of [rows] entries"}";
+    var entriesPerPage = {$zThis->value("entries per page")|json_encode};
+    var searchOn = {$zThis->value("Search...")|json_encode};
+    var searchTable = {$zThis->value("Search...")|json_encode};
+    var showingOf = {$zThis->value("Showing [start] to [end] of [rows] entries")|json_encode};
     showingOf = showingOf.replaceAll("[", "{literal}{{/literal}").replaceAll("]", "{literal}}{/literal}");
-    var noRowFound = "{zThis z="No entries found"}";
+    var noRowFound = {$zThis->value("No entries found")|json_encode};
     $("input[type=checkbox]").change(function() {
         var clas = $(this).attr("class");
         var clas = clas ? clas.split(" ")[1] : null;

@@ -3,6 +3,13 @@
 if (count(get_included_files()) == 1) { exit; }
 return function ($db) {
     $root=dirname(__DIR__,2);
+    $register = require dirname(__DIR__) . '/register-app-pages.php'; $register($db);
+    foreach (array('notifications','translations') as $app) {
+        foreach (require $root.'/_apps/'.$app.'/schema.php' as $table=>$columns) {
+            $db->execute('CREATE TABLE IF NOT EXISTS `'.$table.'` ('.$columns.') ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci');
+        }
+        $db->execute("INSERT IGNORE INTO zApps (app_id,enabled) VALUES ('$app',1)");
+    }
     foreach(glob($root . '/_builds/*/_build.php') as $entry) {
         $folder=dirname($entry);$old=basename($folder);
         $id='legacy-' . substr(trim(preg_replace('/[^a-z0-9-]+/','-',strtolower($old)),'-'),0,42) . '-' . substr(hash('sha256',$old),0,8);

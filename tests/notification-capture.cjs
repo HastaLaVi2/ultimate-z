@@ -1,0 +1,11 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const requests=[];let shown=0;
+function Toastify(){return {showToast(){shown++;return this;}};}Toastify.lib={version:'test'};
+const window={Toastify,zNotificationConfig:{url:'/notifications/',token:'csrf'},crypto:{randomUUID:()=> 'event-id-test'}};
+const context={window,document:{querySelectorAll:()=>[]},location:{pathname:'/_admin/pages/'},URLSearchParams,fetch:(url,options={})=>{requests.push({url,options});return Promise.resolve({ok:true,json:()=>Promise.resolve({ok:true,unread:1})});}};
+vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../_apps/notifications/assets/notifications.js'),'utf8'),context);
+const toast=window.Toastify({text:'Saved',notificationType:'success'});toast.showToast();toast.showToast();
+window.Toastify({text:'Temporary',notification:false}).showToast();window.Toastify({text:'Oops',backgroundColor:'#f3616d'}).showToast();
+const posts=requests.filter(r=>r.options.method==='POST');assert.equal(posts.length,2);assert.equal(posts[0].options.body.get('level'),'success');assert.equal(posts[0].options.body.get('source'),'/_admin/pages/');assert.equal(posts[0].options.body.get('token'),'csrf');assert.equal(posts[1].options.body.get('level'),'error');assert.equal(shown,4);assert.equal(window.Toastify.lib,Toastify.lib);
+window.zNotifications.install();assert.equal(requests.length,3);
+console.log('Toast display, one capture per instance, opt-out, type, token, source and repeat-install checks passed');

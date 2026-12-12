@@ -370,6 +370,29 @@ rail has a Z monogram and square 48×48 icons. Preferences are separate site, re
 commerce, email and system/update pages. The initial loader covers the viewport; subsequent admin
 transitions fade in the space remaining beside the navigation.
 
+### Notifications and translation overrides
+
+**Notifications** is a separate application for administrators and editors. Existing admin Toastify
+messages are saved per recipient with their type, creation time, source path and read state. The bell
+shows unread counts; the history supports marking individual notifications or all of them as read.
+A retry uses the same event identifier to prevent duplicate records. Requests require a session token
+and cannot read or change another recipient's notifications.
+
+Use `zNotify('Saved', 'success')` for typed browser messages, or pass `notificationType` to Toastify.
+Transient messages can opt out with `notification: false`. Only toast text is captured; form contents,
+URL queries and fragments are excluded. Applications can record trusted business events directly with
+`(new zNotifications(zDB::get()->conn))->record($recipientId, $message, $level, $sourcePath, $eventId)`.
+Order/payment events, low stock, new membership, update results and mail delivery failures can use
+this API; these additional event producers are not enabled automatically.
+
+**Translations** is an administrator application. PHP files remain the source of default translations.
+Database values override them after language/theme loading, including on the frontend. The editor
+lists default/current values and distinguishes unchanged defaults, overrides and custom keys. It can
+restore one key or reset a language without affecting other languages or writing to the PHP files.
+Language routing metadata cannot be overridden. Literal defaults are indexed without executing theme
+PHP. New keys work with `{zThis z="your-key"}` in Smarty or `$zThis->value('your-key')` in PHP.
+Both applications own their controllers, templates, classes and assets in their `_apps/` folders.
+
 ### Shared table filters
 
 Every admin `zTable`, including media, SQL results and server-paged database rows, has the same
@@ -397,12 +420,14 @@ docker compose exec -T web php tests/updater-cache.php
 docker compose exec -T web php tests/app-catalog.php
 docker compose exec -T web php tests/table-filters.php
 node tests/table-filters.cjs
+node tests/notification-capture.cjs
 ```
 
 The installer integration check requires credentials permitted to create/drop a disposable database:
 
 ```sh
 docker compose exec -T -e UZ_TEST_HOST=db -e UZ_TEST_USER=root -e UZ_TEST_PASSWORD=root web php tests/app-installation.php
+docker compose exec -T -e UZ_TEST_HOST=db -e UZ_TEST_USER=root -e UZ_TEST_PASSWORD=root web php tests/application-data.php
 ```
 
 It creates a random test database and removes it afterwards. Test and example folders are excluded
