@@ -107,6 +107,13 @@ function updatePage(page_url) {
         stringHTMLParse(doc, "zBottom");
         stringHTMLParse(doc, "zPages");
         stringHTMLParse(doc, "zContent", response);
+        // the parts of the theme around the content (hero, footer) change with the page and the language too
+        stringHTMLParse(doc, "zBefore");
+        stringHTMLParse(doc, "zAfter");
+        stringHTMLParse(doc, "zFooter");
+        if (doc.documentElement.lang) {
+            document.documentElement.lang = doc.documentElement.lang;
+        }
 
         // update current URL
         window.currentURL = document.location.href.replace(document.location.hash, "").replace("#", "");

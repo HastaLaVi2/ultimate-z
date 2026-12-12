@@ -1144,7 +1144,7 @@ class zPageTools {
             }));
         }
 
-        if (strpos($get["sort"], ";") !== false) {
+        if (isset($get["sort"]) && strpos((string) $get["sort"], ";") !== false) {
             $get["sort"] = explode(";", $get["sort"]);
         }
 

@@ -130,7 +130,7 @@
                     <input name="form_type" id="form_type" type="text" value="change-email" style="display:none">
                     <div class="bottom-20">
                         <input name="email_new" id="email_new" type="email" class="zInput padL-45" placeholder="{zThis z="Email"}" value="{$editUser->email}">
-                        <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                        <div class="zInputIcon">
                             <i class="far fa-envelope"></i>
                         </div>
                     </div>
@@ -146,13 +146,13 @@
                     <input name="form_type" id="form_type" type="text" value="change-name" style="display:none">
                     <div class="bottom-20">
                         <input name="name_new" id="name_new" type="text" class="zInput padL-45" placeholder="{zThis z="Name"}" value="{$editUser->name}">
-                        <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                        <div class="zInputIcon">
                             <i class="far fa-user"></i>
                         </div>
                     </div>
                     <div class="bottom-20">
                         <input name="surname_new" id="surname_new" type="text" class="zInput padL-45" placeholder="{zThis z="Surname"}" value="{$editUser->surname}">
-                        <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                        <div class="zInputIcon">
                             <i class="far fa-user"></i>
                         </div>
                     </div>
@@ -166,7 +166,7 @@
                     <input name="form_type" id="form_type" type="text" value="change-username" style="display:none">
                     <div class="bottom-20">
                         <input name="username_new" id="username_new" type="text" class="zInput padL-45" placeholder="{zThis z="Username"}" value="{$editUser->username}">
-                        <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                        <div class="zInputIcon">
                             <i class="far fa-user"></i>
                         </div>
                     </div>
@@ -209,13 +209,13 @@
                 <input name="form_type" id="form_type" type="text" value="change-password" style="display:none">
                 <div class="bottom-20">
                     <input name="password" id="password" type="password" class="zInput padL-45" placeholder="{zThis z="Old Password"}">
-                    <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                    <div class="zInputIcon">
                         <i class="fas fa-shield-alt"></i>
                     </div>
                 </div>
                 <div class="bottom-20">
                     <input name="password_new" id="password_new" type="password" class="zInput padL-45" placeholder="{zThis z="New Password"}">
-                    <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                    <div class="zInputIcon">
                         <i class="fas fa-shield-alt"></i>
                     </div>
                 </div>

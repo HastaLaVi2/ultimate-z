@@ -42,6 +42,7 @@ $tables = array(
         `e_commerce` varchar(255) NOT NULL,
         `e_commerce_settings` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`e_commerce_settings`)),
         `main_template` int(11) NOT NULL,
+        `members` varchar(20) NOT NULL DEFAULT '',
         `login_type` varchar(255) NOT NULL,
         PRIMARY KEY (`id_z`)",
     "zAddresses" => "
@@ -217,6 +218,7 @@ $tables = array(
         `id_template` int(11) NOT NULL AUTO_INCREMENT,
         `area` text NOT NULL,
         `blocks` int(11) NOT NULL,
+        `folder` varchar(40) NOT NULL DEFAULT '',
         PRIMARY KEY (`id_template`)",
     "zTemplates_tr" => "
         `id_template_tr` int(11) NOT NULL AUTO_INCREMENT,
@@ -335,22 +337,37 @@ $sql[] = "INSERT INTO `zRanks_tr` (`id_rank`, `id_lang`, `value`) VALUES
 (2, 1, 'Editor'), (2, 2, 'Editör'),
 (3, 1, 'Member'), (3, 2, 'Üye')";
 
-// holders shipped in _holders/1 … _holders/5
+// holders shipped in _holders/1 … _holders/6
 $sql[] = "INSERT INTO `zHolders` (`id_holder`, `partials`, `multiple`) VALUES
 (1, 'text', ''),
 (2, 'image', ''),
 (3, 'categorylist;option', ''),
 (4, 'input', ''),
-(5, 'images;option', '')";
+(5, 'images;option', ''),
+(6, 'input', '')";
 $sql[] = "INSERT INTO `zHolders_tr` (`id_holder`, `id_lang`, `value`, `names`, `options`) VALUES
 (1, 1, 'Text', '', ''), (1, 2, 'Metin', '', ''),
 (2, 1, 'Image', '', ''), (2, 2, 'Görsel', '', ''),
 (3, 1, 'Category List', '', '[Dark;Light]'), (3, 2, 'Kategori Listesi', '', '[Koyu;Açık]'),
 (4, 1, 'Tag', '', ''), (4, 2, 'Etiket', '', ''),
-(5, 1, 'Slider', 'Images;Columns', '[Small;Big]'), (5, 2, 'Slayt', 'Görseller;Sütunlar', '[Küçük;Büyük]')";
+(5, 1, 'Slider', 'Images;Columns', '[Small;Big]'), (5, 2, 'Slayt', 'Görseller;Sütunlar', '[Küçük;Büyük]'),
+(6, 1, 'Contact Form', 'Title', ''), (6, 2, 'İletişim Formu', 'Başlık', '')";
 
-// template shipped in _templates/1
-$sql[] = "INSERT INTO `zTemplates` (`id_template`, `area`, `blocks`) VALUES (1, 'front', 1)";
+// order statuses. the code uses 1 (a new order) and 3 (paid by the bank: _starters/front/payment).
+// "available" 1: an order in this status leaves the product (or the reserved dates) free.
+$sql[] = "INSERT INTO `zStatuses` (`id_status`, `available`) VALUES (1, 1), (2, 1), (3, 0), (4, 0), (5, 0), (6, 0), (7, 1), (8, 1)";
+$sql[] = "INSERT INTO `zStatuses_tr` (`id_status`, `id_lang`, `value`) VALUES
+(1, 1, 'Pending'), (1, 2, 'Beklemede'),
+(2, 1, 'Awaiting payment'), (2, 2, 'Ödeme bekleniyor'),
+(3, 1, 'Paid'), (3, 2, 'Ödendi'),
+(4, 1, 'Preparing'), (4, 2, 'Hazırlanıyor'),
+(5, 1, 'Shipped'), (5, 2, 'Kargoya verildi'),
+(6, 1, 'Completed'), (6, 2, 'Tamamlandı'),
+(7, 1, 'Cancelled'), (7, 2, 'İptal edildi'),
+(8, 1, 'Refunded'), (8, 2, 'İade edildi')";
+
+// template shipped in _templates/default (the account pages use _templates/system)
+$sql[] = "INSERT INTO `zTemplates` (`id_template`, `area`, `blocks`, `folder`) VALUES (1, 'front', 1, 'default')";
 $sql[] = "INSERT INTO `zTemplates_tr` (`id_template`, `id_lang`, `value`) VALUES (1, 1, 'Main'), (1, 2, 'Ana')";
 
 $sql[] = "INSERT INTO `zCurrencies` (`id_currency`, `name`, `icon`, `fontawesome`) VALUES

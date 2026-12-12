@@ -28,34 +28,38 @@ class zOrderTools {
         $query = "";
 
         if (!empty($data)) {
-            # get zOrder id from form.
-            $id_order = $data["id_order"];
+            // every value is cast or escaped before it reaches a query (SQL injection)
+            $first = function ($value) { return is_array($value) ? reset($value) : $value; };
+            $text = function ($key) use ($data, $db) {
+                return isset($data[$key]) && !is_array($data[$key]) && $data[$key] !== "" ? $db->trim((string) $data[$key]) : null;
+            };
 
-            # get zPage id from form.
-            $id_page = $data["id_page"];
+            $id_order = isset($data["id_order"]) ? (int) $data["id_order"] : 0;
+            $id_page = isset($data["id_page"]) ? (int) $data["id_page"] : 0;
+            $id_user = isset($data["id_user"]) ? (int) $data["id_user"] : 0;
+            $id_address = isset($data["id_address"]) ? (int) $first($data["id_address"]) : 0;
+            $id_payment_method = isset($data["id_payment_method"]) ? (int) $first($data["id_payment_method"]) : 0;
+            $id_status = !empty($data["id_status"]) ? (int) $data["id_status"] : 1;
 
-            # get zUser id from form.
-            $id_user = $data["id_user"];
-            $id_address = $data["id_address"][0];
-            $id_payment_method = $data["id_payment_method"][0];
-            $id_status = $data["id_status"] ? $data["id_status"] : 1;
+            $features = array();
+            foreach (isset($data["features"]) && is_array($data["features"]) ? $data["features"] : array() as $id_feature => $value) {
+                $features[(int) $id_feature] = $db->trim(is_array($value) ? implode(";", $value) : (string) $value);
+            }
 
-            $features = $data["features"];
+            $dates = isset($data["dates"]) ? $data["dates"] : null;
+            $dates_for = is_array($dates) ? $db->trim(implode(";", $dates)) : ($dates !== null ? $db->trim((string) $dates) : "");
+            $dates = $dates !== null ? $dates_for : null;
+            $payment_date = $text("payment_date");
 
-            $dates = $data["dates"];
-            $dates_for = isset($dates) && is_array($dates) ? implode(";", $dates) : array();
-            $payment_date = $data["payment_date"];
-
-            $price1 = $data["price1"];
-            $price2 = $data["price2"];
-            $currency = $data["currency"];
+            $price1 = isset($data["price1"]) && is_numeric($data["price1"]) ? (float) $data["price1"] : null;
+            $price2 = isset($data["price2"]) && is_numeric($data["price2"]) ? (float) $data["price2"] : null;
+            $currency = (string) $text("currency");
 
             $key = $zTools->generateRandomString(8);
 
             $query = "";
             if ($id_order) {
-                $order_date = $data["order_date"];
-                $order_date = date("Y-m-d H:i:s", strtotime($order_date));
+                $order_date = isset($data["order_date"]) && $data["order_date"] !== "" ? date("Y-m-d H:i:s", strtotime((string) $data["order_date"])) : null;
 
                 $query .= "UPDATE `zOrders` SET " .
                     (isset($payment_date) ? "`payment_date` = '$payment_date'," : "") .
@@ -82,10 +86,10 @@ class zOrderTools {
                 $id_order = $check_id[0]["id_order"] + 1;
                 $query .= "INSERT INTO `zOrders` "
                     . "(`id_order`, `id_page`, `id_user`, `id_address`, `id_payment_method`, `id_status`, `payment_date`, `order_date`, `price1`, `price2`, `currency`, `dates`, `reference_key`) "
-                    . "VALUES ('$id_order', '$id_page', '$id_user', '$id_address', '$id_payment_method', '$id_status', '', CURRENT_TIMESTAMP, '$price1', '$price2', '$currency', '$dates_for', '$key');";
+                    . "VALUES ('$id_order', '$id_page', '$id_user', '$id_address', '$id_payment_method', '$id_status', '', CURRENT_TIMESTAMP, '" . (float) $price1 . "', '" . (float) $price2 . "', '$currency', '$dates_for', '$key');";
                 
-                foreach ($features as $id_feature => $data) {
-                    $query .= "INSERT INTO `zOrdersFeatures` (`id_order`, `id_feature`, `data`) VALUES ('$id_order', '$id_feature', '$data');";
+                foreach ($features as $id_feature => $value) {
+                    $query .= "INSERT INTO `zOrdersFeatures` (`id_order`, `id_feature`, `data`) VALUES ('$id_order', '$id_feature', '$value');";
                 }
             }
             
@@ -324,7 +328,8 @@ class zOrderTools {
                 }
             }
             if (isset($currency)) {
-                $currency = $zTools->zToolsGetCurrencyByName($currency)->icon;
+                $currencyObject = $zTools->zToolsGetCurrencyByName($currency);
+                $currency = $currencyObject ? $currencyObject->icon : $currency;
                 array_push($result, $currency . " " . number_format($number, $cur_dec, $cur_dep, $cur_sep));
             }
             $date = date("Y-m-d", strtotime(($specDate ? $specDate . " " : "")."-".$i." days"));

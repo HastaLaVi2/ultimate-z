@@ -55,7 +55,7 @@
                         <div class="bottom-10">
                             <input name="category_name[{$l->id}]" id="category_name_{$l->id}" type="text"
                                    class="page-title padL-45" placeholder="{zThis z="Title"}">
-                            <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                            <div class="zInputIcon">
                                 <i class="fas fa-file-alt"></i>
                             </div>
                         </div>

@@ -29,6 +29,27 @@ class zPageStarter extends zPage {
             header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403"); exit;
         }
 
+        // the form is the one of the edit page: give it an empty page per language,
+        // with the site theme as its template, so every field starts empty instead of showing errors
+        $z = $zSmarty->tpl_vars["z"]->value;
+        $editPage = array();
+        foreach ((new zTools())->zToolsGetAllLangs() as $l) {
+            $blank = new zPage(0, $l->id);
+            $blank->id = "";
+            $blank->name = "";
+            $blank->meta = "";
+            $blank->url = "";
+            $blank->status = 1;
+            $blank->is_product = 0;
+            $blank->is_all = 0;
+            $blank->isSubpage = false;
+            $blank->all_options = null;
+            $blank->id_template = $z->main_template;
+            $blank->template = new zTemplate($z->main_template, $l->id);
+            $editPage[$l->id] = $blank;
+        }
+        $zSmarty->assign("editPage", $editPage);
+
         if (!empty($data)) {
             $result = array();
             

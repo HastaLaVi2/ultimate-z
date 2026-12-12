@@ -26,5 +26,34 @@ class zPageStarter extends zPage {
         if ($zUser->id_rank !== "1" && $zUser->id_rank !== "2") {
             header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403"); exit;
         }
+
+        // make a template the theme of the site
+        if (!empty($data) && isset($data["siteTheme"])) {
+            $zThis = $zSmarty->tpl_vars["zThis"]->value;
+            if ($zUser->id_rank !== "1") {
+                die(json_encode(array("type" => "error", "message" => $zThis->value("You do not have permission for this."))));
+            }
+            $done = zTemplate::makeSiteTheme((int) $data["siteTheme"]);
+            if ($done === true) {
+                zStyle::rebuild();
+            }
+            die(json_encode($done === true
+                ? array("type" => "success", "message" => $zThis->value("Change has been made."))
+                : array("type" => "error", "message" => $zThis->value($done))));
+        }
+
+        // give a template a folder name (administrators only: it moves files)
+        if (!empty($data) && isset($data["renameTemplate"])) {
+            $zThis = $zSmarty->tpl_vars["zThis"]->value;
+            if ($zUser->id_rank !== "1") {
+                die(json_encode(array("type" => "error", "message" => $zThis->value("You do not have permission for this."))));
+            }
+            $renamed = zTemplate::rename((int) $data["renameTemplate"], isset($data["folder"]) ? $data["folder"] : "");
+            if ($renamed === true) {
+                zStyle::rebuild();
+                die(json_encode(array("type" => "success", "message" => $zThis->value("Change has been made."))));
+            }
+            die(json_encode(array("type" => "error", "message" => $zThis->value($renamed))));
+        }
     }
 }

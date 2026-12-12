@@ -13,12 +13,16 @@
  *
  *}
 
-<div class="pad-40">
-    {if $_1|substr:-3 == "mp4"}
-    <video class="widthAll rad-20 hideRest" preload="auto" muted="" autoplay="" loop="" playsinline="" oncanplay="this.play()">
-        <source src="{$zContent->srcFull["media"]}/uploads/{$zPage->id}/{$_1}" type="video/mp4"/>
-    </video>
+{* Image: one picture or an mp4 video *}
+{assign var="zhFile" value=(is_array($_1)) ? $_1[0] : $_1}
+{if $zhFile}
+<section class="zh zh-media">
+    {if $zhFile|regex_replace:"/^.*\\./":"" == "mp4"}
+        <video preload="auto" muted autoplay loop playsinline>
+            <source src="{$zContent->srcFull["media"]}/uploads/{$zPage->id}/{$zhFile|escape:"url"}" type="video/mp4">
+        </video>
     {else}
-    <img src="{$zContent->srcFull["images"]}/uploads/{$zPage->id}/{$_1}" class="widthAll rad-20">
+        <img src="{$zContent->srcFull["media"]}/uploads/{$zPage->id}/{$zhFile|escape:"url"}" alt="" loading="lazy">
     {/if}
-</div>
+</section>
+{/if}

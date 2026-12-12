@@ -395,6 +395,7 @@ input.zInput { margin: 0 0 14px; }
 .tables { font-weight: 400; font-size: 13px; margin-top: 6px; }
 .hint { font-size: 13px; margin: -8px 0 14px; }
 .zButton { margin-top: 6px; }
+.row .zButton { margin-top: 0; }
 .wide { width: 100%; }
 .box { background: var(--color7, #f2f7ff); padding: 12px 14px; border-radius: var(--radiusMiddle, 10px); margin-bottom: 16px; }
 .box code, pre { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }

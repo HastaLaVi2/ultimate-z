@@ -13,11 +13,23 @@
  *
  *}
 
-{assign var=allPages value=$zPageTools->zPageGetByCategory($_1, $zContent->language->id)}
-<div class="pad-40">
-    <ul class="cleanList zList bottom-20 zFont-xs grayBack1 rad-20 pad-20">
-        {foreach from=$allPages item=page}
-            <li><a href="{$zContent->srcFull["main"]}{$page->url|ltrim:"/"}">{$page->name}</a></li>
-        {/foreach}
-    </ul>
-</div>
+{*
+    Category List: the pages of a category as colorful tiles.
+    option 1 (Dark) / 2 (Light) chooses the style of the tiles.
+*}
+{if is_object($_1)}
+    {assign var="zhPages" value=$_1->zCategoryGetPages($zContent->language->id)}
+{else}
+    {assign var="zhPages" value=$zPageTools->zPageGetByCategory($_1, $zContent->language->id)}
+{/if}
+{if $zhPages}
+<section class="zh zh-tiles{if $_2 == "2"} zh-light{/if}">
+    {foreach from=$zhPages item=page name=tiles}
+        {assign var="zhCover" value=$page->zPageGetCoverImage($zContent->language->id)}
+        <a class="zh-tile zt-tone-{$smarty.foreach.tiles.index % 5}{if $smarty.foreach.tiles.first} zh-tile-big{/if}" href="{$zContent->srcFull["main"]}{$page->url|regex_replace:"/^\\//":""}">
+            {if $zhCover}<img src="{$zContent->srcFull["media"]}/{$zhCover}" alt="" loading="lazy">{/if}
+            <span class="zh-tile-name">{$page->name|escape|regex_replace:"/^(\\S+)/u":"<b>$1</b>"}</span>
+        </a>
+    {/foreach}
+</section>
+{/if}

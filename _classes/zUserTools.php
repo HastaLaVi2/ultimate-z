@@ -637,17 +637,22 @@ class zUserTools {
 
         if (!empty($data)) {
             # getting the data first
-            $id_address = $data["id_address"];
-            $id_user = $data["id_user"];
-            $name = $data["name"];
-            $phone = $data["phone"];
-            $address_line_1 = $data["address_line_1"];
-            $address_line_2 = $data["address_line_2"];
-            $country = $data["country"];
-            $city = $data["city"];
-            $zip_code = $data["zip_code"];
+            // every value comes from a form: escape it (SQL injection)
+            $field = function ($key) use ($data, $db) {
+                return isset($data[$key]) && !is_array($data[$key]) ? $db->trim(trim((string) $data[$key])) : "";
+            };
+            $id_address = $field("id_address");
+            $id_user = (int) $field("id_user");
+            $name = $field("name");
+            $phone = $field("phone");
+            $address_line_1 = $field("address_line_1");
+            $address_line_2 = $field("address_line_2");
+            $country = $field("country");
+            $city = $field("city");
+            $zip_code = $field("zip_code");
+            $query = "";
 
-            if ((!$id_user) || (!$name) || (!$phone) || (!$address_line_1) || (!$address_line_2) || (!$country) || (!$zip_code) || (!$zip_code)) {
+            if ((!$id_user) || (!$name) || (!$phone) || (!$address_line_1) || (!$country) || (!$city) || (!$zip_code)) {
                 throw new Exception($zThis["The information is missing."]);
             }
 
@@ -657,10 +662,10 @@ class zUserTools {
                     `phone` = '$phone',
                     `address_line_1` = '$address_line_1',
                     `address_line_2` = '$address_line_2',
-                    `country` = '$country'
-                    `city` = '$city'
+                    `country` = '$country',
+                    `city` = '$city',
                     `zip_code` = '$zip_code'
-                    WHERE id_address = $id_address;";
+                    WHERE id_address = '" . (int) $id_address . "' AND id_user = '$id_user';";
             } else {
                 $check_ids = $db->select("SELECT * FROM `zAddresses` ORDER BY id_address");
                 $id_address = 0;

@@ -29,7 +29,7 @@ class zPageStarter extends zPage {
             header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403"); exit;
         }
 
-        $version = "0.4.6";
+        $version = "0.4.7";
 
         // for the template: version and e-mail settings (never the password)
         $mailSettings = zMailer::settings();
@@ -119,6 +119,18 @@ class zPageStarter extends zPage {
 
                 $result["type"] = "success";
                 $result["message"] = $zThis->value("Caches have been cleared.");
+            }
+
+            // membership on the site (log in, sign up, account)
+            if (isset($data["membership"])) {
+                $members = isset($data["members"]) && $data["members"] == "enabled" ? "enabled" : "";
+                if (zDB::get()->execute("UPDATE z SET members = '$members' WHERE id_z = '1'")) {
+                    $result["type"] = "success";
+                    $result["message"] = $zThis->value("Change has been made.");
+                } else {
+                    $result["type"] = "error";
+                    $result["message"] = $zThis->value("Change has failed.");
+                }
             }
 
             if (isset($data["e_commerce"])) {

@@ -121,9 +121,14 @@
 {if $zAdmin}<script>
         window.zAdmin = true
 </script>{/if}
-<script defer src="{$zContent->srcFull.scripts}/spa_v1.js?v=2"></script>
+<script defer src="{$zContent->srcFull.scripts}/spa_v1.js?v=3"></script>
 
 {if $zAdmin}
+    <!-- calentim: date and date range pickers (orders, product dates); needs jquery and moment, loaded before the page scripts -->
+    <link rel="stylesheet" href="{$zContent->srcFull.scripts}/calentim/calentim.min.css" />
+    <script src="{$zContent->srcFull.scripts}/calentim/moment.min.js"></script>
+    <script src="{$zContent->srcFull.scripts}/calentim/calentim.min.js"></script>
+
     <!-- dragula -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.3/dragula.min.css" />
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.3/dragula.min.js"></script>

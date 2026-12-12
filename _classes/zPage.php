@@ -147,9 +147,9 @@ class zPage {
             }
         } else {
             if ($this->id < 1000 && isset($z)) {
-                $finalDir .= "_templates/" . $z->main_template . $this->url . "/";
+                $finalDir .= zTemplate::dir($z->main_template) . ltrim($this->url, "/") . "/";
             } else {
-                $finalDir .= "_templates/" . $this->id_template . "/";
+                $finalDir .= zTemplate::dir($this->id_template);
             }
         }
 
@@ -247,6 +247,32 @@ class zPage {
         what does it do   : get the view count for the current zPage.
         returns           : INTEGER
     */
+    /*
+        the first image placed on the page with an "image" or "images" holder:
+        "uploads/<page id>/<file>" (add $zContent->srcFull["media"] before it), or "" when there is none.
+        product lists use it as the picture of the product.
+    */
+    public function zPageGetCoverImage($id_lang = NULL) {
+        $rows = zDB::get()->select("SELECT DISTINCT id_block FROM zPagesHolders WHERE id_page = '" . (int) $this->id . "' ORDER BY id_block");
+        foreach (is_array($rows) ? $rows : array() as $row) {
+            foreach ($this->zPageGetHolders($id_lang, $row["id_block"]) as $holder) {
+                foreach ($holder->partials as $partial) {
+                    if (!isset($partial["type"], $partial["content"]) || !in_array($partial["type"], array("image", "images"), true)) {
+                        continue;
+                    }
+                    $files = is_array($partial["content"]) ? $partial["content"] : array($partial["content"]);
+                    foreach ($files as $file) {
+                        $file = trim((string) $file);
+                        if ($file !== "" && preg_match('/\.(jpe?g|png|webp|gif|avif)$/i', $file)) {
+                            return "uploads/" . (int) $this->id . "/" . $file;
+                        }
+                    }
+                }
+            }
+        }
+        return "";
+    }
+
     public function zPageGetViews() {
         $db = zDB::get();
 

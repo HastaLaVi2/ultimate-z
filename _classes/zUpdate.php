@@ -21,7 +21,7 @@
       2. downloads ultimate-z-<version>.zip and its signature (.sig),
       3. checks the signature with the public key below: a package that was not signed
          with the project's private key is never installed,
-      4. copies the core files over the old ones. the theme (_templates/<id>, _holders/<id>),
+      4. copies the core files over the old ones. the theme (every folder in _templates and _holders),
          uploads, _config/z.php, _config/mail.php and .htaccess are never touched,
       5. keeps every replaced file in _config/update/backup-<old version>-<time>/ and puts
          them back if a step fails,
@@ -236,8 +236,8 @@ class zUpdate {
             '#^docker#',
             '#(^|/)cache/#',
             '#^_config/(?!(_en|_tr|zDB|z\.sample|editor\.sample|index)\.php$)#',
-            '#^_templates/[0-9]+/#',                  // themes
-            '#^_holders/[0-9]+/#',
+            '#^_templates/(?!(_main\.tpl|index\.php)$|error/)#',    // themes: every template folder (default, system, numbered …)
+            '#^_holders/(?!(head|footer|favicon|validate)\.tpl$|index\.php$)#',  // holder folders
             '#^_builds/(?!index\.php$)#',             // add-ons
             '#^_scripts/ultimate-z/build/#',
             '#^_media/(?!([A-Za-z_]+\.php|error/|user/))#',

@@ -63,6 +63,7 @@ class z {
 
     # main template of the website?
     public $main_template;
+    public $members;
 
     # login type for the whole ultimate Z.
     public $login_type;
@@ -88,6 +89,9 @@ class z {
             $this->creation = $query[0]["create_date"];
             $this->main_template = $query[0]["main_template"];
             $this->login_type = $query[0]["login_type"];
+
+            # membership on the site: log in, sign up, account ("enabled" or "")
+            $this->members = isset($query[0]["members"]) ? $query[0]["members"] : $query[0]["e_commerce"];
 
             # eCommerce settings 
             $this->eCommerce = $query[0]["e_commerce"];

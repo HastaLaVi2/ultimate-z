@@ -39,14 +39,14 @@
                         <input name="token" type="text" class="zInput display-none" value="{$smarty.get.token}">
                         <div>
                             <input name="password" id="password" type="password" class="zInput padL-45" placeholder="{zThis z="Password"}">
-                            <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                            <div class="zInputIcon">
                                 <i class="fas fa-shield-alt"></i>
                             </div>
                         </div>
                         <div class="help-box top-10 bottom-25 rad-small"></div>
                         <div>
                             <input name="confirm_password" id="confirm_password" type="password" class="zInput padL-45" placeholder="{zThis z="Confirm Password"}">
-                            <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                            <div class="zInputIcon">
                                 <i class="fas fa-shield-alt"></i>
                             </div>
                         </div>
@@ -65,7 +65,7 @@
                         <input name="langcode" id="langcode" type="text" class="zInput display-none" value="{$zContent->language->iso_code}">
                         <div>
                             <input name="email" id="email" type="email" class="zInput padL-45" placeholder="{zThis z="Email"}">
-                            <div class="floatingSpace font-25_6 padTB-13 padL-10 gray2">
+                            <div class="zInputIcon">
                                 <i class="fas fa-envelope"></i>
                             </div>
                         </div>

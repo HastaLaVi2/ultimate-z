@@ -29,7 +29,7 @@ class zPageStarter extends zPage {
             header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403"); exit;
         }
 
-        if ($_GET["id_user"]) {
+        if (!empty($_GET["id_user"])) {
             $editUser = new zUser($_GET);
             $zSmarty->assign("editUser", $editUser);
         }
