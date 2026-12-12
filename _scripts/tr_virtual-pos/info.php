@@ -14,6 +14,6 @@
  *
  */
 
-$script["name"] = "Sanal Pos";
+$script["name"] = "Türkiye Sanal POS";
 $script["version"] = "0.13.0";
 $script["license"] = "MIT License";

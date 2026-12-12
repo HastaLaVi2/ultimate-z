@@ -15,7 +15,7 @@ class zAppCatalog {
                 'id'=>'core-script-'.str_replace('.','-',$folder),
                 'name'=>$metadata['name'], 'version'=>$metadata['version'] ?? 'Bundled',
                 'license'=>$metadata['license'] ?? '', 'type'=>'library',
-                'platform'=>in_array($folder,array('smarty','phpmailer','virtual-pos'),true)?'PHP':'JS / CSS',
+                'platform'=>in_array($folder,array('smarty','phpmailer','tr_virtual-pos'),true)?'PHP':'JS / CSS',
                 'icon'=>'fas fa-code', 'enabled'=>true, 'required'=>true, 'core_library'=>true,
             );
         }

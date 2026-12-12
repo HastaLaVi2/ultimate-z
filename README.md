@@ -92,7 +92,7 @@ PHP:
 |---|---|---|
 | [Smarty](https://www.smarty.net/) | 5.9.1 | templates |
 | [PHPMailer](https://github.com/PHPMailer/PHPMailer) | 6.5.1 | e-mail (forgotten password, orders) |
-| [mews/pos](https://github.com/mewebstudio/pos) | 0.13.0 | virtual POS for Turkish banks (`_scripts/virtual-pos`, with its Symfony and PSR dependencies) |
+| [mews/pos](https://github.com/mewebstudio/pos) | 0.13.0 | virtual POS for Turkish banks (`_scripts/tr_virtual-pos`, with its Symfony and PSR dependencies) |
 
 JavaScript / CSS:
 

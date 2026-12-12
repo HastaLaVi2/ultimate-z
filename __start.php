@@ -462,9 +462,9 @@ if (isset($_SERVER["REQUEST_URI"])) {
 
     // load POS
     if ($z->eCommerce == "enabled") {
-        require "_scripts/virtual-pos/autoload.php";
-        require "_scripts/virtual-pos/zPosFunctions.php";
-        require "_scripts/virtual-pos/config.php";
+        require "_scripts/tr_virtual-pos/autoload.php";
+        require "_scripts/tr_virtual-pos/zPosFunctions.php";
+        require "_scripts/tr_virtual-pos/config.php";
     }
 
     /*
