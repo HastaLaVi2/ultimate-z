@@ -43,7 +43,7 @@ body.zTheme {
 }
 
 body.zTheme > #zContent { flex: 1 0 auto; }
-body.zTheme > #zTop { position: sticky; top: 0; z-index: 50; }
+body.zTheme > #zTop { position: sticky; top: 0; z-index: 50; pointer-events: none; } /* clicks pass around the floating bar */
 body.zTheme > #zBefore, body.zTheme > #zAfter, body.zTheme > #zFooter, body.zTheme > #zBottom { flex: none; }
 
 .zTheme a { color: var(--ztAccent); }
@@ -59,9 +59,11 @@ body.zTheme > #zBefore, body.zTheme > #zAfter, body.zTheme > #zFooter, body.zThe
 /* ---------- header ---------- */
 .zt-header {
     padding: 14px 0;
-    transition: background-color .2s;
+    pointer-events: none;
 }
-.zt-header.zt-scrolled { background: color-mix(in srgb, var(--ztBg) 85%, transparent); backdrop-filter: blur(10px); }
+.zt-header .zt-bar { pointer-events: auto; transition: box-shadow .2s; }
+/* while scrolling only the floating bar gets a deeper shadow: nothing is painted behind it */
+.zt-header.zt-scrolled .zt-bar { box-shadow: 0 18px 40px -18px rgba(37, 57, 111, .45); }
 .zt-bar {
     display: flex;
     align-items: center;

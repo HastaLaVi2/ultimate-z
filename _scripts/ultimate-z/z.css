@@ -1129,6 +1129,7 @@ ul.zActions > li:before, ul.zIcons > li:before, ul.zContacts > li:before {
 .zButton.secondary.danger:hover {
     color: white;
     background-color: var(--zButtonDangerColor);
+    border-color: var(--zButtonDangerColor);
     filter: none;
 }
 
