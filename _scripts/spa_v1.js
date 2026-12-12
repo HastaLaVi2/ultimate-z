@@ -97,7 +97,7 @@ function stringHTMLParse(doc, id, response) {
 
         // if we have new links on our new page, lets assign them the magicLinks!
         // so that the proccess repeats itself, and no links should be load on itself.
-        if (doc.getElementById("zContent").getElementsByTagName("A").length > 0) {
+        if (doc.getElementById("zContent") && doc.getElementById("zContent").getElementsByTagName("A").length > 0) {
             $("#zContent").find("a").off("click").click(magicLinks);
         }
     }
@@ -139,7 +139,11 @@ function syncAdminSidebar(doc) {
 
 // this function determines which tags should be loaded on a new page load.
 function updatePage(page_url) {
-    $("#zTop").load(page_url + " #zTop > *", function(response) {
+    var requestId = (window.zSpaRequestId || 0) + 1;
+    window.zSpaRequestId = requestId;
+    if (window.zSpaRequest) { window.zSpaRequest.abort(); }
+    window.zSpaRequest = $.ajax({ url:page_url, dataType:"html" }).done(function(response) {
+        if (requestId !== window.zSpaRequestId) { return; }
         var doc = new DOMParser().parseFromString(response, "text/html");
 
         if (window.zAdmin) {
@@ -199,6 +203,10 @@ function updatePage(page_url) {
                 window.zLoadAfter(page_url);
             }
         });
+    }).fail(function(xhr, status) {
+        if (status !== "abort" && requestId === window.zSpaRequestId) {
+            detectEffect("#zLoad2", "#zLoad1", "after");
+        }
     });
 }
 
@@ -214,7 +222,12 @@ function magicLinks(event) {
     // let's check if this link is an inside-link.
     // which means that the link does not go to an outside website, or
     // it does not open with a new tab normally.
-    var checking = page_url &&
+    var destination;
+    try { destination = new URL(page_url, window.location.href); } catch (e) { return; }
+    var checking = destination.origin === window.location.origin &&
+    !this.hasAttribute("download") &&
+    !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
+    page_url &&
     page_url !== "" &&
     !$(this).hasClass("forceLink") &&
     !$(this).attr("href").startsWith("#") &&
@@ -225,6 +238,9 @@ function magicLinks(event) {
         // prevent link's normal action.
         event.preventDefault();
 
+        // Invalidate an in-flight response as soon as a newer navigation is requested.
+        window.zSpaRequestId = (window.zSpaRequestId || 0) + 1;
+        if (window.zSpaRequest) { window.zSpaRequest.abort(); }
         // change the url text on the url bar.
         window.history.pushState({}, "", page_url);
 
@@ -247,7 +263,7 @@ function magicLinks(event) {
                 }
             }(function() {
                 // that bad stuff starts here.
-                updatePage(page_url);
+                if (window.location.href === page_url) { updatePage(page_url); }
             }));
         });
     }
@@ -271,7 +287,10 @@ function formButton() {
 
 $(document).ready(function() {
     // assign each link on the page the magic!
-    $("a").off("click").click(magicLinks);
+    // Delegation also covers links replaced in theme headers/footers and dynamically added content.
+    $(document).off("click.zSpa", "a").on("click.zSpa", "a", function(event) {
+        if (!event.isDefaultPrevented()) { magicLinks.call(this,event); }
+    });
     formButton();
     window.currentURL = document.location.href.replace(document.location.hash, "").replace("#", "");
 });
