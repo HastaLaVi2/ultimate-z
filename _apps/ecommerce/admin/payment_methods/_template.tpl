@@ -89,8 +89,9 @@
             {zThis z="Select Language"}
         </label>
         <select class='zSelect pad-10 top-0 bottom-0' id='change_lang' name='change_lang' autocomplete='off'>
-            <option disabled>{zThis z="Choose..."}</option>
-
+            {foreach from=$zTools->zToolsGetAllLangs(true) item=l}
+                <option value='{$l->id}' {if $zContent->language->id == $l->id}selected{/if}>{$l->name|escape}</option>
+            {/foreach}
         </select>
     </div>
     <div id='paymentValues'>
@@ -219,6 +220,7 @@
         var has_link = ths.attr("data-haslink");
         var prefs = ths.attr("data-prefs") != "null" ? JSON.parse(ths.attr("data-prefs")) : null;
 
+        $("#change_lang").val("{$zContent->language->id}").trigger("change");
         $("#id_payment_method").val(ths.attr("id").replace("zPayment-", ""));
         $("#active").prop("checked", (active == "1") ? true : false);
         $("#has_link").prop("checked", (has_link == "1") ? true : false);
@@ -273,8 +275,8 @@
         $("#change_lang").change(function() {
             var t = $(this);
             var id_lang = t.val();
-            $("[class*='languageValue-']").addClass("displayNone");
-            $(".languageValue-" + id_lang).removeClass("displayNone");
+            $("#paymentValues > [data-lang]").addClass("displayNone");
+            $("#paymentValues > [data-lang='" + id_lang + "']").removeClass("displayNone");
         });
 
         $(".zForm").submit(function(e) {
