@@ -314,6 +314,8 @@ $pages = array(
     1001 => array("/", "front", 0, "Home", "Anasayfa")
 );
 
+$pages += require __DIR__ . '/app-pages.php';
+
 $sql = array();
 
 foreach ($tables as $name => $columns) {

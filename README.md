@@ -266,3 +266,11 @@ Local checks (with Docker running):
 docker compose exec -T web php tests/templates.php
 docker compose exec -T web php tests/apps.php
 ```
+
+
+Admin applications with child pages use an icon rail and a separate text navigation panel.
+Panels and content spacing animate together during navigation. Preferences are split into site,
+regional formats, membership, commerce, email, and system/update pages under `/_admin/preferences/`.
+The 0.4.8 migration also registers these pages, and can be rerun without resetting activation choices.
+The initial loader covers the entire viewport; subsequent admin transitions fade within the content
+area, keeping navigation visible. SPA JavaScript and navigation CSS URLs use content hashes.

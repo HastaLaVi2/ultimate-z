@@ -4,6 +4,20 @@ var after = {slide: "slideUp", fade: "fadeOut", dunk: "hide"}
 
 // detect which effect should be used for the loader.
 function detectEffect(one, two, order, callback) {
+    if ($(one).attr("zEffect") === "fade" && $(two).attr("zEffect") === "fade") {
+        var layers = $(one).add(two);
+        layers.stop(true, true);
+        if (order === "after") {
+            layers.fadeOut(220).promise().done(function() {
+                if (typeof callback === "function") { callback(); }
+            });
+        } else {
+            layers.fadeIn(180).promise().done(function() {
+                if (typeof callback === "function") { callback(); }
+            });
+        }
+        return;
+    }
     // get the zEffect attribute from the tag.
     var effectType = $(one).attr("zEffect");
     // which one is it? before loading, or after loading effect.
@@ -97,29 +111,40 @@ function syncAdminSidebar(doc) {
     if (!incoming || !current) {
         return;
     }
-    var links = new Map();
-    incoming.querySelectorAll("a[href]").forEach(function(link) {
-        links.set(link.getAttribute("href"), link);
-    });
-    current.querySelectorAll("a[href]").forEach(function(link) {
-        var replacement = links.get(link.getAttribute("href"));
-        if (!replacement) {
-            return;
+    var scroll = current.querySelector('.z-app-scroll');
+    var scrollTop = scroll ? scroll.scrollTop : 0;
+    // Keep both panel nodes mounted so width and opacity transitions can run.
+    ['.z-primary-sidebar', '.z-secondary-sidebar'].forEach(function(selector) {
+        var panel = current.querySelector(selector);
+        var replacement = incoming.querySelector(selector);
+        if (panel && replacement) {
+            panel.innerHTML = replacement.innerHTML;
+            panel.className = replacement.className;
+            ['aria-label', 'aria-hidden'].forEach(function(name) {
+                if (replacement.hasAttribute(name)) { panel.setAttribute(name, replacement.getAttribute(name)); }
+                else { panel.removeAttribute(name); }
+            });
         }
-        link.className = replacement.className;
-        var icons = replacement.querySelectorAll("i");
-        link.querySelectorAll("i").forEach(function(icon, index) {
-            if (icons[index]) {
-                icon.className = icons[index].className;
-            }
-        });
     });
+    current.className = incoming.className;
+    current.dataset.split = incoming.dataset.split;
+    document.body.classList.toggle('z-admin-split', incoming.dataset.split === '1');
+    scroll = current.querySelector('.z-app-scroll');
+    if (scroll) { scroll.scrollTop = scrollTop; }
+    var styles = doc.querySelector('link[data-z-admin-nav]');
+    var currentStyles = document.querySelector('link[data-z-admin-nav]');
+    if (styles && currentStyles && currentStyles.href !== styles.href) { currentStyles.href = styles.href; }
+    $(current).find('a').off('click').on('click', magicLinks);
 }
 
 // this function determines which tags should be loaded on a new page load.
 function updatePage(page_url) {
     $("#zTop").load(page_url + " #zTop > *", function(response) {
         var doc = new DOMParser().parseFromString(response, "text/html");
+
+        if (window.zAdmin) {
+            syncAdminSidebar(doc);
+        }
 
         // as it turns out, we have zTop, which holds each page's assets,
         // zBottom, which holds if we need some assets at the end,
@@ -141,8 +166,6 @@ function updatePage(page_url) {
 
         if (window.zAdmin) {
             stringHTMLParse(doc, "zPageTitle");
-
-            syncAdminSidebar(doc);
 
             formButton();
         }
@@ -206,7 +229,7 @@ function magicLinks(event) {
         window.history.pushState({}, "", page_url);
 
         if (window.zAdmin && $(window).width() < 1200) {
-            $(".toggle-sidebar").css("margin-left", "-320px");
+            $("#zSidebar").removeClass("is-open");
         }
 
         if (typeof window.zLoadPre == "function") {

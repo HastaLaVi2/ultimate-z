@@ -5,12 +5,32 @@
   "version": "0.4.8",
   "entry": "/_admin/preferences",
   "pages": [
-    10
+    10,
+    37,
+    38,
+    39,
+    40,
+    41
   ],
   "ranks": [
     1
   ],
   "order": 80,
   "required": true,
-  "children": []
+  "children": [
+    10,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "sections": {
+    "10": "general",
+    "37": "regional",
+    "38": "membership",
+    "39": "commerce",
+    "40": "email",
+    "41": "system"
+  }
 }

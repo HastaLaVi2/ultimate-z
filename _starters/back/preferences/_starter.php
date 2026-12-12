@@ -29,6 +29,8 @@ class zPageStarter extends zPage {
             header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403"); exit;
         }
 
+        $sections = array(10 => 'general', 37 => 'regional', 38 => 'membership', 39 => 'commerce', 40 => 'email', 41 => 'system');
+        $zSmarty->assign('preferenceSection', $sections[(int) $this->id] ?? 'general');
         $version = "0.4.8";
 
         // for the template: version and e-mail settings (never the password)
@@ -95,27 +97,8 @@ class zPageStarter extends zPage {
 
             if (isset($data["clearCache"])) {
                 zStyle::rebuild();
-                $directoryPath = $zContent->src["main"] . "_templates/cache";
-                $fileToKeep = $zContent->src["main"] . "_templates/cache/index.php";
-
-                if (is_dir($directoryPath)) {
-                    foreach (array_filter(glob($directoryPath . "/*"), "file_exists") as $file) {
-                        if ($file != $fileToKeep) {
-                            unlink($file);
-                        }
-                    }
-                }
-
-                $directoryPath = $zContent->src["main"] . "_scripts/smarty/cache";
-                $fileToKeep = $zContent->src["main"] . "_scripts/smarty/cache/index.php";
-
-                if (is_dir($directoryPath)) {
-                    foreach (array_filter(glob($directoryPath . "/*"), "file_exists") as $file) {
-                        if ($file != $fileToKeep) {
-                            unlink($file);
-                        }
-                    }
-                }
+                $zSmarty->clearCompiledTemplate();
+                $zSmarty->clearAllCache();
 
                 $result["type"] = "success";
                 $result["message"] = $zThis->value("Caches have been cleared.");

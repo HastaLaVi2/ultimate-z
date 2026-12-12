@@ -667,6 +667,8 @@ if (isset($_SERVER["REQUEST_URI"])) {
     $zSmarty->assign("tempDirectory", $tempDirectory);
     // the version, from $version in _starters/back/preferences/_starter.php
     $zSmarty->assign("zVersion", zUpdate::currentVersion());
+    $zSmarty->assign("zNavVersion", substr(hash_file("sha256", __DIR__ . "/_scripts/admin-navigation.css"), 0, 12));
+    $zSmarty->assign("zSpaVersion", substr(hash_file("sha256", __DIR__ . "/_scripts/spa_v1.js"), 0, 12));
     $zSmarty->assign("zCanonical", $zCanonical);
     $zSmarty->assign("zAlternates", $zAlternates);
     if (isset($zPos)) {

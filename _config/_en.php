@@ -623,3 +623,9 @@ $lang["Preferences"] = "Preferences";
 $lang["Builds"] = "Builds";
 $lang["Invalid application request."] = "Invalid application request.";
 $lang["Application could not be updated."] = "Application could not be updated.";
+
+$lang["Overview"] = "Overview";
+$lang["System & Updates"] = "System & Updates";
+
+$lang["Order List"] = "Order List";
+$lang["Reservation List"] = "Reservation List";

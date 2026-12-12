@@ -137,6 +137,9 @@ class zPage {
         returns           : STRING
     */
     public function zPageGetTemplateDir($slash = NULL, $z = NULL) {
+        if ($this->area === 'back' && in_array((int) $this->id, array(37,38,39,40,41), true)) {
+            return ($slash ?: '') . '_admin/preferences/';
+        }
         $tree = $this->zPageGetTree();
         $finalDir = "";
 
@@ -164,6 +167,9 @@ class zPage {
         returns           : PHP ARRAY
     */
     public function zPageGetStarters() {
+        if ($this->area === 'back' && in_array((int) $this->id, array(37,38,39,40,41), true)) {
+            return array('_starters/back/preferences/_starter.php');
+        }
         # get the directory tree for the current zPage.
         $tree = $this->zPageGetTree();
         # create an empty array.

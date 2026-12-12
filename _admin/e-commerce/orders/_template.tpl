@@ -22,7 +22,7 @@
 {block name="zContent" append}
     <div class="col-12 whiteBack rad-big pad-20 zFont-md">
         <div class="width-80 pad-10 top-0 bottom-0 display-none"></div>
-        <h4 class="zFont-lg top-0 text4 boldText index-3">{zThis z="Product List"}</h4>
+        <h4 class="zFont-lg top-0 text4 boldText index-3">{if $z->eCommerce_type == "reservation"}{zThis z="Reservation List"}{else}{zThis z="Order List"}{/if}</h4>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="orderTable">
             <table class="zTable" no_sort="6-7">

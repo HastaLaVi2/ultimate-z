@@ -1,0 +1,40 @@
+body.z-admin-layout { --z-loader-left:320px; }
+body.z-admin-split { --z-loader-left:360px; }
+.z-sidebar-shell { position:fixed; top:20px; bottom:20px; left:20px; width:280px; display:flex; gap:0; z-index:100; transition:width .28s ease, gap .28s ease, transform .28s ease; }
+.z-sidebar-shell.z-sidebar-split { width:320px; gap:12px; }
+.z-primary-sidebar { display:flex; flex-direction:column; min-width:0; width:280px; flex:none; padding:32px; transition:width .28s ease, padding .28s ease; }
+.z-sidebar-brand { flex:none; }
+.z-app-scroll { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; margin:24px -20px 12px 0; padding-right:20px; scrollbar-width:thin; scrollbar-color:var(--color6) var(--color7); scrollbar-gutter:stable; }
+.z-app-scroll:hover, .z-app-scroll:focus-within { scrollbar-color:var(--color5) var(--color7); }
+.z-sidebar-split .z-primary-sidebar { width:80px; padding:12px; }
+.z-sidebar-split .z-app-label, .z-sidebar-split .z-sidebar-brand { display:none; }
+.z-sidebar-split .z-app-link { display:flex; align-items:center; justify-content:center; width:48px; height:48px; aspect-ratio:1; padding:0 !important; margin-inline:auto; line-height:1; }
+.z-sidebar-split .z-app-scroll { margin-top:0; margin-right:-12px; padding-right:12px; }
+.z-secondary-sidebar { flex:none; width:0; min-width:0; padding:24px 0; opacity:0; overflow:hidden; pointer-events:none; transform:translateX(-8px); transition:width .28s ease, padding .28s ease, opacity .2s ease, transform .28s ease; }
+.z-sidebar-split .z-secondary-sidebar { width:228px; padding:24px 16px; opacity:1; overflow-y:auto; pointer-events:auto; transform:translateX(0); }
+.z-admin-content { transition:padding-left .28s ease; }
+.z-secondary-sidebar h4 { margin:4px 8px 24px; }
+.z-section-link { display:block; padding:12px 14px; margin-bottom:6px; border-radius:var(--radiusMiddle); }
+.z-sidebar-close { display:none; }
+body.z-admin-split .z-admin-content { padding-left:372px !important; }
+.z-preference-page { max-width:960px; }
+@supports selector(::-webkit-scrollbar) {
+    .z-app-scroll { scrollbar-width:auto; scrollbar-color:auto; }
+    .z-app-scroll::-webkit-scrollbar { width:8px; }
+    .z-app-scroll::-webkit-scrollbar-track { background:var(--color7); border-radius:999px; margin-block:8px; }
+    .z-app-scroll::-webkit-scrollbar-thumb { background:var(--color6); border:2px solid var(--color7); border-radius:999px; min-height:40px; }
+    .z-app-scroll::-webkit-scrollbar-thumb:hover { background:var(--color5); }
+    .z-app-scroll::-webkit-scrollbar-thumb:active { background:var(--color2); }
+    .z-app-scroll::-webkit-scrollbar-button { display:none; }
+}
+@media (max-width:1199px) {
+    body.z-admin-layout, body.z-admin-split { --z-loader-left:0px; }
+    .z-sidebar-shell { transform:translateX(calc(-100% - 40px)); max-width:calc(100vw - 40px); box-shadow:0 12px 48px rgba(37,57,111,.14); }
+    .z-sidebar-shell.is-open { transform:translateX(0); }
+    body.z-admin-split .z-admin-content { padding-left:22px !important; }
+    .z-sidebar-split .z-secondary-sidebar { width:calc(100vw - 132px); max-width:228px; }
+    .z-sidebar-close { display:block; position:absolute; top:8px; right:8px; border:0; background:transparent; color:var(--color6); cursor:pointer; }
+}
+@media (forced-colors:active) { .z-app-scroll { scrollbar-color:auto; } }
+
+@media (prefers-reduced-motion:reduce) { .z-sidebar-shell, .z-primary-sidebar, .z-secondary-sidebar, .z-admin-content { transition:none; } }

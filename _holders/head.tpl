@@ -118,10 +118,10 @@
 <script defer src="{$zContent->srcFull.scripts}/lazysizes/lazysizes.min.js" async=""></script>
 
 <!-- single-page application functions -->
-{if $zAdmin}<script>
+{if $zAdmin}<link data-z-admin-nav rel="stylesheet" href="{$zContent->srcFull.scripts}/admin-navigation.css?v={$zNavVersion}"><script>
         window.zAdmin = true
 </script>{/if}
-<script defer src="{$zContent->srcFull.scripts}/spa_v1.js?v=3"></script>
+<script defer src="{$zContent->srcFull.scripts}/spa_v1.js?v={$zSpaVersion}"></script>
 
 {if $zAdmin}
     <!-- calentim: date and date range pickers (orders, product dates); needs jquery and moment, loaded before the page scripts -->

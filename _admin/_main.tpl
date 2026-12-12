@@ -19,7 +19,9 @@
     <title>{block name="zTitle"}{$zPage->name} {literal}|{/literal} zAdmin{/block}</title>
     {include file="../_holders/head.tpl"}
 </head>
-<body class="back7">
+{$splitLayout = false}
+{foreach $zAppMenu as $app}{if in_array($zPage->id, $app.pages) && !empty($app.children)}{$splitLayout = true}{/if}{/foreach}
+<body class="back7 z-admin-layout{if $splitLayout} z-admin-split{/if}">
     {include file="_partials/loading.tpl"}
 
     <div class="floatingTheSpace fixed index-11 height-100 widthAll">
@@ -28,8 +30,9 @@
 
     <div id="zTop">{block name="zTop"}{/block}</div>
 
+    {include file="_partials/navigationAssets.tpl"}
     {include file="_partials/sidebar.tpl"}
-    <div class="widthAll pad-32 padT-32 padL-332" zMob-1200="padL-22 pad-22 padT-35">
+    <div class="z-admin-content widthAll pad-32 padT-32 padL-332" zMob-1200="padL-22 pad-22 padT-35">
         {block name="zHeader"}
             {include file="_partials/pageHeader.tpl"}
         {/block}

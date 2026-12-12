@@ -623,3 +623,9 @@ $lang["Preferences"] = "Seçenekler";
 $lang["Builds"] = "Geliştirmeler";
 $lang["Invalid application request."] = "Geçersiz uygulama isteği.";
 $lang["Application could not be updated."] = "Uygulama güncellenemedi.";
+
+$lang["Overview"] = "Genel Bakış";
+$lang["System & Updates"] = "Sistem ve Güncellemeler";
+
+$lang["Order List"] = "Sipariş Listesi";
+$lang["Reservation List"] = "Rezervasyon Listesi";
