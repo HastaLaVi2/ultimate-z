@@ -89,14 +89,35 @@ function stringHTMLParse(doc, id, response) {
     }
 }
 
+// Use the destination page's sidebar state for application groups and child links.
+// Keep the existing nodes so click handlers, mobile controls and scroll position survive.
+function syncAdminSidebar(doc) {
+    var incoming = doc.getElementById("zSidebar");
+    var current = document.getElementById("zSidebar");
+    if (!incoming || !current) {
+        return;
+    }
+    var links = new Map();
+    incoming.querySelectorAll("a[href]").forEach(function(link) {
+        links.set(link.getAttribute("href"), link);
+    });
+    current.querySelectorAll("a[href]").forEach(function(link) {
+        var replacement = links.get(link.getAttribute("href"));
+        if (!replacement) {
+            return;
+        }
+        link.className = replacement.className;
+        var icons = replacement.querySelectorAll("i");
+        link.querySelectorAll("i").forEach(function(icon, index) {
+            if (icons[index]) {
+                icon.className = icons[index].className;
+            }
+        });
+    });
+}
+
 // this function determines which tags should be loaded on a new page load.
 function updatePage(page_url) {
-    if (window.zAdmin) {
-        var sideBar = $("#zSidebar");
-        var oldPage = sideBar.find("a.color-white");
-        var newPage = sideBar.find("a[href='"+page_url+"']");
-    }
-
     $("#zTop").load(page_url + " #zTop > *", function(response) {
         var doc = new DOMParser().parseFromString(response, "text/html");
 
@@ -121,30 +142,7 @@ function updatePage(page_url) {
         if (window.zAdmin) {
             stringHTMLParse(doc, "zPageTitle");
 
-            var breadcrumb = $("#zContent").find("ol").find("a");
-
-            if (breadcrumb.length) {
-                newPage = sideBar.find("a[href='"+breadcrumb.prop("href")+"']");
-            }
-
-            if (newPage.next().prop("tagName") !== "UL") {
-                oldPage.removeClass("back5 color-white").addClass("zHov-grayBack1 animSlow text4");
-                oldPage.find("i").removeClass("whiteText").addClass("text6");
-            }
-
-            if (oldPage.next().prop("tagName") == "UL") {
-                oldPage.next().find("a.text5").removeClass("text5").addClass("animSlow text4 zHov-text5 zHov-padL-5");
-            }
-
-            if (newPage.next().prop("tagName") !== "UL" && newPage.hasClass("blockThis")) {
-                newPage.removeClass("zHov-grayBack1 animSlow text4").addClass("back5 color-white");
-                newPage.find("i").removeClass("text6").addClass("whiteText");
-            } else if (newPage.hasClass("weight-700")) {
-                newPage.removeClass("animSlow text4 zHov-text5 zHov-padL-5").addClass("text5");
-                var finding = newPage.parent().parent().prev();
-                finding.removeClass("zHov-grayBack1 animSlow text4").addClass("back5 color-white");
-                finding.find("i").removeClass("text6").addClass("whiteText");
-            }
+            syncAdminSidebar(doc);
 
             formButton();
         }
