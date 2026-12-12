@@ -22,7 +22,7 @@ class zPageStarter extends zPage {
 
     # tables of ultimate Z itself: they can be edited, but never dropped from here.
     public static $defaultTables = array(
-        "z", "zAddresses", "zCategories", "zCategories_tr", "zCurrencies", "zFeatures", "zFeatures_tr",
+        "zApps", "z", "zAddresses", "zCategories", "zCategories_tr", "zCurrencies", "zFeatures", "zFeatures_tr",
         "zHiddenKeys", "zHolders", "zHolders_tr", "zLanguages", "zOrders", "zOrdersFeatures", "zPages",
         "zPages_tr", "zPagesCategories", "zPagesHolders", "zPagesHolders_tr", "zPaymentMethods",
         "zPaymentMethods_tr", "zProductFeatures", "zProductFeatures_tr", "zRanks", "zRanks_tr",

@@ -28,7 +28,7 @@
             </a></li>
         </ol>
     </nav>
-    
+
     <div class="whiteBack rad-big pad-20 zFont-md">
         <div class="width-80 pad-10 top-0 bottom-0 display-none"></div>
         <h4 class="zFont-lg top-0 text4 boldText index-3">{zThis z="Holders List"}</h4>
@@ -109,7 +109,7 @@
         </label>
         <select class='zSelect pad-10 top-0 bottom-0' id='change_lang' name='change_lang' autocomplete='off'>
             <option disabled>{zThis z="Choose..."}</option>
-            {var_dump($zTools->zToolsGetLanguages($zUser->id_lang_closest, true))}
+
         </select>
     </div>
     <div id='holderValues'>
@@ -217,7 +217,7 @@
         var partials = JSON.parse(t.attr("data-partials"));
 
         $("#id_holder").val(t.attr("id").replace("zHolder-", ""));
-        
+
         $("#partials").children().each(function(i) {
             if (i > 0) {
                 $(this).remove();
@@ -399,10 +399,10 @@
                 th.val($("#"+th.attr("id")).val());
             });
             var post_data = form.serializeArray();
-            
+
             ajax_request("POST", post_url, post_data, function(data) {
                 window.location.assign("#");
-                
+
                 $(".whiteLoad").fadeIn(400, function() {
                     window.zTables[0].destroy();
                     $("#holderTable").load(window.location.href + " #holderTable > *", function() {

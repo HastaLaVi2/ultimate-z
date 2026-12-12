@@ -1,0 +1,29 @@
+{
+  "id": "ecommerce",
+  "name": "E-commerce",
+  "icon": "fas fa-shopping-cart",
+  "version": "0.4.8",
+  "entry": "/_admin/e-commerce/orders",
+  "pages": [
+    20,
+    23,
+    24,
+    25,
+    30,
+    33
+  ],
+  "ranks": [
+    1,
+    2
+  ],
+  "order": 90,
+  "required": false,
+  "requires_ecommerce": true,
+  "children": [
+    25,
+    24,
+    20,
+    23,
+    33
+  ]
+}

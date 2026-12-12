@@ -1,0 +1,31 @@
+<?php
+class zPageStarter extends zPage {
+    public function _zStarter(array $data = null, $zSmarty = null) {
+        $user = $zSmarty->getTemplateVars('zUser');
+        $content = $zSmarty->getTemplateVars('zContent');
+        zDBAdmin::requireAdmin($user, $content);
+        $apps = $zSmarty->getTemplateVars('zApps');
+        if (empty($_SESSION['zAppsToken'])) { $_SESSION['zAppsToken'] = bin2hex(random_bytes(32)); }
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (!isset($data['token']) || !is_string($data['token']) || !hash_equals($_SESSION['zAppsToken'], $data['token'])) {
+                http_response_code(403);
+                $zSmarty->assign('appError', 'XSRF Failure');
+            } else {
+                try {
+                    if (!isset($data['app'], $data['enabled']) || !is_string($data['app']) || !in_array($data['enabled'], array('0', '1'), true)) {
+                        throw new InvalidArgumentException('Invalid application request.');
+                    }
+                    $apps->setEnabled($data['app'], $data['enabled'] === '1', $user);
+                    header('Location: ' . $content->srcFull['_main'] . '_admin/apps/');
+                    exit;
+                } catch (RuntimeException $e) {
+                    $zSmarty->assign('appError', $e->getMessage());
+                } catch (InvalidArgumentException $e) {
+                    $zSmarty->assign('appError', $e->getMessage());
+                }
+            }
+        }
+        $zSmarty->assign('appToken', $_SESSION['zAppsToken']);
+        $zSmarty->assign('appCatalog', $apps->all());
+    }
+}

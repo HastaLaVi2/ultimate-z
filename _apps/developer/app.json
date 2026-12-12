@@ -1,0 +1,21 @@
+{
+  "id": "developer",
+  "name": "Advanced",
+  "icon": "fas fa-server",
+  "version": "0.4.8",
+  "entry": "/_admin/advanced/database",
+  "pages": [
+    12,
+    13,
+    14
+  ],
+  "ranks": [
+    1
+  ],
+  "order": 110,
+  "required": false,
+  "children": [
+    13,
+    12
+  ]
+}

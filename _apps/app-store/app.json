@@ -1,0 +1,16 @@
+{
+  "id": "app-store",
+  "name": "App Store",
+  "icon": "fas fa-store",
+  "version": "0.4.8",
+  "entry": "/_admin/apps",
+  "pages": [
+    36
+  ],
+  "ranks": [
+    1
+  ],
+  "order": 1000,
+  "required": true,
+  "children": []
+}

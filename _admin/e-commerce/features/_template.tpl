@@ -127,7 +127,7 @@
         </label>
         <select class='zSelect pad-10 top-0 bottom-0' id='change_lang' name='change_lang' autocomplete='off'>
             <option disabled>{zThis z="Choose..."}</option>
-            {var_dump($zTools->zToolsGetLanguages($zUser->id_lang_closest, true))}
+
         </select>
     </div>
     <div id='featureValues'>
@@ -191,11 +191,11 @@
 {block name="zBottom" append}
 <script>
     window.zSelectFeature = [];
-    
+
     function selectChange(element, datatable) {
         var t = $(element);
         var i = t.parent().prev().text();
-        
+
         window.zSelectFeature.forEach(fruit => {
             var index = window.zSelectFeature.indexOf(fruit);
             if (fruit >= Number(t.val()) && fruit < Number(window.zSelectFeature[i])) {
@@ -204,7 +204,7 @@
                 window.zSelectFeature[index] = Number(window.zSelectFeature[index])-1;
             }
         });
-        
+
         window.zSelectFeature[i] = t.val();
 
         ajax_request("POST", "{$zContent->base_uri}", { form_type:"update-sort", id_feature:i, sort:t.val() }, function(data) {
@@ -398,7 +398,7 @@
 
             ajax_request("POST", post_url, post_data, function(data) {
                 window.location.assign("#");
-                
+
                 $(".whiteLoad").fadeIn(400, function() {
                     window.zTables[0].destroy();
                     $("#featureTable").load(window.location.href + " #featureTable > *", function() {

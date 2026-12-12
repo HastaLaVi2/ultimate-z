@@ -68,7 +68,7 @@
                     <div>
                         {$order_page->name} <span class="font-14"><a href="{$zContent->srcFull["_main"]}_admin/layouts/pages/edit/index.php?id_page={$order_page->id}"
                         target="_blank">[{zThis z="Edit"}]</a></span> <span class="font-14"><a href="{zPageUrl ID=$order_page->id}"
-                        target="_blank">[{zThis z="View Page"}]</a></span> <span class="font-14"><a href="{zPageURL ID=34}/?id_order={$zOrder->id}&preview=1"
+                        target="_blank">[{zThis z="View Page"}]</a></span> <span class="font-14"><a href="{zPageUrl ID=34}/?id_order={$zOrder->id}&preview=1"
                         target="_blank">[{zThis z="Order Summary"}]</a></span>
                     </div>
                     <div class="borderForm boldMin-1 top-10 boldNoB boldNoL boldNoR padB-15"></div>
@@ -142,7 +142,7 @@
                         <div>
                             <div class="zCol-6">{zThis z="Send Payment Information"}</div>
                             <div class="zCol-6 rightText">
-                                <input id="payment_link" type="hidden" value="{zPageURL ID=26}/?id_order={$zOrder->id}&preview=2">
+                                <input id="payment_link" type="hidden" value="{zPageUrl ID=26}/?id_order={$zOrder->id}&preview=2">
                                 <div class="inLine top-15 bottom-10 right-10" zMob-800="right-0">
                                     <a id="sendLink" href="#send" onclick="sendLink()" class="zButton index-3 zHov-zShadow5 primary sweet font-16">
                                         <i class="fa-solid fa-share right-10"></i>

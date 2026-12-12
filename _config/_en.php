@@ -601,3 +601,25 @@ $lang["Membership"] = "Membership";
 $lang["Visitors can sign up, log in and see their account on the site. The account link appears in the menu of the site."] = "Visitors can sign up, log in and see their account on the site. The account link appears in the menu of the site.";
 $lang["Enable membership"] = "Enable membership";
 $lang["Disable membership"] = "Disable membership";
+
+# Applications (0.4.8)
+$lang["App Store"] = "App Store";
+$lang["Applications"] = "Applications";
+$lang["Manage the applications in your admin panel."] = "Manage the applications in your admin panel.";
+$lang["Required application"] = "Required application";
+$lang["Enable"] = "Enable";
+$lang["Disable"] = "Disable";
+$lang["Enabled"] = "Enabled";
+$lang["Disabled"] = "Disabled";
+$lang["Application not found."] = "Application not found.";
+$lang["This application is required."] = "This application is required.";
+$lang["Dashboard"] = "Dashboard";
+$lang["Pages"] = "Pages";
+$lang["Categories"] = "Categories";
+$lang["Design"] = "Design";
+$lang["Media"] = "Media";
+$lang["Users"] = "Users";
+$lang["Preferences"] = "Preferences";
+$lang["Builds"] = "Builds";
+$lang["Invalid application request."] = "Invalid application request.";
+$lang["Application could not be updated."] = "Application could not be updated.";

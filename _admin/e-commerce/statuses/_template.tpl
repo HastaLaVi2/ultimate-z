@@ -91,7 +91,7 @@
         </label>
         <select class='zSelect pad-10 top-0 bottom-0' id='change_lang' name='change_lang' autocomplete='off'>
             <option disabled>{zThis z="Choose..."}</option>
-            {var_dump($zTools->zToolsGetLanguages($zUser->id_lang_closest, true))}
+
         </select>
     </div>
     <div id='statusValues'>

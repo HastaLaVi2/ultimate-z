@@ -29,7 +29,7 @@ class zPageStarter extends zPage {
             header("Location: " . $zContent->srcFull["_main"] . "index.php?view=403"); exit;
         }
 
-        $version = "0.4.7";
+        $version = "0.4.8";
 
         // for the template: version and e-mail settings (never the password)
         $mailSettings = zMailer::settings();

@@ -33,6 +33,15 @@
       changed or removed by the editor; single files or all changed files can be restored from them.
 */
 
+// App activation applies to the standalone editor too, without loading the site bootstrap.
+// If the database is unavailable this rescue tool retains its independent authentication.
+try {
+    require_once dirname(__DIR__, 2) . '/_classes/zAppEditorGuard.php';
+    zAppEditorGuard::check(dirname(__DIR__, 2));
+} catch (Throwable $e) {
+    error_log('Code editor application guard unavailable: ' . $e->getMessage());
+}
+
 error_reporting(E_ALL);
 ini_set("display_errors", "0");
 

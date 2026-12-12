@@ -30,6 +30,10 @@ if (!defined("ZSETUP")) {
 $engine = " ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
 
 $tables = array(
+    "zApps" => "
+        `app_id` varchar(64) NOT NULL,
+        `enabled` tinyint(1) NOT NULL DEFAULT 1,
+        PRIMARY KEY (`app_id`)",
     "z" => "
         `id_z` int(11) NOT NULL AUTO_INCREMENT,
         `name` varchar(255) NOT NULL,
@@ -306,6 +310,7 @@ $pages = array(
     33 => array("/_admin/e-commerce/payment_methods", "back", 0, "Payment Methods", "Ödeme Yöntemleri"),
     34 => array("/preview", "front", 0, "Order Summary;Reservation Summary", "Sipariş Özeti;Rezervasyon Özeti"),
     35 => array("/_admin/layouts/design/templates", "back", 17, "Templates", "Şablonlar"),
+    36 => array("/_admin/apps", "back", 0, "App Store", "Uygulama Mağazası"),
     1001 => array("/", "front", 0, "Home", "Anasayfa")
 );
 
@@ -314,6 +319,11 @@ $sql = array();
 foreach ($tables as $name => $columns) {
     $sql[] = "DROP TABLE IF EXISTS `" . $name . "`";
     $sql[] = "CREATE TABLE `" . $name . "` (" . $columns . "\n)" . $engine;
+}
+
+foreach (glob(dirname(__DIR__) . '/_apps/*/app.json') as $manifest) {
+    $app = json_decode(file_get_contents($manifest), true);
+    $sql[] = "INSERT INTO zApps (app_id, enabled) VALUES ('" . $app['id'] . "', 1)";
 }
 
 $rows = array();

@@ -1,0 +1,18 @@
+{
+  "id": "products",
+  "name": "Products",
+  "icon": "fas fa-box",
+  "version": "0.4.8",
+  "entry": "/_admin/layouts/products",
+  "pages": [
+    32
+  ],
+  "ranks": [
+    1,
+    2
+  ],
+  "order": 40,
+  "required": false,
+  "requires_ecommerce": true,
+  "children": []
+}

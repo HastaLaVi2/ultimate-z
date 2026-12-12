@@ -136,13 +136,13 @@ require "_scripts/phpmailer/src/SMTP.php";
 
 // load Smarty
 require "_scripts/smarty/libs/Smarty.class.php";
-$zSmarty = new Smarty;
+$zSmarty = zSmarty::create();
 // the templates were written for Smarty 3, where an undefined variable, key or property is just empty:
 // keep that (no warnings printed into the pages); errors in PHP code are still shown
 $zSmarty->muteUndefinedOrNullWarnings();
 $zSmarty->force_compile = true;
 $zSmarty->debugging = false;
-$zSmarty->caching = true;
+$zSmarty->caching = false;
 $zSmarty->cache_lifetime = 120;
 
 # DEVELOP THIS "Z"
@@ -628,10 +628,24 @@ if (isset($_SERVER["REQUEST_URI"])) {
         $zArea["PaymentMethods"][$method->id] = array();
     }
 
+    // Application access is enforced before any page starter can process a write.
+    $zApps = null;
+    if ($zAdmin && isset($zUser)) {
+        $zApps = new zApps();
+        if (isset($zPage) && !isset($_GET["view"]) && !$zApps->allows($zPage, $zUser, $z, $_GET, $_POST)) {
+            http_response_code(403);
+            $tempDirectory = "_templates/error/403/";
+            unset($zPage); // denied starters must never run
+            $_GET["view"] = "403";
+        }
+    }
+
     // assign smarty variables
-    $zSmarty->template_dir = $root . ($zAdmin == true ? "_admin" : "_templates");
-    $zSmarty->compile_dir = $root . "_templates/cache";
-    $zSmarty->cache_dir = $root . "_scripts/smarty/cache";
+    $zSmarty->setTemplateDir($root . ($zAdmin == true ? "_admin" : "_templates"));
+    $zSmarty->setCompileDir($root . "_templates/cache/smarty5");
+    $zSmarty->setCacheDir($root . "_scripts/smarty/cache/smarty5");
+    $zSmarty->assign("zApps", $zApps);
+    $zSmarty->assign("zAppMenu", $zApps ? $zApps->menu($zUser, $z) : array());
     $zSmarty->assign("z", $z);
     $zSmarty->assign("zThis", $zThis);
     $zSmarty->assign("zAdmin", $zAdmin);

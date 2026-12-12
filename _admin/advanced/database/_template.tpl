@@ -15,7 +15,7 @@
 
 {extends file="_main.tpl"}
 
-{block name="zPageTitle" append}: {DABASE}{/block}
+{block name="zPageTitle" append}: {$smarty.const.DABASE}{/block}
 
 {block name="zTop" append}
     <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/simple-datatables/style.css">
@@ -25,7 +25,7 @@
     {capture assign=tableUrl}{zPageUrl ID=14}/index.php?table={/capture}
     {capture assign=queryUrl}{zPageUrl ID=12}/index.php?sql={/capture}
     <div class="whiteBack rad-big pad-20 zFont-md">
-        <h4 class="zFont-lg top-0 text4 boldText index-3">{DABASE} · {count($dbStatus)} {zThis z="tables"}</h4>
+        <h4 class="zFont-lg top-0 text4 boldText index-3">{$smarty.const.DABASE} · {count($dbStatus)} {zThis z="tables"}</h4>
         <a href="{zPageUrl ID="12"}" class="zButton index-3 primary">
             <i class="fas fa-terminal right-10"></i>{zPageName ID="12"}
         </a>

@@ -1,0 +1,17 @@
+{
+  "id": "media",
+  "name": "Media",
+  "icon": "fas fa-photo-video",
+  "version": "0.4.8",
+  "entry": "/_admin/media",
+  "pages": [
+    16
+  ],
+  "ranks": [
+    1,
+    2
+  ],
+  "order": 60,
+  "required": false,
+  "children": []
+}

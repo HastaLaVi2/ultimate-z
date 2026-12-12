@@ -1,0 +1,15 @@
+{
+  "id": "code-editor",
+  "name": "Code Editor",
+  "icon": "fas fa-code",
+  "version": "0.4.8",
+  "entry": "/_admin/code",
+  "pages": [],
+  "ranks": [
+    1
+  ],
+  "order": 120,
+  "required": false,
+  "standalone": true,
+  "children": []
+}

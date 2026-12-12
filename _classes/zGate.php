@@ -107,6 +107,13 @@ class zGate {
             $found = mysqli_stmt_fetch($stmt);
             mysqli_stmt_close($stmt);
         }
+        $script = str_replace('\\', '/', isset($_SERVER['SCRIPT_FILENAME']) ? $_SERVER['SCRIPT_FILENAME'] : '');
+        $appId = strpos($script, '/_media/') !== false ? 'media' : (strpos($script, '/_favicon/') !== false ? 'design' : null);
+        if ($appId) {
+            $activation = mysqli_query($db, "SELECT enabled FROM zApps WHERE app_id = '" . $appId . "'");
+            $app = $activation ? mysqli_fetch_assoc($activation) : null;
+            if ($app && !(int) $app['enabled']) { $found = false; }
+        }
         mysqli_close($db);
 
         return $found && in_array((string) $rank, $ranks, true) ? 200 : 403;

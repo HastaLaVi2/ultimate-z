@@ -1,0 +1,16 @@
+{
+  "id": "preferences",
+  "name": "Preferences",
+  "icon": "fas fa-cog",
+  "version": "0.4.8",
+  "entry": "/_admin/preferences",
+  "pages": [
+    10
+  ],
+  "ranks": [
+    1
+  ],
+  "order": 80,
+  "required": true,
+  "children": []
+}

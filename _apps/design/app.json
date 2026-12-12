@@ -1,0 +1,24 @@
+{
+  "id": "design",
+  "name": "Design",
+  "icon": "fas fa-palette",
+  "version": "0.4.8",
+  "entry": "/_admin/layouts/design",
+  "pages": [
+    17,
+    18,
+    31,
+    35
+  ],
+  "ranks": [
+    1,
+    2
+  ],
+  "order": 50,
+  "required": false,
+  "children": [
+    18,
+    31,
+    35
+  ]
+}

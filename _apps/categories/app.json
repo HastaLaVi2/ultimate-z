@@ -1,0 +1,19 @@
+{
+  "id": "categories",
+  "name": "Categories",
+  "icon": "fas fa-tags",
+  "version": "0.4.8",
+  "entry": "/_admin/layouts/categories",
+  "pages": [
+    7,
+    8,
+    9
+  ],
+  "ranks": [
+    1,
+    2
+  ],
+  "order": 30,
+  "required": false,
+  "children": []
+}

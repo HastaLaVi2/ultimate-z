@@ -1,0 +1,16 @@
+{
+  "id": "users",
+  "name": "Users",
+  "icon": "fas fa-users",
+  "version": "0.4.8",
+  "entry": "/_admin/users",
+  "pages": [
+    15
+  ],
+  "ranks": [
+    1
+  ],
+  "order": 70,
+  "required": false,
+  "children": []
+}

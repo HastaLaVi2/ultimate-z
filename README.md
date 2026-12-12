@@ -12,7 +12,7 @@ ultimate Z is an all-in-one PHP web package. It is a small CMS that includes:
 The front end and the back end share the same template language (Smarty) and the same CSS/JS toolkit
 (`z.css` / `z.js`).
 
-Current version: **0.4.6**. The version number is the `$version` value in
+Current version: **0.4.8**. The version number is the `$version` value in
 `_starters/back/preferences/_starter.php`.
 
 ## Requirements
@@ -234,3 +234,35 @@ class of ultimate Z, so it still opens after a change has broken the site.
 ## License
 
 [Open Software License 3.0](https://opensource.org/licenses/OSL-3.0)
+
+
+## Applications (0.4.8)
+
+Admin tools are registered by `_apps/<id>/app.json`. Each manifest declares `id`, translated
+`name`, Font Awesome `icon`, `version`, permitted `ranks`, menu `order`, `entry` URL, owned
+page IDs (`pages`), optional child links (`children`), and whether the app is `required`.
+`requires_ecommerce` keeps commerce tools hidden and inaccessible until e-commerce is enabled.
+The existing controllers, templates and URLs remain in place to preserve installed sites and builds.
+
+Administrators can enable or disable bundled applications at **App Store** (`/_admin/apps/`).
+Activation is stored in `zApps`; disabling an app preserves its data. Dashboard, Preferences and
+App Store cannot be disabled. Both the sidebar and route guards use the same registry. Media
+and favicon write endpoints also enforce activation. The standalone code editor respects its
+activation while retaining its rescue login if the site database cannot be reached.
+
+Run `_setup/migrations/0.4.8.php` through the updater when upgrading existing sites. New
+installations get the same app table and App Store page from `_setup/schema.php`.
+The migration preserves activation choices if run again.
+
+Smarty **5.9.1** is bundled in `_scripts/smarty`. `zSmarty::create()` registers the four custom
+Z tags and the PHP callbacks supported by the shipped templates. Custom themes using additional
+PHP functions must register them there. Compile and output caches use separate `smarty5`
+subdirectories; rendered output caching is disabled to keep user data and form tokens private.
+PHP's `mbstring` extension must be available when using the bundled non-Composer loader.
+
+Local checks (with Docker running):
+
+```sh
+docker compose exec -T web php tests/templates.php
+docker compose exec -T web php tests/apps.php
+```

@@ -601,3 +601,25 @@ $lang["Membership"] = "Üyelik";
 $lang["Visitors can sign up, log in and see their account on the site. The account link appears in the menu of the site."] = "Ziyaretçiler sitede üye olabilir, giriş yapabilir ve hesaplarını görebilir. Hesap bağlantısı sitenin menüsünde görünür.";
 $lang["Enable membership"] = "Üyeliği aç";
 $lang["Disable membership"] = "Üyeliği kapat";
+
+# Applications (0.4.8)
+$lang["App Store"] = "Uygulama Mağazası";
+$lang["Applications"] = "Uygulamalar";
+$lang["Manage the applications in your admin panel."] = "Yönetim panelinizdeki uygulamaları yönetin.";
+$lang["Required application"] = "Zorunlu uygulama";
+$lang["Enable"] = "Etkinleştir";
+$lang["Disable"] = "Devre dışı bırak";
+$lang["Enabled"] = "Etkin";
+$lang["Disabled"] = "Devre dışı";
+$lang["Application not found."] = "Uygulama bulunamadı.";
+$lang["This application is required."] = "Bu uygulama zorunludur.";
+$lang["Dashboard"] = "Gösterge Paneli";
+$lang["Pages"] = "Sayfalar";
+$lang["Categories"] = "Kategoriler";
+$lang["Design"] = "Tasarım";
+$lang["Media"] = "Medya";
+$lang["Users"] = "Kullanıcılar";
+$lang["Preferences"] = "Seçenekler";
+$lang["Builds"] = "Geliştirmeler";
+$lang["Invalid application request."] = "Geçersiz uygulama isteği.";
+$lang["Application could not be updated."] = "Uygulama güncellenemedi.";
