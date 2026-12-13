@@ -79,8 +79,8 @@
         });
         menu.append(reset);
         holder.append(trigger, menu);
-        const filterButton = controls.querySelector('.z-filter-trigger');
-        if (filterButton && filterButton.nextSibling) { controls.insertBefore(holder, filterButton.nextSibling); } else { controls.append(holder); }
+        // at the far right of the row, after the "entries per page" box
+        controls.append(holder);
 
         function close() { menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); }
         trigger.addEventListener('click', () => { menu.hidden = !menu.hidden; trigger.setAttribute('aria-expanded', String(!menu.hidden)); });
