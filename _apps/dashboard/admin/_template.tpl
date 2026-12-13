@@ -20,7 +20,9 @@
         .zd { display: flex; flex-direction: column; gap: 20px; }
         .zd-top { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
         .zd-user { flex: 0 0 300px; max-width: 100%; }
-        .zd-user > div { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+        .zd-user > div { height: 100%; display: flex; flex-direction: column; }
+        /* the name sits in the middle of the free space, the log out bar at the bottom */
+        .zd-user > div > div:first-child { margin: auto 0; padding-bottom: 40px; }
         .zd-top .zd-filter { flex: 1 1 520px; min-width: 0; align-content: center; }
         .zd-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
         .zd-filter-title { display: flex; align-items: center; gap: 14px; min-width: 240px; }
