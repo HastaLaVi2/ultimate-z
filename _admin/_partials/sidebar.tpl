@@ -23,7 +23,7 @@
                     </li>
                     {/if}
                 {/foreach}
-                {foreach from=$zArea.Menu item=child}{$child}{/foreach}
+                {foreach from=$zArea.Menu item=child}{$child|raw}{/foreach}
             </ul>
         </nav>
         {foreach $zAppMenu as $app}

@@ -384,7 +384,7 @@
                         <select class="zSelect pad-10 top-10 {if !$editPage[$l->id]->isSubpage}disabledInput{/if}"
                             id="change_subpage" name="change_subpage" autocomplete="off">
                             <option selected>{zThis z="Choose..."}</option>
-                            {$zPageTools->zPageGetSubpageSelector($editPage[$l->id]->id, $zUser->id_lang_closest)}
+                            {$zPageTools->zPageGetSubpageSelector($editPage[$l->id]->id, $zUser->id_lang_closest)|raw}
                         </select>
                         <script>
                             $("#not_a_subpage").change(function() {

@@ -15,6 +15,8 @@ class zSmarty {
         }
         // Smarty 5 passes plugin arguments by value; array_shift requires a reference.
         $smarty->registerPlugin('modifier', 'array_shift', function ($value) { return array_shift($value); });
+        // {$value} is HTML-escaped; {$value|raw} prints HTML that is meant to be HTML
+        $smarty->setEscapeHtml(true);
         $smarty->muteUndefinedOrNullWarnings();
         $smarty->caching = false;
         return $smarty;

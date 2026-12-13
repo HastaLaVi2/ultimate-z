@@ -1032,7 +1032,7 @@ class zPageTools {
             foreach ($allPages as $zPage) {
                 $sub = ($mainPage->isSubpage && $mainPage->subpageOf == $zPage->id) ? true : null;
                 if ($zPage->id !== $id_page) {
-                    $result .= "<option value='" . $zPage->id . "'" . ($sub ? "selected" : "") . ">" . $zPage->name . "</option>";
+                    $result .= "<option value='" . $zPage->id . "'" . ($sub ? "selected" : "") . ">" . htmlspecialchars((string) $zPage->name) . "</option>";
                 }
             }
         }

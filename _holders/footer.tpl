@@ -45,12 +45,12 @@
 
     <!-- simple-datatables -->
     <script>
-    var entriesPerPage = {$zThis->value("entries per page")|json_encode};
-    var searchOn = {$zThis->value("Search...")|json_encode};
-    var searchTable = {$zThis->value("Search...")|json_encode};
-    var showingOf = {$zThis->value("Showing [start] to [end] of [rows] entries")|json_encode};
+    var entriesPerPage = {$zThis->value("entries per page")|json_encode|raw};
+    var searchOn = {$zThis->value("Search...")|json_encode|raw};
+    var searchTable = {$zThis->value("Search...")|json_encode|raw};
+    var showingOf = {$zThis->value("Showing [start] to [end] of [rows] entries")|json_encode|raw};
     showingOf = showingOf.replaceAll("[", "{literal}{{/literal}").replaceAll("]", "{literal}}{/literal}");
-    var noRowFound = {$zThis->value("No entries found")|json_encode};
+    var noRowFound = {$zThis->value("No entries found")|json_encode|raw};
     $("input[type=checkbox]").change(function() {
         var clas = $(this).attr("class");
         var clas = clas ? clas.split(" ")[1] : null;

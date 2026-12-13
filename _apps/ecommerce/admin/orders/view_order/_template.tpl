@@ -57,7 +57,7 @@
                     <div>
                         {$zOrder->zOrderGetUser()->email}<br />
                         {$zOrder->zOrderGetAddress()->phone}<br />
-                        {$zOrder->zOrderGetAddress()->address}<br />
+                        {$zOrder->zOrderGetAddress()->address|raw}<br />
                         {$zOrder->zOrderGetAddress()->zip_code} {$zOrder->zOrderGetAddress()->city}, {$zOrder->zOrderGetAddress()->country}
                     </div>
                 </div>

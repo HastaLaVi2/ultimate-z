@@ -14,7 +14,7 @@
  *}
 
 {if isset($_mButton)}
-    <a href="#modal{if isset($_mLabel)}{$_mLabel}{/if}" class="zButton primary">{$_mButton}</a>
+    <a href="#modal{if isset($_mLabel)}{$_mLabel}{/if}" class="zButton primary">{$_mButton|raw}</a>
 {/if}
 
 <div class="zModal" id="modal{if isset($_mLabel)}{$_mLabel}{/if}">
@@ -27,12 +27,12 @@
                 {/if}
                 <div class="modal-header bg-primary">
                     <h5 class="top-0 bottom-0 zFont-lg">
-                        {if isset($_mTitle)}{$_mTitle}{/if}
+                        {if isset($_mTitle)}{$_mTitle|raw}{/if}
                     </h5>
                 </div>
                 <div class="zInside gray2 zFont-sm padTB-20">
-                    <div class="displayNone">{if isset($_mHidden)}{$_mHidden}{/if}</div>
-                    {if isset($_mContent)}{$_mContent}{/if}
+                    <div class="displayNone">{if isset($_mHidden)}{$_mHidden|raw}{/if}</div>
+                    {if isset($_mContent)}{$_mContent|raw}{/if}
                 </div>
                 <div class="rightText">
                     {if !isset($_noClose)}
@@ -42,7 +42,7 @@
                     {/if}
                     {if isset($_mForm)}
                         <button type="submit" class="zButton primary">
-                            <span>{if isset($_mSubmit)}{$_mSubmit}{else}{zThis z="Accept"}{/if}</span>
+                            <span>{if isset($_mSubmit)}{$_mSubmit|raw}{else}{zThis z="Accept"}{/if}</span>
                         </button>
                     {/if}
                 </div>

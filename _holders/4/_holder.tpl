@@ -15,5 +15,5 @@
 
 {* Tag: a big title; the first word is bold *}
 <section class="zh zh-title">
-    <h2>{$_1|escape|regex_replace:"/^(\\S+)/u":"<b>$1</b>"}</h2>
+    <h2>{$_1|escape|regex_replace:"/^(\\S+)/u":"<b>$1</b>"|raw}</h2>
 </section>

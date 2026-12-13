@@ -31,15 +31,14 @@
 
     <div class="whiteBack rad-big pad-20 zFont-md">
         <div class="width-80 pad-10 top-0 bottom-0 display-none"></div>
-        <h4 class="zFont-lg top-0 text4 boldText index-3">{zThis z="Holders List"}</h4>
-        <a href="#modalNewHolder" id="newHolderClick" class="zButton index-3 primary">
-            <i class="fas fa-plus-square right-10"></i>
-            {zThis z="Add New Holder"}
-        </a>
+        <div class="z-list-head">
+            <a href="#modalNewHolder" id="newHolderClick" class="zButton index-3 primary"><i class="fas fa-plus" aria-hidden="true"></i>{zThis z="New"}</a>
+            <h4 class="zFont-lg text4 boldText index-3">{zThis z="Holders List"}</h4>
+        </div>
         <div class="top-20"></div>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="holderTable">
-            {capture assign=zExtraFilters}[{ldelim}"key":"partial","label":{$zThis->value("Partial Type")|json_encode},"column":0,"type":"text","attribute":"data-partials"{rdelim}]{/capture}
+            {capture assign=zExtraFilters}[{ldelim}"key":"partial","label":{$zThis->value("Partial Type")|json_encode|raw},"column":0,"type":"text","attribute":"data-partials"{rdelim}]{/capture}
             <table data-z-filters="{$zExtraFilters|escape:'html'}" class="zTable" no_sort="2-4">
                 <thead>
                     <tr>

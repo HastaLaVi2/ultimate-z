@@ -188,7 +188,7 @@ class zTools {
 
                 $final .= "<option value='" . $rank . "' "
                        . ((isset($id_rank) && $id_rank == $rank) ? "selected" : "")
-                       . ">".$trans[0]["value"]."</option>";
+                       . ">" . htmlspecialchars((string) $trans[0]["value"]) . "</option>";
             }
         }
 
@@ -199,13 +199,13 @@ class zTools {
     public function zToolsFormWarning($success = NULL, $error = NULL) {
         if(!empty($error)) {
         	echo "<div class='zShow-alert alertBack whiteText animation zAlert bottom-20 font-16'>" . $error
-                . "<div class='floatingTheRight'><i class='hollyMid far fa-times'></i></div>"
+                . "<div class='floatingTheRight'><i class='hollyMid fas fa-xmark'></i></div>"
                 . "<div class='zTog-alert pointThis floatingTheRight' style='z-index:5;height:100%;width:30px'></div></div>";
         }
 
         if(!empty($success)) {
         	echo "<div class='zShow-alert succBack whiteText animation zAlert bottom-20 font-16'>" . $success
-                . "<div class='floatingTheRight'><i class='hollyMid far fa-times'></i></div>"
+                . "<div class='floatingTheRight'><i class='hollyMid fas fa-xmark'></i></div>"
                 . "<div class='zTog-alert pointThis floatingTheRight' style='z-index:5;height:100%;width:30px'></div></div>";
         }
     }

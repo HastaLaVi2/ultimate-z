@@ -42,7 +42,8 @@ class zAddress {
         # assign all properties.
         if (!empty($query)) {
             $this->name = $query[0]["name"];
-            $this->address = $query[0]["address_line_1"] . "<br>" . $query[0]["address_line_2"];
+            # HTML: the two lines, escaped, one under the other
+            $this->address = htmlspecialchars((string) $query[0]["address_line_1"]) . "<br>" . htmlspecialchars((string) $query[0]["address_line_2"]);
             $this->line_1 = $query[0]["address_line_1"];
             $this->line_2 = $query[0]["address_line_2"];
             $this->country = $query[0]["country"];

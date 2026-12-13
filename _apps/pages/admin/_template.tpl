@@ -22,15 +22,10 @@
 {block name="zContent" append}
     <div class="col-12">
         <div class="whiteBack rad-big pad-20 zFont-md">
-            <div class="index-3">
-                <div class="zCol-4 colTop" zMob-1024="zCol-12">
-                    <h4 class="zFont-lg top-0 text4 boldText index-3">{zThis z="Page List"}</h4>
-                </div>
+            <div class="z-list-head">
+                <a href="{$zContent->srcFull["_main"]}_admin/layouts/pages/create/" class="zButton index-3 zHov-zShadow5 primary sweet zFont-md"><i class="fas fa-plus" aria-hidden="true"></i>{zThis z="New"}</a>
+                <h4 class="zFont-lg text4 boldText index-3">{zThis z="Page List"}</h4>
             </div>
-            <a href="{$zContent->srcFull["_main"]}_admin/layouts/pages/create/" class="zButton index-3 zHov-zShadow5 primary sweet zFont-md">
-                <i class="fas fa-plus-square right-10"></i>
-                {zThis z="Add New Page"}
-            </a>
             <div class="top-20"></div>
             <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
             <div id="pagesTable">

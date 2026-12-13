@@ -304,14 +304,14 @@
         window.next = true;
         $("[id^=SvgjsSvg]").remove();
 
-        apexBarCreate("#chart-profile-visit", 7, {json_encode($zTools->zToolsViewsTotalForPeriod("7"))});
+        apexBarCreate("#chart-profile-visit", 7, {json_encode($zTools->zToolsViewsTotalForPeriod("7"))|raw});
         pageCharts();
         {if $z->eCommerce == "enabled"}
         apexLineCreate(
             "#chart-totalOrders",
             12,
-            {json_encode($zOrderTools->zOrderTotalForPeriod("12"))},
-            "#5350e9", "{zThis z="Order"}", {json_encode($zOrderTools->zOrderGetPricesForPeriod("12"))}
+            {json_encode($zOrderTools->zOrderTotalForPeriod("12"))|raw},
+            "#5350e9", "{zThis z="Order"}", {json_encode($zOrderTools->zOrderGetPricesForPeriod("12"))|raw}
         );
         {/if}
 

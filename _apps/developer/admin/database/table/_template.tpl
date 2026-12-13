@@ -36,10 +36,10 @@
     {else}
         <div class="whiteBack rad-big pad-20 zFont-md">
             {* same layout as the other list pages: title, add button, then a zTable *}
-            <h4 class="zFont-lg top-0 text4 boldText index-3">{$dbTable|escape:'html'} · <span id="zdbInfo"></span></h4>
-            <a href="#" id="zdbAdd" class="zButton index-3 primary">
-                <i class="fas fa-plus-square right-10"></i>{zThis z="Add Row"}
-            </a>
+            <div class="z-list-head">
+                <a href="#" id="zdbAdd" class="zButton index-3 primary"><i class="fas fa-plus" aria-hidden="true"></i>{zThis z="New"}</a>
+                <h4 class="zFont-lg text4 boldText index-3">{$dbTable|escape:'html'} · <span id="zdbInfo"></span></h4>
+            </div>
             <div class="top-20"></div>
             {if !$dbPrimaryKey}
                 <div class="zdb-meta bottom-10">{zThis z="This table has no primary key: a row is matched by all of its values, and only the first match is changed."}</div>

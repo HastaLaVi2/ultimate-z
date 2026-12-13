@@ -223,15 +223,15 @@
 <script src="{$zContent->srcFull.scripts}/z-table-filters.js?v={$zTableFilterVersion}"></script>
 <script>
 window.zTableFilterText = {
-    'Filters': {$zThis->value("Filters")|json_encode}, 'Field': {$zThis->value("Field")|json_encode}, 'Condition': {$zThis->value("Condition")|json_encode},
-    'Value': {$zThis->value("Value")|json_encode}, 'Add filter': {$zThis->value("Add filter")|json_encode}, 'Clear filters': {$zThis->value("Clear filters")|json_encode},
-    'Apply filter': {$zThis->value("Apply filter")|json_encode}, 'Close': {$zThis->value("Close")|json_encode},
-    'Remove filter': {$zThis->value("Remove filter")|json_encode}, 'Choose a value': {$zThis->value("Choose a value")|json_encode},
-    'Yes': {$zThis->value("Yes")|json_encode}, 'No': {$zThis->value("No")|json_encode},
-    'eq': {$zThis->value("equals")|json_encode}, 'ne': {$zThis->value("does not equal")|json_encode}, 'contains': {$zThis->value("contains")|json_encode},
-    'starts': {$zThis->value("starts with")|json_encode}, 'gt': {$zThis->value("greater than / after")|json_encode}, 'gte': {$zThis->value("at least / on or after")|json_encode},
-    'lt': {$zThis->value("less than / before")|json_encode}, 'lte': {$zThis->value("at most / on or before")|json_encode},
-    'empty': {$zThis->value("is empty")|json_encode}, 'notempty': {$zThis->value("is not empty")|json_encode}
+    'Filters': {$zThis->value("Filters")|json_encode|raw}, 'Field': {$zThis->value("Field")|json_encode|raw}, 'Condition': {$zThis->value("Condition")|json_encode|raw},
+    'Value': {$zThis->value("Value")|json_encode|raw}, 'Add filter': {$zThis->value("Add filter")|json_encode|raw}, 'Clear filters': {$zThis->value("Clear filters")|json_encode|raw},
+    'Apply filter': {$zThis->value("Apply filter")|json_encode|raw}, 'Close': {$zThis->value("Close")|json_encode|raw},
+    'Remove filter': {$zThis->value("Remove filter")|json_encode|raw}, 'Choose a value': {$zThis->value("Choose a value")|json_encode|raw},
+    'Yes': {$zThis->value("Yes")|json_encode|raw}, 'No': {$zThis->value("No")|json_encode|raw},
+    'eq': {$zThis->value("equals")|json_encode|raw}, 'ne': {$zThis->value("does not equal")|json_encode|raw}, 'contains': {$zThis->value("contains")|json_encode|raw},
+    'starts': {$zThis->value("starts with")|json_encode|raw}, 'gt': {$zThis->value("greater than / after")|json_encode|raw}, 'gte': {$zThis->value("at least / on or after")|json_encode|raw},
+    'lt': {$zThis->value("less than / before")|json_encode|raw}, 'lte': {$zThis->value("at most / on or before")|json_encode|raw},
+    'empty': {$zThis->value("is empty")|json_encode|raw}, 'notempty': {$zThis->value("is not empty")|json_encode|raw}
 };
 </script>
 {/if}

@@ -119,7 +119,7 @@
                 <i class="fas fa-trash-alt padR-5"></i> {zThis z="delete"}
             </span>
         </div>
-        {capture assign=zExtraFilters}[{ldelim}"key":"kind","label":{$zThis->value("Type")|json_encode},"column":1,"type":"select","attribute":"data-z-kind","options":[{ldelim}"value":"folder","label":{$zThis->value("Folder")|json_encode}{rdelim},{ldelim}"value":"file","label":{$zThis->value("File")|json_encode}{rdelim}]{rdelim},{ldelim}"key":"extension","label":{$zThis->value("File Extension")|json_encode},"column":1,"type":"select","attribute":"data-z-extension"{rdelim}]{/capture}
+        {capture assign=zExtraFilters}[{ldelim}"key":"kind","label":{$zThis->value("Type")|json_encode|raw},"column":1,"type":"select","attribute":"data-z-kind","options":[{ldelim}"value":"folder","label":{$zThis->value("Folder")|json_encode|raw}{rdelim},{ldelim}"value":"file","label":{$zThis->value("File")|json_encode|raw}{rdelim}]{rdelim},{ldelim}"key":"extension","label":{$zThis->value("File Extension")|json_encode|raw},"column":1,"type":"select","attribute":"data-z-extension"{rdelim}]{/capture}
         <table data-z-filters="{$zExtraFilters|escape:'html'}" class="zTable" no_sort="0">
             <thead>
                 <tr>

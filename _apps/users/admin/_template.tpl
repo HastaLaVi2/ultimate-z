@@ -106,7 +106,7 @@
             </label>
             <select name='rank' class='top-0 bottom-0 pad-10' id='rank'>
                 <option disabled>{zThis z="Choose..."}</option>
-                {$zTools->zToolsGetRanks($zContent->language->id)}
+                {$zTools->zToolsGetRanks($zContent->language->id)|raw}
             </select>
         </div>
         <div class='help-box top-10 bottom-10 rad-small'></div>

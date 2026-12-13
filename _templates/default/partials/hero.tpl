@@ -8,7 +8,7 @@
         {if $ztHome}
             <span class="zt-chip">{$z->name|escape}</span>
         {/if}
-        <h1 class="zt-title">{$zPage->name|escape|regex_replace:'/^(\S+)/u':'<b>$1</b>'}</h1>
+        <h1 class="zt-title">{$zPage->name|escape|regex_replace:'/^(\S+)/u':'<b>$1</b>'|raw}</h1>
         {if $zPage->meta && $zPage->meta !== "" && $zPage->meta !== $z->name}
             <p class="zt-lead">{$zPage->meta|escape}</p>
         {/if}
