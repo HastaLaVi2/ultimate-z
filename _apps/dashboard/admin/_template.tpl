@@ -18,6 +18,10 @@
 {block name="zContent" append}
     <style>
         .zd { display: flex; flex-direction: column; gap: 20px; }
+        .zd-top { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
+        .zd-user { flex: 0 0 300px; max-width: 100%; }
+        .zd-user > div { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+        .zd-top .zd-filter { flex: 1 1 520px; min-width: 0; align-content: center; }
         .zd-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
         .zd-filter-title { display: flex; align-items: center; gap: 14px; min-width: 240px; }
         .zd-filter-title i { font-size: 20px; }
@@ -69,7 +73,8 @@
     </style>
 
     <div class="widthAll zd">
-        {include file="dashboard/admin/_partials/user_card.tpl"}
+        <div class="zd-top">
+        <div class="zd-user">{include file="dashboard/admin/_partials/user_card.tpl"}</div>
 
         {* the date range: every box, chart and list below follows it *}
         <div class="whiteBack rad-big pad-20 zd-filter">
@@ -98,6 +103,7 @@
                     <button type="button" class="zd-preset {if $zDash->range == $key}is-active back5 whiteText{else}text4 zHov-grayBack1{/if}" data-range="{$key}">{zThis z=$label}</button>
                 {/foreach}
             </div>
+        </div>
         </div>
 
         {* the stat boxes, compared with the previous period of the same length *}
