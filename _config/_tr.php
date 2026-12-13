@@ -751,3 +751,6 @@ $lang["Best-selling Products"] = "En Çok Satan Ürünler";
 $lang["Top Customers"] = "En İyi Müşteriler";
 $lang["Latest Users"] = "Son Üyeler";
 $lang["No data for this period."] = "Bu dönem için veri yok.";
+$lang["Columns"] = "Sütunlar";
+$lang["Default columns"] = "Varsayılan sütunlar";
+$lang["Created"] = "Oluşturulma";

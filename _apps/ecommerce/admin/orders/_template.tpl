@@ -25,7 +25,7 @@
         <h4 class="zFont-lg top-0 text4 boldText index-3">{if $z->eCommerce_type == "reservation"}{zThis z="Reservation List"}{else}{zThis z="Order List"}{/if}</h4>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="orderTable">
-            <table class="zTable" no_sort="6-7">
+            <table class="zTable" no_sort="{if $z->eCommerce_type == "reservation"}8-9{else}7-8{/if}">
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -34,6 +34,7 @@
                         <th>{zThis z="City"}</th>
                         {if $z->eCommerce_type == "reservation"}<th>{zThis z="Daterange"}</th>{/if}
                         <th data-z-filter-type="date">{zThis z="Date"}</th>
+                        <th data-z-filter="off" data-z-col="optional" data-z-col-default="hidden">{zThis z="Total"}</th>
                         <th data-z-filter="off">{zThis z="View"}</th>
                         <th data-z-filter="off">{zThis z="Delete"}</th>
                     </tr>
@@ -56,6 +57,7 @@
                             </td>
                             {if $z->eCommerce_type == "reservation"}<td>{$order->dates[0]} - {$order->dates[2]}</td>{/if}
                             <td>{$order->date}</td>
+                            <td>{$order->currency->icon} {$order->price1}</td>
                             <td>
                                 <a href="{$zContent->srcFull["_main"]}_admin/e-commerce/orders/view_order/index.php?id_order={$order->id}" class="zButton zHov-zShadow5 primary sweet">
                                     {zThis z="View"}

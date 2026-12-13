@@ -30,14 +30,18 @@
             <div class="top-20"></div>
             <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
             <div id="pagesTable">
-                <table class="zTable" no_sort="4-5" data-z-filters='{$pageFilterFields|json_encode|escape:"html"}'>
+                <style>#pagesTable .remove_data { display: none; }</style>
+                <table class="zTable" no_sort="7-8" data-z-filters='{$pageFilterFields|json_encode|escape:"html"}'>
                     <thead>
                         <tr>
                             <th>ID</th>
                             <th data-z-filter-type="number">{zThis z="Sort"}</th>
                             <th>{zThis z="Name"}</th>
                             <th data-z-filter-type="select">{zThis z="Template"}</th>
-                            <th data-z-filter="off">{zThis z="Edit"}</th>
+                            <th data-z-filter="off" data-z-col="optional" data-z-col-default="hidden">{zThis z="Address"}</th>
+                            <th data-z-filter="off" data-z-col="optional" data-z-col-default="hidden">{zThis z="Status"}</th>
+                            <th data-z-filter="off" data-z-col="optional" data-z-col-default="hidden">{zThis z="Created"}</th>
+                            <th data-z-filter="off" data-z-col="fixed">{zThis z="Edit"}</th>
                             <th data-z-filter="off">{zThis z="Delete"}</th>
                         </tr>
                     </thead>
@@ -57,6 +61,9 @@
                                 </td>
                                 <td><span data-z-filter-value="{$page["page_name"]|escape}">{$page["page_name"]}</span> <br><small><a href="{zPageUrl ID=$page["id_page"]}" target="_blank">({zThis z="View Page"})</a></small></td>
                                 <td>{$page["template_name"]}</td>
+                                <td>{$page["url"]}</td>
+                                <td>{if $page["status"] == 1}{zThis z="Enabled"}{else}{zThis z="Disabled"}{/if}</td>
+                                <td>{$page["creation_date"]}</td>
                                 <td>
                                     <a href="{$zContent->srcFull["_main"]}_admin/layouts/pages/edit/index.php?id_page={$page["id_page"]}" class="zButton zHov-zShadow5 primary sweet">
                                         {zThis z="Edit"}
@@ -183,6 +190,12 @@
                     deleteClick();
                 });
                 item.on("datatable.sort", function(column, direction) {
+                    updateSort();
+                    $(".zTable").find("a").off("click").click(magicLinks);
+                    deleteClick();
+                });
+                // searching and filtering draw the rows again: bind them again
+                item.on("datatable.search", function() {
                     updateSort();
                     $(".zTable").find("a").off("click").click(magicLinks);
                     deleteClick();

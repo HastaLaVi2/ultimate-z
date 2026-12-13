@@ -69,6 +69,7 @@
             var jItem = $(item);
             var columns = jItem.attr("no_sort") ? { select: jItem.attr("no_sort").split("-"), sortable: false} : {};
             var filterSchema = window.ZTableFilters ? ZTableFilters.describe(item, i) : null;
+            var columnSchema = window.ZTableColumns ? ZTableColumns.describe(item) : null;
             var dataTable = new simpleDatatables.DataTable(item, {
                 perPage: jItem.attr("per_page") ? parseInt(jItem.attr("per_page")) : 10,
                 columns: [columns]
@@ -85,6 +86,7 @@
             jItem.find("a").click(magicLinks);
             window.zTables.push(dataTable);
             if (filterSchema) { ZTableFilters.attach(dataTable, filterSchema); }
+            if (columnSchema) { ZTableColumns.attach(dataTable, columnSchema); }
 
             if (jItem.width() > $("#zContent").width()) {
                 jItem.css({

@@ -751,3 +751,6 @@ $lang["Best-selling Products"] = "Best-selling Products";
 $lang["Top Customers"] = "Top Customers";
 $lang["Latest Users"] = "Latest Users";
 $lang["No data for this period."] = "No data for this period.";
+$lang["Columns"] = "Columns";
+$lang["Default columns"] = "Default columns";
+$lang["Created"] = "Created";

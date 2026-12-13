@@ -221,6 +221,11 @@
 {if $zAdmin}
 <link rel="stylesheet" href="{$zContent->srcFull.scripts}/z-table-filters.css?v={$zTableFilterVersion}">
 <script src="{$zContent->srcFull.scripts}/z-table-filters.js?v={$zTableFilterVersion}"></script>
+<script src="{$zContent->srcFull.scripts}/z-table-columns.js?v={$zTableFilterVersion}"></script>
+<script>
+window.zTableUser = {$zUser->id|default:0|json_encode|raw};
+window.zTableColumnText = { 'Columns': {$zThis->value("Columns")|json_encode|raw}, 'Default columns': {$zThis->value("Default columns")|json_encode|raw} };
+</script>
 <script>
 window.zTableFilterText = {
     'Filters': {$zThis->value("Filters")|json_encode|raw}, 'Field': {$zThis->value("Field")|json_encode|raw}, 'Condition': {$zThis->value("Condition")|json_encode|raw},
