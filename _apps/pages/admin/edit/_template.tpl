@@ -418,10 +418,10 @@
                             {/for}
                         </div>
                     </div>
-                    <div class="ButtonPos2 zGroup whiteBack padB-10 zBottom-0 pos-sticky index-2">
+                    <div class="ButtonPos2 whiteBack padB-10 zBottom-0 pos-sticky index-2" style="margin-top:24px; display:flex; gap:12px">
                         {if $zPage->id == 4}
-                            <button id="save_and_edit" class="zButton primary left-0 flex-1 right-5 save_and_edit" style="flex:1" zMob-590="zFont-sm pad-5">{zThis z="Save and edit the page"}</button>
-                            <button class="zButton primary left-0 flex-1 left-5" style="flex:1" zMob-590="zFont-sm pad-5">{zThis z="Save and add a new page"}</button>
+                            <button id="save_and_edit" class="zButton primary save_and_edit" style="flex:1" zMob-590="zFont-sm pad-5">{zThis z="Save and edit the page"}</button>
+                            <button class="zButton primary" style="flex:1" zMob-590="zFont-sm pad-5">{zThis z="Save and add a new page"}</button>
                         {else}
                             <button class="zButton primary block">{zThis z="Save"}</button>
                         {/if}
@@ -870,6 +870,14 @@
 
     // start all summernotes
     function summernoteStart(element, code) {
+        // skip editors already started and elements of another document (after a page change in
+        // the admin, Safari can still give elements of the loaded page: summernote fails on them)
+        element = element.filter(function() {
+            return this.ownerDocument === document && !$(this).next().hasClass("note-editor");
+        });
+        if (!element.length) {
+            return;
+        }
         element.summernote({
             lang: "{$zContent->language->four_code}",
             fontSizes: ['8', '9', '10', '11', '12', '14', '18', '24', '36', '48', '64', '82', '150'],
@@ -1292,11 +1300,21 @@
                 form.append("<input name='save_and_edit'>");
                 post_data = form.serialize();
                 ajax_request("POST", post_url, post_data, function(data) {
-                    window.history.pushState("", "", window.location.href.replace("create/", "edit/index.php?id_page="+data["id_page"]));
-                    location.reload();
+                    save_and_edit.removeAttr("clicked");
+                    $("#save_and_edit").removeAttr("clicked");
+                    if (data["type"] !== "success" || !data["id_page"]) { return; }
+                    // open the editor of the new page without leaving the admin (holders appear there)
+                    var editUrl = location.origin + location.pathname.replace(/create\/?$/, "edit/index.php") + "?id_page=" + data["id_page"];
+                    window.history.pushState({}, "", editUrl);
+                    updatePage(editUrl);
                 });
             } else {
                 ajax_request("POST", post_url, post_data, function(data) {
+                    // "Save and add a new page": an empty form for the next page
+                    if (data["type"] === "success" && /\/create\/?$/.test(location.pathname)) {
+                        updatePage(location.href);
+                        return;
+                    }
                     $("#pageAddress").load(window.location.href + " #pageAddress > *");
                     $("#navig").load(window.location.href + " #navig > *", function() {
                         $("#navig").find("a").click(magicLinks);

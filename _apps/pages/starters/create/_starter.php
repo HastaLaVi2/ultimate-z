@@ -74,7 +74,7 @@ class zPageStarter extends zPage {
                     $data = $zPageTools->zPageUpdate($data);
                     if ($data) {
                         $result["type"] = "success";
-                        $result["message"] = $zThis->value("Page created.") . " " . $zThis->value("Now go to the edit page.");
+                        $result["message"] = $zThis->value("Page created.");
                     }
                 } catch (Exception $e) {
                     $result["type"] = "error";

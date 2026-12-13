@@ -64,8 +64,12 @@ class zPageTools {
         $query = "";
 
         if (!empty($data)) {
-            # get zPage id from form.
-            $id_page = $data["id_page"];
+            # a new page sends only part of the form: the rest is empty
+            $data += array("remove_files" => "", "id_holder" => array(), "id_page_holder" => array(),
+                "categories" => array(), "change_subpage" => 0, "content" => array(), "images" => array(), "feature" => array());
+
+            # get zPage id from form (none for a new page).
+            $id_page = isset($data["id_page"]) && $data["id_page"] !== "" ? $data["id_page"] : null;
 
             # fet zPage url from form.
             $page_url = $data["page_url"];
@@ -78,6 +82,9 @@ class zPageTools {
 
             if (!empty($remove_files)) {
                 foreach ($remove_files as $file) {
+                    if ($file === "") {
+                        continue;
+                    }
                     $base_for_file = __DIR__ . "/../_media/uploads/" . $id_page . "/";
                     if (file_exists($base_for_file . $file)) {
                         $path_info = pathinfo($base_for_file . $file);
@@ -162,11 +169,11 @@ class zPageTools {
                 # if we are creating a zPage, we need to set a new id to our zPage.
                 # check he last biggest number on the database.
                 $check_id_page = $db->select("SELECT MAX(id_page) AS id_page FROM `zPages`;");
-                $check_sort_page = $db->select("SELECT * FROM zPages WHERE id_page > 1000 ORDER BY id_page");
 
-                # plus one to that number and insert a new zPage row.
+                # plus one to that number and insert a new zPage row, as the last page.
                 $id_page = $check_id_page[0]["id_page"] + 1;
-                $sort = count($check_sort_page) + 1;
+                $last_sort = $db->select("SELECT MAX(sort) AS sort FROM zPages WHERE area = 'front' AND id_page > 1000");
+                $sort = (int) $last_sort[0]["sort"] + 1;
                 $query .= "INSERT INTO `zPages` (id_page, url, area, id_template, subpage, status, sort, creation_date, is_product, is_all, all_options) VALUES ('$id_page', '$page_url', 'front', '$id_template', '$subpage', 1, '$sort', CURRENT_TIMESTAMP, '$is_product', '$is_all', '$all_options');";
             } else {
                 # if we are editing a zPage, we need to update some values.
@@ -308,11 +315,11 @@ class zPageTools {
                     throw new Exception($zThis->value("The information is missing."));
                 }
 
-                if ($data["content"][$id_lang]) {
+                if (!empty($data["content"][$id_lang])) {
                     $holder_content = array_map("trim", $data["content"][$id_lang]);
                 }
 
-                if ($data["images"][$id_lang]) {
+                if (!empty($data["images"][$id_lang])) {
                     $images = array_map("trim", $data["images"][$id_lang]);
                 }
 
@@ -359,7 +366,7 @@ class zPageTools {
 
                 foreach ($zFeatureTools->zFeatureGetAll($id_lang) as $fet) {
                     $id_feature = $fet->id;
-                    $fetAr = $data["feature"][$id_feature];
+                    $fetAr = isset($data["feature"][$id_feature]) ? $data["feature"][$id_feature] : null;
 
                     # do we have this feature assigned on this page already?
                     $checkFet = $db->select("SELECT * FROM zProductFeatures WHERE id_feature = '$id_feature' AND id_page = '$id_page'");
@@ -372,7 +379,7 @@ class zPageTools {
                     }
 
                     foreach ($prepare as $id_lang) {
-                        $value = $fetAr[$id_lang];
+                        $value = isset($fetAr[$id_lang]) ? $fetAr[$id_lang] : "";
 
                         if (gettype($value) == "array") {
                             $value = implode(";", $value);
@@ -487,6 +494,10 @@ class zPageTools {
         what does it do   : this function is used to delete a zPage.
         returns           : PHP BOOLEAN
     */
+    # numbers the site's own pages (id over 1000) 1, 2, 3… in their current order (closes gaps after
+    # a delete); the built-in pages (login, payment…) keep their sort of 0
+    const RENUMBER_SQL = "SET @zSort := 0; UPDATE zPages SET sort = (@zSort := @zSort + 1) WHERE area = 'front' AND id_page > 1000 ORDER BY sort, id_page;";
+
     public function zPageDelete(array $data) {
         $db = zDB::get();
         $zThis = zThis::get()->table;
@@ -522,15 +533,8 @@ class zPageTools {
             $query .= "DELETE FROM `zViewsPage` WHERE id_page = '$id_page';";
             $query .= "DELETE FROM `zViewsPageByUser` WHERE id_page = '$id_page';";
 
-            $find = $db->select("SELECT * FROM `zPages` WHERE id_page = '$id_page'");
-            $sort = $find[0]["sort"];
-            $selectSorters = $db->select("SELECT * FROM `zPages` WHERE sort > '$sort'");
-            if (!empty($selectSorters)) {
-                foreach ($selectSorters as $sorter) {
-                    $id = $sorter["id_page"];
-                    $query .= "UPDATE zPages SET sort=sort-1 WHERE id_page = '$id';";
-                }
-            }
+            # the remaining pages are numbered again: 1, 2, 3… without gaps
+            $query .= self::RENUMBER_SQL;
 
             $result = $db->execute($query);
 
