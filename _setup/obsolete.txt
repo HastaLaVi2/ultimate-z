@@ -1174,3 +1174,7 @@ _scripts/vanillajs-datepicker/datepicker.css
 _scripts/vanillajs-datepicker/datepicker.min.css
 _scripts/vanillajs-datepicker/index.php
 _scripts/vanillajs-datepicker/info.php
+# after 0.4.9: the old dashboard statistics (replaced by zDashboardStats)
+_admin/stats.php
+_apps/dashboard/admin/_partials/statistics.tpl
+_apps/dashboard/api/stats.php

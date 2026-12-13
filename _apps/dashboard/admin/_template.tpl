@@ -69,6 +69,8 @@
     </style>
 
     <div class="widthAll zd">
+        {include file="dashboard/admin/_partials/user_card.tpl"}
+
         {* the date range: every box, chart and list below follows it *}
         <div class="whiteBack rad-big pad-20 zd-filter">
             <div class="zd-filter-row">
@@ -130,12 +132,9 @@
                 <h4 class="zFont-lg text4 boldText">{zThis z="Views and Visitors"}</h4>
                 <div id="zdViews"></div>
             </div>
-            <div class="zd-span-4" style="display:flex; flex-direction:column; gap:20px">
-                {include file="dashboard/admin/_partials/user_card.tpl"}
-                <div class="whiteBack rad-big zd-card" style="flex:1">
-                    <h4 class="zFont-lg text4 boldText">{zThis z="Views by Weekday"}</h4>
-                    <div id="zdWeekdays"></div>
-                </div>
+            <div class="whiteBack rad-big zd-card zd-span-4">
+                <h4 class="zFont-lg text4 boldText">{zThis z="Views by Weekday"}</h4>
+                <div id="zdWeekdays"></div>
             </div>
         </div>
 
@@ -362,7 +361,7 @@
         });
 
         zdChart("zdWeekdays", {
-            chart: { type: "bar", height: 190 },
+            chart: { type: "bar", height: 300 },
             series: [{ name: "{zThis z="Page Views"}", data: data.weekdays }],
             colors: ["#9694ff"],
             plotOptions: { bar: { borderRadius: 4, columnWidth: "55%" } },
