@@ -28,7 +28,7 @@
         {assign var="zhCover" value=$page->zPageGetCoverImage($zContent->language->id)}
         <a class="zh-tile zt-tone-{$smarty.foreach.tiles.index % 5}{if $smarty.foreach.tiles.first} zh-tile-big{/if}" href="{$zContent->srcFull["main"]}{$page->url|regex_replace:"/^\\//":""}">
             {if $zhCover}<img src="{$zContent->srcFull["media"]}/{$zhCover}" alt="" loading="lazy">{/if}
-            <span class="zh-tile-name">{$page->name|escape|regex_replace:"/^(\\S+)/u":"<b>$1</b>"}</span>
+            <span class="zh-tile-name">{$page->name|escape|regex_replace:"/^(\\S+)/u":"<b>$1</b>"|raw}</span>
         </a>
     {/foreach}
 </section>

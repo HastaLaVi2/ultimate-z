@@ -14,7 +14,7 @@
  *}
 
 <!-- form validation -->
-<script src="{$zContent->srcFull["scripts"]}/jquery/jquery.validate.min.js"></script>
+<script src="{zLibrary id="jquery" file="assets/jquery.validate.min.js"}"></script>
 <script type="text/javascript">
 var formMessages = {
     req: "{zThis z='Please fill out the field.'}",

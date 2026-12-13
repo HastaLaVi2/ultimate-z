@@ -16,21 +16,20 @@
 {extends file="_main.tpl"}
 
 {block name="zTop" append}
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/simple-datatables/style.css">
+    <link rel="stylesheet" href="{zLibrary id="simple-datatables" file="assets/style.css"}">
 {/block}
 
 {block name="zContent" append}
     <div class="whiteBack rad-big pad-20 zFont-md">
         <div class="width-80 pad-10 top-0 bottom-0 display-none"></div>
-        <h4 class="zFont-lg top-0 text4 boldText index-3">{zThis z="Product Features List"}</h4>
-        <a href="#modalNewFeature" id="newFeatureClick" class="zButton index-3 primary">
-            <i class="fas fa-plus-square right-10"></i>
-            {zThis z="Add New Feature"}
-        </a>
+        <div class="z-list-head">
+            <a href="#modalNewFeature" id="newFeatureClick" class="zButton index-3 primary"><i class="fas fa-plus" aria-hidden="true"></i>{zThis z="New"}</a>
+            <h4 class="zFont-lg text4 boldText index-3">{zThis z="Product Features List"}</h4>
+        </div>
         <div class="top-20"></div>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="featureTable">
-            {capture assign=zExtraFilters}[{ldelim}"key":"multiple","label":{$zThis->value("Multiple")|json_encode},"column":0,"type":"boolean","attribute":"data-multi"{rdelim}]{/capture}
+            {capture assign=zExtraFilters}[{ldelim}"key":"multiple","label":{$zThis->value("Multiple")|json_encode|raw},"column":0,"type":"boolean","attribute":"data-multi"{rdelim}]{/capture}
             <table data-z-filters="{$zExtraFilters|escape:'html'}" class="zTable" no_sort="4-5">
                 <thead>
                     <tr>

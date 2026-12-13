@@ -15,5 +15,5 @@
 
 {* Text: a block of rich text written in the editor *}
 <section class="zh zh-text">
-    <div class="zh-body">{$_1}</div>
+    <div class="zh-body">{$_1|raw}</div>
 </section>

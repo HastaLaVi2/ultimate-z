@@ -3,6 +3,7 @@
   "name": "Design",
   "icon": "fas fa-palette",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/layouts/design",
   "pages": [
     17,
@@ -52,5 +53,12 @@
       "template": "admin/templates/_template.tpl",
       "starter": "starters/templates/_starter.php"
     }
+  ],
+  "classes": [
+    "zFavicon"
+  ],
+  "dependencies": [
+    "filepond",
+    "simple-datatables"
   ]
 }

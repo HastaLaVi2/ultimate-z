@@ -16,360 +16,443 @@
 {extends file="_main.tpl"}
 
 {block name="zContent" append}
-    <div class="col-3 colTop padR-10 zMob-padB-20">
-        {include file="dashboard/admin/_partials/user_card.tpl"}
-        <div class="widthAll zMob-padB-20 padT-20">
-            {if $z->eCommerce == "enabled"}
-                <div class="whiteBack rad-big pad-0 zFont-md bottom-20">
-                    <h4 class="zFont-lg top-0 bottom-0 text4 boldText pad-20">{zThis z="Total Orders by Day"}</h4>
-                    <div class="widthAll padL-20 padR-100">
-                        {zThis z="Total Orders"}
-                        <span class="floatingTheRight rightText padR-20 boldText" style="color:#5350e9">
-                            {number_format($zOrderTools->zOrderGetAllNumber(), $z->cur_decimals, $z->cur_decimal_point, $z->cur_thousands_separator)}<br>
-                            ({$zOrderTools->zOrderGetAllPrices()})
-                        </span>
+    <style>
+        .zd { display: flex; flex-direction: column; gap: 20px; }
+        .zd-top { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
+        .zd-user { flex: 0 0 300px; max-width: 100%; }
+        .zd-user > div { height: 100%; display: flex; flex-direction: column; }
+        /* the name sits in the middle of the free space, the log out bar at the bottom */
+        .zd-user > div > div:first-child { margin: auto 0; padding-bottom: 40px; }
+        .zd-top .zd-filter { flex: 1 1 520px; min-width: 0; align-content: center; }
+        .zd-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+        .zd-filter-title { display: flex; align-items: center; gap: 14px; min-width: 240px; }
+        .zd-filter-title i { font-size: 20px; }
+        .zd-filter-title h4 { margin: 0; }
+        .zd-filter-title .zd-period { margin-top: 4px; }
+        .zd-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+        .zd-preset { border: 1px solid rgba(67, 94, 190, .25); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; line-height: 1.2; }
+        .zd-preset.is-active { border-color: transparent; }
+        .zd-custom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        #zdCustom input.zInput { width: 160px; margin: 0; }
+        .zd-custom .zButton { width: auto; margin: 0; padding-left: 18px; padding-right: 18px; }
+        .zd-custom label { font-size: 13px; font-weight: 600; }
+        .zd-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; width: 100%; }
+        .zd-group-title { margin: 6px 0 -6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+        .zd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+        .zd-box { display: flex; align-items: flex-start; gap: 14px; padding: 18px; min-width: 0; }
+        .zd-icon { flex: 0 0 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 17px; }
+        .zd-box-body { min-width: 0; flex: 1; }
+        .zd-label { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .zd-value { font-size: 22px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .zd-change { font-size: 12px; font-weight: 600; margin-top: 6px; }
+        .zd-change.up { color: #0a8f5a; }
+        .zd-change.down { color: #dc3545; }
+        .zd-change.flat, .zd-hint { color: #8a94a6; }
+        .zd-change span { font-weight: 400; color: #8a94a6; }
+        .zd-row { display: grid; gap: 20px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+        .zd-span-4 { grid-column: span 4; }
+        .zd-span-6 { grid-column: span 6; }
+        .zd-span-8 { grid-column: span 8; }
+        .zd-span-12 { grid-column: span 12; }
+        .zd-card { padding: 20px; min-width: 0; }
+        .zd-card h4 { margin: 0 0 12px; }
+        .zd-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .zd-card-head a h4 { font-size: 14px; }
+        .zd-list { list-style: none; margin: 0; padding: 0; }
+        .zd-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(138, 148, 166, .18); font-size: 14px; }
+        .zd-list li:first-child { border-top: 0; }
+        .zd-list .zd-main { flex: 1; min-width: 0; }
+        .zd-list .zd-main div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .zd-list .zd-sub { font-size: 12px; color: #8a94a6; }
+        .zd-list .zd-num { font-weight: 700; white-space: nowrap; text-align: right; }
+        .zd-bar { height: 6px; border-radius: 3px; background: rgba(67, 94, 190, .12); margin-top: 6px; overflow: hidden; }
+        .zd-bar i { display: block; height: 100%; background: #435ebe; border-radius: 3px; }
+        .zd-rank { flex: 0 0 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+        .zd-empty { color: #8a94a6; font-size: 14px; padding: 24px 0; text-align: center; }
+        .zd-badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(67, 94, 190, .12); color: #435ebe; white-space: nowrap; }
+        @media (max-width: 1200px) { .zd-span-4 { grid-column: span 6; } .zd-span-8 { grid-column: span 12; } }
+        @media (max-width: 800px) { .zd-span-4, .zd-span-6, .zd-span-8 { grid-column: span 12; } #zdCustom input.zInput { width: 140px; } }
+    </style>
+
+    <div class="widthAll zd">
+        {* shown by the script below when the web server does not protect _apps (nginx without the rules in the README) *}
+        <div id="zdAppsOpen" class="rad-big pad-20" role="alert" style="display:none; background:#fff4e5; border:1px solid #f0a500; color:#7a4b00">
+            <b><i class="fas fa-triangle-exclamation"></i> {zThis z="Security warning"}</b><br>
+            {zThis z="The files of the applications (_apps) can be opened from the web. The web server does not read .htaccess: add the nginx rules from the README (nginx and Plesk)."}
+        </div>
+        <div class="zd-top">
+        <div class="zd-user">{include file="dashboard/admin/_partials/user_card.tpl"}</div>
+
+        {* the date range: every box, chart and list below follows it *}
+        <div class="whiteBack rad-big pad-20 zd-filter">
+            <div class="zd-filter-row">
+                <div class="zd-filter-title">
+                    <span class="zd-icon back5"><i class="fas fa-calendar-days"></i></span>
+                    <div>
+                        <h4 class="zFont-lg text4 boldText">{zThis z="Date Range"}</h4>
+                        <div class="zd-period zFont-sm text6">
+                            <b>{$zDash->from|date_format:"%d.%m.%Y"} – {$zDash->to|date_format:"%d.%m.%Y"}</b>
+                            · {$zDash->days} {zThis z="days"}
+                            · {zThis z="Previous period"}: {$zDash->prevFrom|date_format:"%d.%m.%Y"} – {$zDash->prevTo|date_format:"%d.%m.%Y"}
+                        </div>
                     </div>
-                    <div id="chart-totalOrders" class="left--22 right--10"></div>
                 </div>
-            {/if}
-            <div class="whiteBack rad-big pad-0 zFont-md">
-                <h4 class="zFont-lg top-0 bottom-0 text4 boldText pad-20 index-3">{zThis z="Views by Pages"}</h4>
-                {if isset($smarty.get.page_count)}{$start = $smarty.get.page_count}{else}{$start = 6}{/if}
-                {assign var=allPages value=$zPageTools->zPageGetAll($zContent->language->id, "front", null, null, null, null, [$start, 3])}
-                {assign var=allPagesCount value=$zPageTools->zPageGetAll($zContent->language->id, "front", null, null, null, null, null, [], true)}
-                {$pageStats = []}
-                {foreach from=$allPages item=page}
-                    {if $page->id > 1000}
-                        {$pageStats[] = $page}
+                <form class="zd-custom" id="zdCustom" autocomplete="off">
+                    <label for="zdFrom" class="text6">{zThis z="From"}</label>
+                    <input type="date" id="zdFrom" name="from" class="zInput" value="{$zDash->from}" max="{date('Y-m-d')}" required>
+                    <label for="zdTo" class="text6">{zThis z="To"}</label>
+                    <input type="date" id="zdTo" name="to" class="zInput" value="{$zDash->to}" max="{date('Y-m-d')}" required>
+                    <button type="submit" class="zButton primary">{zThis z="Apply"}</button>
+                </form>
+            </div>
+            <div class="zd-presets">
+                {foreach from=$zDashPresets key=key item=label}
+                    <button type="button" class="zd-preset {if $zDash->range == $key}is-active back5 whiteText{else}text4 zHov-grayBack1{/if}" data-range="{$key}">{zThis z=$label}</button>
+                {/foreach}
+            </div>
+        </div>
+        </div>
+
+        {* the stat boxes, compared with the previous period of the same length *}
+        {foreach from=$zDash->boxes() item=group}
+            <h5 class="zd-group-title text6">{$group.title}</h5>
+            <div class="zd-grid">
+                {foreach from=$group.boxes item=box}
+                    <div class="whiteBack rad-big zd-box">
+                        <span class="zd-icon" style="background: {$box.color}"><i class="{$box.icon}"></i></span>
+                        <div class="zd-box-body">
+                            <div class="zd-label text6">{$box.label}</div>
+                            <div class="zd-value text4" title="{$box.value}">{$box.value}</div>
+                            {if $box.change === false}
+                                {if $box.hint}<div class="zd-change zd-hint">{$box.hint}</div>{/if}
+                            {elseif $box.change === null}
+                                <div class="zd-change up"><i class="fas fa-arrow-up"></i> {zThis z="New"} <span>{zThis z="vs previous period"}</span></div>
+                            {elseif $box.change > 0}
+                                <div class="zd-change up"><i class="fas fa-arrow-up"></i> %{$box.change} <span>{zThis z="vs previous period"}</span></div>
+                            {elseif $box.change < 0}
+                                <div class="zd-change down"><i class="fas fa-arrow-down"></i> %{$box.change * -1} <span>{zThis z="vs previous period"}</span></div>
+                            {else}
+                                <div class="zd-change flat"><i class="fas fa-minus"></i> %0 <span>{zThis z="vs previous period"}</span></div>
+                            {/if}
+                        </div>
+                    </div>
+                {/foreach}
+            </div>
+        {/foreach}
+
+        <div class="zd-row">
+            <div class="whiteBack rad-big zd-card zd-span-8">
+                <h4 class="zFont-lg text4 boldText">{zThis z="Views and Visitors"}</h4>
+                <div id="zdViews"></div>
+            </div>
+            <div class="whiteBack rad-big zd-card zd-span-4">
+                <h4 class="zFont-lg text4 boldText">{zThis z="Views by Weekday"}</h4>
+                <div id="zdWeekdays"></div>
+            </div>
+        </div>
+
+        {if $zDash->eCommerce()}
+            <div class="zd-row">
+                <div class="whiteBack rad-big zd-card zd-span-6">
+                    <h4 class="zFont-lg text4 boldText">{zThis z="Orders and Revenue"}</h4>
+                    <div id="zdOrders"></div>
+                </div>
+                <div class="whiteBack rad-big zd-card zd-span-6" style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+                    <div>
+                        <h4 class="zFont-lg text4 boldText">{zThis z="Order Statuses"}</h4>
+                        <div id="zdStatuses"></div>
+                    </div>
+                    <div>
+                        <h4 class="zFont-lg text4 boldText">{zThis z="Payment Methods"}</h4>
+                        <div id="zdPayments"></div>
+                    </div>
+                </div>
+            </div>
+        {/if}
+
+        <div class="zd-row">
+            <div class="whiteBack rad-big zd-card zd-span-6">
+                <h4 class="zFont-lg text4 boldText">{zThis z="Top Pages"}</h4>
+                {$topPages = $zDash->topPages(8)}
+                {if $topPages}
+                    <ul class="zd-list">
+                        {foreach from=$topPages item=page key=key}
+                            <li>
+                                <span class="zd-rank back7 text4">{$key + 1}</span>
+                                <div class="zd-main">
+                                    <div class="boldText text4">
+                                        {if $page.id > 1000}<a href="{zPageUrl ID=5}/index.php?id_page={$page.id}" class="text4">{$page.name}</a>{else}{$page.name}{/if}
+                                    </div>
+                                    <div class="zd-sub">{$page.url}</div>
+                                    <div class="zd-bar"><i style="width: {$page.share}%"></i></div>
+                                </div>
+                                <div class="zd-num text4">{$zDash->number($page.views)}<div class="zd-sub">%{$page.share}</div></div>
+                            </li>
+                        {/foreach}
+                    </ul>
+                {else}
+                    <div class="zd-empty">{zThis z="No data for this period."}</div>
+                {/if}
+            </div>
+            <div class="whiteBack rad-big zd-card zd-span-6">
+                <h4 class="zFont-lg text4 boldText">{zThis z="New Users"}</h4>
+                <div id="zdUsers"></div>
+                {$latestUsers = $zDash->latestUsers(4)}
+                {if $latestUsers}
+                    <ul class="zd-list">
+                        {foreach from=$latestUsers item=user}
+                            <li>
+                                <span class="zd-rank back7 text4"><i class="fas fa-user"></i></span>
+                                <div class="zd-main">
+                                    <div class="boldText text4">{$user.name}</div>
+                                    <div class="zd-sub">{$user.email}</div>
+                                </div>
+                                <div class="zd-sub">{$user.date|date_format:"%d.%m.%Y %H:%M"}</div>
+                            </li>
+                        {/foreach}
+                    </ul>
+                {/if}
+            </div>
+        </div>
+
+        {if $zDash->eCommerce()}
+            <div class="zd-row">
+                <div class="whiteBack rad-big zd-card zd-span-4">
+                    <h4 class="zFont-lg text4 boldText">{zThis z="Best-selling Products"}</h4>
+                    {$topProducts = $zDash->topProducts(5)}
+                    {if $topProducts}
+                        <ul class="zd-list">
+                            {foreach from=$topProducts item=product key=key}
+                                <li>
+                                    <span class="zd-rank back7 text4">{$key + 1}</span>
+                                    <div class="zd-main">
+                                        <div class="boldText text4"><a href="{zPageUrl ID=5}/index.php?id_page={$product.id}" class="text4">{$product.name}</a></div>
+                                        <div class="zd-sub">{$product.orders} {zThis z="Orders"}</div>
+                                    </div>
+                                    <div class="zd-num text4">{$product.revenue}</div>
+                                </li>
+                            {/foreach}
+                        </ul>
+                    {else}
+                        <div class="zd-empty">{zThis z="No data for this period."}</div>
                     {/if}
-                {/foreach}
-                <input type="hidden" id="startTabs" value="{$start}">
-                <div id="statsTabs">
-                    {foreach from=$pageStats key=key item=page}
-                        <div id="chartParent-{$page->id}" color="{if ($key+1) % 3 == 0}#dc3545{elseif ($key+1) % 2 == 0}#008b75{else}#5350e9{/if}">
-                            <div class="widthAll padL-20 padR-100">
-                                {$page->name}
-                                <span class="floatingTheRight padR-20 boldText" style="color: {if ($key+1) % 3 == 0}#dc3545{elseif ($key+1) % 2 == 0}#008b75{else}#5350e9{/if}">
-                                    {number_format($page->zPageGetViews(), $z->cur_decimals, $z->cur_decimal_point, $z->cur_thousands_separator)}
-                                </span>
-                            </div>
-                            <div id="chart-{$page->id}" class="left--22 right--10"></div>
-                        </div>
-                    {/foreach}
                 </div>
-                <div id="statsTabsNav" class="widthAll centerText pad-20 bottom-20 index-3">
-                    <div class="zDatePrev zCol-6 padR-5 {if $start == 6}gray2{else}pointThis text4{/if}">
-                        <div class="{if $start == 6}grayBack1{else}back7{/if} rad-small">
-                            <i class="fas fa-chevron-left"></i>
-                        </div>
+                <div class="whiteBack rad-big zd-card zd-span-4">
+                    <h4 class="zFont-lg text4 boldText">{zThis z="Top Customers"}</h4>
+                    {$topCustomers = $zDash->topCustomers(5)}
+                    {if $topCustomers}
+                        <ul class="zd-list">
+                            {foreach from=$topCustomers item=customer key=key}
+                                <li>
+                                    <span class="zd-rank back7 text4">{$key + 1}</span>
+                                    <div class="zd-main">
+                                        <div class="boldText text4">{$customer.name}</div>
+                                        <div class="zd-sub">{$customer.orders} {zThis z="Orders"}</div>
+                                    </div>
+                                    <div class="zd-num text4">{$customer.revenue}</div>
+                                </li>
+                            {/foreach}
+                        </ul>
+                    {else}
+                        <div class="zd-empty">{zThis z="No data for this period."}</div>
+                    {/if}
+                </div>
+                <div class="whiteBack rad-big zd-card zd-span-4">
+                    <div class="zd-card-head">
+                        <h4 class="zFont-lg text4 boldText">{zThis z="Latest Orders"}</h4>
+                        <a href="{zPageUrl ID=25}"><h4 class="text4 boldText">{zThis z="See All"} <i class="fas fa-chevron-right"></i></h4></a>
                     </div>
-                    <div class="zDateNext zCol-6 padL-5 {if $allPagesCount[1] > 3 && !((intval($start) + 3) > $allPagesCount[1])}pointThis text4{else}gray2{/if}">
-                        <div class="{if $allPagesCount[1] > 3 && !((intval($start) + 3) > $allPagesCount[1])}back7{else}grayBack1{/if} rad-small">
-                            <i class="fas fa-chevron-right"></i>
-                        </div>
-                    </div>
+                    {$latestOrders = $zDash->latestOrders(5)}
+                    {if $latestOrders}
+                        <ul class="zd-list">
+                            {foreach from=$latestOrders item=order}
+                                <li>
+                                    <div class="zd-main">
+                                        <div class="boldText text4"><a href="{zPageUrl ID=30}/?id_order={$order.id}" class="text4">#{$order.id} {$order.name}</a></div>
+                                        <div class="zd-sub">{$order.date|date_format:"%d.%m.%Y %H:%M"}</div>
+                                    </div>
+                                    <div class="zd-num text4">{$order.price}<div>{if $order.status}<span class="zd-badge">{$order.status}</span>{/if}</div></div>
+                                </li>
+                            {/foreach}
+                        </ul>
+                    {else}
+                        <div class="zd-empty">{zThis z="No data for this period."}</div>
+                    {/if}
                 </div>
             </div>
-        </div>
-    </div>
-    <div class="col-9 colTop">
-        {include file="dashboard/admin/_partials/statistics.tpl"}
-        <div class="widthAll padL-20 zMob-padB-20 padT-20 zMob-padT-0">
-            {if $z->eCommerce == "enabled"}
-            <div class="whiteBack rad-big pad-10 zFont-md bottom-20">
-                <h4 class="zFont-lg top-0 text4 boldText padLR-10 padT-10">{zThis z="Latest Orders"}</h4>
-                <a class="right-20 top-20 floatingTheRight" href="{zPageUrl ID=25}">
-                    <h4 class="zFont-lg top-0 bottom-0 text4 boldText">
-                        {zThis z="See All"} <i class="fas fa-chevron-right"></i>
-                    </h4>
-                </a>
-                <div>
-                {foreach from=$zOrderTools->zOrderGetAll($zContent->language->id, null, [0, 3], true) item=order key=key}
-                    <div class="zCol-4 padLR-10 padB-10" zMob-1000="zCol-12">
-                        <a href="{zPageUrl ID=30}/?id_order={$order->id}">
-                            <div class="back7 rad-mid pad-10 zFont-sm">
-                                <div class="boldText text5">{$order->zOrderGetUser()->nameSurname}</div>
-                                <div class="weight-400 gray3">{$order->date}</div>
-                                <div class="borderForm boldMin-1 boldNoB boldNoL boldNoR top-5 bottom-5"></div>
-                                <div class="boldText text5">{$order->currency->icon} {$order->price1}</div>
-                            </div>
-                        </a>
-                    </div>
-                {/foreach}
-                </div>
-            </div>
-            {/if}
-            <div class="whiteBack rad-big pad-20 zFont-md">
-                <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Total Views by Period"}</h4>
-                <div id="chart-profile-visit"></div>
-                <div class="widthAll centerText padT-20">
-                    <div class="zBarPrev zCol-6 padR-5 pointThis" onclick="barDatePrevClicker()"><div class="back7 rad-small"><i class="fas fa-chevron-left"></i></div></div>
-                    <div class="zBarNext zCol-6 padL-5 pointThis" onclick="barDateNextClicker()"><div class="back7 rad-small"><i class="fas fa-chevron-right"></i></div></div>
-                </div>
-            </div>
-        </div>
+        {/if}
+
+        {* chart data for the page script *}
+        <script type="application/json" id="zdData">{$zDash->json()|raw}</script>
     </div>
 {/block}
 
 {block name="zBottom" append}
-    <script src="{$zContent->srcFull["scripts"]}/apexcharts/apexcharts.min.js"></script>
+    <script src="{zLibrary id="apexcharts" file="assets/apexcharts.min.js"}"></script>
     <script>
-    $.ajax({
-        "async": false,
-        "url": "{$zContent->srcFull["scripts"]}/apexcharts/locales/{$zContent->language->iso_code}.json",
-        "dataType": "json",
-        "success": function (data) {
-            window.apexLang = data;
-        }
-    });
-
-    function dateTable(period, start) {
-        var months = window.apexLang.options.shortMonths;
-        var days = window.apexLang.options.days;
-        var date = new Date("{date('Y/m/d')}");
-        if (start) {
-            date.setDate(date.getDate() - start);
-        }
-
-        var table = [];
-
-        for (let i = 0; i <= (period-1); i++) {
-            table.push([days[date.getDay()] + "", date.getDate() + " " + months[date.getMonth()] + " " + date.getFullYear()]);
-            date.setDate(date.getDate() - 1);
-        }
-
-        return table;
-    }
-
-    function apexBarCreate(id, period, data, start, text) {
-        var table = dateTable(period, start);
-
-        var options = {
-            annotations: {
-                position: "back"
-            },
-            dataLabels: {
-                enabled:false
-            },
-            chart: {
-               locales: [window.apexLang],
-               defaultLocale: "{$zContent->language->iso_code}",
-                type: "bar",
-                height: 300
-            },
-            fill: {
-                opacity:1
-            },
-            plotOptions: {
-            },
-            series: [{
-                name: text ? text : "{zThis z="Visits"}",
-                data: data
-            }],
-            colors: "#435ebe",
-            xaxis: {
-                categories: table,
-            },
-        };
-        if ($(document.querySelector(id)).length) {
-            document.querySelector(id).innerHTML = "";
-            var element = new ApexCharts(document.querySelector(id), options);
-            element.render();
-        }
-    }
-
-    function apexLineCreate(id, period, data, color, text, data2) {
-        var table = dateTable(period);
-
-        var options = {
-        	series: [{
-        		name: text ? text : "{zThis z="Visits"}",
-        		data: data
-        	}],
-        	chart: {
-        		height: 80,
-        		type: "area",
-        		toolbar: {
-        			show:false,
-        		},
-        	},
-        	colors: [color],
-        	stroke: {
-        		width: 2,
-        	},
-        	grid: {
-        		show:false,
-        	},
-        	dataLabels: {
-        		enabled: false
-        	},
-        	xaxis: {
-        		type: "date",
-        		categories: table,
-        		axisBorder: {
-        			show:false
-        		},
-        		axisTicks: {
-        			show:false
-        		},
-                tooltip: {
-                    enabled: false
-                },
-        		labels: {
-        			show:false,
-        		}
-        	},
-        	show:false,
-        	yaxis: {
-        		labels: {
-        			show:false,
-        		},
-        	},
-        	tooltip: {
-        		x: {
-                    formatter: function(val, opts) {
-                        return data2 ? table[val-1] + "<br>" + data2[val-1] : table[val-1];
-                    }
-        		},
-        	},
-        };
-
-        var element = new ApexCharts(document.querySelector(id), options);
-        element.render();
-    }
-
-    function barDateNextClicker() {
-        window.barDate = window.barDate + (window.next == null ? 7 : 0);
+    if (!window.apexLang) {
         $.ajax({
-            url: "{$zContent->srcFull['admin']}/stats.php",
-            type: "post",
-            dataType: 'json',
-            data: { type:"bar", barDate:window.barDate },
-            error:function(result){
-                var hey = result.responseText.replace("'", "").replace("'", "");
-                apexBarCreate("#chart-profile-visit", 7, JSON.parse(hey), window.barDate);
-                window.barDate = window.barDate + 7;
-                window.next = true;
+            "async": false,
+            "url": "{zLibrary id="apexcharts" file="assets/locales/`$zContent->language->iso_code`.json"}",
+            "dataType": "json",
+            "success": function (data) {
+                window.apexLang = data;
             }
         });
     }
 
-    function barDatePrevClicker() {
-        window.barDate = window.barDate - (window.barDate - 7 >= 0 ? 7 : 0);
-        window.barDate = window.barDate - ((window.next !== null && window.barDate - 7 >= 0) ? 7 : 0);
-        $.ajax({
-            url: "{$zContent->srcFull['admin']}/stats.php",
-            type: "post",
-            dataType: 'json',
-            data: { type:"bar", barDate:window.barDate },
-            error:function(result){
-                var hey = result.responseText.replace("'", "").replace("'", "");
-                apexBarCreate("#chart-profile-visit", 7, JSON.parse(hey), window.barDate);
-                window.next = null;
-            }
-        });
+    // open the dashboard for another date range, without leaving the admin
+    function zdOpen(params) {
+        var url = location.pathname + "?" + $.param(params);
+        if (typeof updatePage === "function") {
+            window.history.pushState({}, "", url);
+            updatePage(url);
+        } else {
+            location.href = url;
+        }
     }
 
-    function pageCharts() {
-        $("#statsTabs").children().each(function() {
-            var id_page = $(this).attr("id").split("-")[1];
-            var color = $(this).attr("color");
+    // "2026-12-13" → "13 Ara", "2026-12" → "Ara 2026"
+    function zdLabel(key, monthly) {
+        var months = window.apexLang ? window.apexLang.options.shortMonths : ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        var parts = key.split("-");
+        return monthly ? months[Number(parts[1]) - 1] + " " + parts[0] : Number(parts[2]) + " " + months[Number(parts[1]) - 1];
+    }
 
-            if ($("#chart-" + id_page).length) {
-                $.ajax({
-                    url: "{$zContent->srcFull['admin']}/stats.php",
-                    type: "post",
-                    dataType: 'json',
-                    data: { type:"line", id_page:id_page },
-                    error:function(result){
-                        var hey = result.responseText.replace("'", "").replace("'", "");
-                        apexLineCreate(
-                            "#chart-" + id_page,
-                            12,
-                            JSON.parse(hey),
-                            color
-                        );
-                        $("#statsTabs").animate({ opacity: "1"});
-                        setTimeout(function() {
-                            $("#statsTabs").css("height", "auto");
-                        }, 500);
-                    }
-                });
-            }
-        });
+    // column charts show every label: keep about "most" of them so they do not overlap
+    function zdAxis(labels, most) {
+        var step = Math.max(1, Math.ceil(labels.length / most));
+        return {
+            categories: labels,
+            labels: { rotate: 0, formatter: function(value) {
+                var index = labels.indexOf(value);
+                return index % step === 0 ? value : "";
+            } }
+        };
+    }
+
+    function zdChart(id, options) {
+        var element = document.getElementById(id);
+        if (!element) { return; }
+        element.innerHTML = "";
+        options.chart = $.extend({
+            locales: window.apexLang ? [window.apexLang] : undefined,
+            defaultLocale: window.apexLang ? "{$zContent->language->iso_code}" : undefined,
+            toolbar: { show: false },
+            fontFamily: "inherit"
+        }, options.chart);
+        var chart = new ApexCharts(element, options);
+        chart.render();
+        window.zdCharts.push(chart);
+    }
+
+    // is _apps open to the web? (an application's app.json must answer 403, never its content)
+    function zdCheckApps() {
+        var box = document.getElementById("zdAppsOpen");
+        if (!box || !window.fetch) { return; }
+        fetch("{$zContent->srcFull['_main']}_apps/dashboard/app.json", { cache: "no-store", credentials: "omit" })
+            .then(function(response) { return response.ok ? response.text() : ""; })
+            .then(function(body) {
+                try { if (JSON.parse(body).id === "dashboard") { box.style.display = "block"; } } catch (e) {}
+            })
+            .catch(function() {});
     }
 
     function zPageJS() {
-        window.barDate = 7;
-        window.next = true;
-        $("[id^=SvgjsSvg]").remove();
+        if (!document.getElementById("zdData")) { return; }
+        zdCheckApps();
+        (window.zdCharts || []).forEach(function(chart) { try { chart.destroy(); } catch (e) {} });
+        window.zdCharts = [];
 
-        apexBarCreate("#chart-profile-visit", 7, {json_encode($zTools->zToolsViewsTotalForPeriod("7"))});
-        pageCharts();
-        {if $z->eCommerce == "enabled"}
-        apexLineCreate(
-            "#chart-totalOrders",
-            12,
-            {json_encode($zOrderTools->zOrderTotalForPeriod("12"))},
-            "#5350e9", "{zThis z="Order"}", {json_encode($zOrderTools->zOrderGetPricesForPeriod("12"))}
-        );
-        {/if}
+        var data = JSON.parse(document.getElementById("zdData").textContent);
+        var labels = data.labels.map(function(key) { return zdLabel(key, data.monthly); });
+        var weekdays = window.apexLang ? window.apexLang.options.shortDays.slice(1).concat(window.apexLang.options.shortDays.slice(0, 1)) : ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+        var previous = data.viewsPrevious.slice(-labels.length);
+        while (previous.length < labels.length) { previous.unshift(0); }
 
-        let tabNum = 0;
-        $(".zDateNext").click(function() {
-            if ($(this).hasClass("pointThis")) {
-                var start = $("#startTabs");
-                start.val(Number(start.val()) + 3);
-                window.history.replaceState("", "", update_url_param(window.location.href, "page_count", start.val()));
-
-                var prev = $(".zDatePrev");
-                if (!prev.hasClass("pointThis")) {
-                    prev.removeClass("gray2").addClass("pointThis text4");
-                    prev.children().eq(0).removeClass("grayBack1").addClass("back7");
-                }
-
-                var next = $(".zDateNext");
-                if (next.hasClass("pointThis") && Number(start.val()) + 3 > {$allPagesCount[1]}) {
-                    next.addClass("gray2").removeClass("pointThis text4");
-                    next.children().eq(0).addClass("grayBack1").removeClass("back7");
-                }
-
-                $("#statsTabs").css("height", $("#statsTabs").height() + "px").animate({ opacity: "0"});
-                $("#statsTabs").load(window.location.href + " #statsTabs > *", function() {
-                    pageCharts();
-                });
-            }
-        });
-        $(".zDatePrev").click(function() {
-            if ($(this).hasClass("pointThis")) {
-                var start = $("#startTabs");
-                start.val(Number(start.val()) - 3);
-                window.history.replaceState("", "", update_url_param(window.location.href, "page_count", start.val()));
-
-                var prev = $(".zDatePrev");
-                if (prev.hasClass("pointThis") && start.val() == 6) {
-                    prev.addClass("gray2").removeClass("pointThis text4");
-                    prev.children().eq(0).addClass("grayBack1").removeClass("back7");
-                }
-
-                var next = $(".zDateNext");
-                if (!next.hasClass("pointThis")) {
-                    next.removeClass("gray2").addClass("pointThis text4");
-                    next.children().eq(0).removeClass("grayBack1").addClass("back7");
-                }
-
-                $("#statsTabs").css("height", $("#statsTabs").height() + "px").animate({ opacity: "0"});
-                $("#statsTabs").load(window.location.href + " #statsTabs > *", function() {
-                    pageCharts();
-                });
-            }
+        zdChart("zdViews", {
+            chart: { type: "area", height: 330 },
+            series: [
+                { name: "{zThis z="Page Views"}", data: data.views },
+                { name: "{zThis z="Visitors"}", data: data.visitors },
+                { name: "{zThis z="Previous period"}", data: previous }
+            ],
+            colors: ["#435ebe", "#57caeb", "#b8bfd0"],
+            stroke: { curve: "smooth", width: [3, 2, 2], dashArray: [0, 0, 5] },
+            fill: { type: "gradient", gradient: { opacityFrom: .35, opacityTo: .02 } },
+            dataLabels: { enabled: false },
+            xaxis: { categories: labels, tickAmount: Math.min(labels.length, 12), labels: { rotate: 0, hideOverlappingLabels: true } },
+            yaxis: { min: 0, forceNiceScale: true, labels: { formatter: function(v) { return Math.round(v); } } },
+            legend: { position: "top", horizontalAlign: "right" }
         });
 
-        // remove additional apexcharts tags
-        var styleTags = $("head").find("style");
-        if (styleTags.length > 2) {
-            $(styleTags[styleTags.length-1]).remove();
+        zdChart("zdWeekdays", {
+            chart: { type: "bar", height: 300 },
+            series: [{ name: "{zThis z="Page Views"}", data: data.weekdays }],
+            colors: ["#9694ff"],
+            plotOptions: { bar: { borderRadius: 4, columnWidth: "55%" } },
+            dataLabels: { enabled: false },
+            xaxis: { categories: weekdays },
+            yaxis: { labels: { formatter: function(v) { return Math.round(v); } } }
+        });
+
+        zdChart("zdUsers", {
+            chart: { type: "bar", height: 200 },
+            series: [{ name: "{zThis z="New Users"}", data: data.users }],
+            colors: ["#ff7976"],
+            plotOptions: { bar: { borderRadius: 3, columnWidth: "60%" } },
+            dataLabels: { enabled: false },
+            xaxis: zdAxis(labels, 8),
+            tooltip: { x: { formatter: function(v, o) { return labels[o.dataPointIndex]; } } },
+            yaxis: { min: 0, forceNiceScale: true, labels: { formatter: function(v) { return Math.round(v); } } }
+        });
+
+        if (data.orders) {
+            zdChart("zdOrders", {
+                chart: { type: "line", height: 300 },
+                series: [
+                    { name: "{zThis z="Orders"}", type: "column", data: data.orders },
+                    { name: "{zThis z="Revenue"}", type: "line", data: data.revenue }
+                ],
+                colors: ["#5350e9", "#008b75"],
+                stroke: { width: [0, 3], curve: "smooth" },
+                plotOptions: { bar: { borderRadius: 3, columnWidth: "55%" } },
+                dataLabels: { enabled: false },
+                xaxis: zdAxis(labels, 8),
+                tooltip: { shared: true, intersect: false, x: { formatter: function(v, o) { return labels[o.dataPointIndex]; } } },
+                yaxis: [
+                    { min: 0, forceNiceScale: true, title: { text: "{zThis z="Orders"}" }, labels: { formatter: function(v) { return Math.round(v); } } },
+                    { opposite: true, min: 0, forceNiceScale: true, title: { text: "{zThis z="Revenue"}" }, labels: { formatter: function(v) { return data.currency + " " + Math.round(v); } } }
+                ],
+                legend: { position: "top", horizontalAlign: "right" }
+            });
+
+            var donut = function(id, set) {
+                if (!set.values.length) {
+                    document.getElementById(id).innerHTML = '<div class="zd-empty">{zThis z="No data for this period."}</div>';
+                    return;
+                }
+                zdChart(id, {
+                    chart: { type: "donut", height: 240 },
+                    series: set.values,
+                    labels: set.labels,
+                    colors: ["#435ebe", "#57caeb", "#ff7976", "#008b75", "#f0a500", "#9694ff", "#dc3545", "#5350e9"],
+                    legend: { position: "bottom" },
+                    dataLabels: { enabled: false },
+                    plotOptions: { pie: { donut: { size: "65%", labels: { show: true, total: { show: true, label: "{zThis z="Orders"}" } } } } }
+                });
+            };
+            donut("zdStatuses", data.statuses);
+            donut("zdPayments", data.payments);
         }
+
+        $(".zd-preset").off("click").on("click", function() {
+            zdOpen({ range: $(this).attr("data-range") });
+        });
+        $("#zdCustom").off("submit").on("submit", function(e) {
+            e.preventDefault();
+            zdOpen({ from: $("#zdFrom").val(), to: $("#zdTo").val() });
+        });
     }
     </script>
 {/block}

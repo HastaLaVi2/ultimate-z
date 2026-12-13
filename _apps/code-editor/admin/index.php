@@ -959,6 +959,8 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
         $("save").addEventListener("click", function() { save(); });
         document.addEventListener("keydown", function(e) {
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); }
+            // Esc closes the window in front (factory files, messages)
+            if (e.key === "Escape") { var ov = document.querySelectorAll(".overlay"); if (ov.length) { e.preventDefault(); ov[ov.length - 1].remove(); } }
         });
         window.addEventListener("beforeunload", function(e) { if (state.dirty) { e.preventDefault(); e.returnValue = ""; } });
 

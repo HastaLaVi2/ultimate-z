@@ -111,17 +111,19 @@ define("SUBFOLDER", "/");
 include "_config/zDB.php";
 
 spl_autoload_register(function ($class_name) {
-    // autoload the classes under "_classes" folder
-    $appClasses = array('zDBAdmin'=>'developer', 'zAppEditorGuard'=>'code-editor', 'zFavicon'=>'design', 'zNotifications'=>'notifications', 'zTranslationOverrides'=>'translations');
-    if (isset($appClasses[$class_name])) {
-        require_once __DIR__ . '/_apps/' . $appClasses[$class_name] . '/classes/' . $class_name . '.php';
-        return;
-    }
+    // the core classes in "_classes" first
     $classFile = str_replace("\\", "/", $class_name) . ".php";
     $classPath = realpath(__DIR__ . "/_classes/" . $classFile);
-
     if ($classPath !== false) {
         include $classPath;
+        return;
+    }
+    // then the classes the applications declare in their app.json ("classes")
+    if (preg_match('/^z[A-Za-z0-9_]+$/', $class_name)) {
+        $appClass = zApps::classFile($class_name, __DIR__);
+        if ($appClass && is_file($appClass)) {
+            require_once $appClass;
+        }
     }
 });
 
@@ -145,7 +147,9 @@ $zSmarty = zSmarty::create();
 // the templates were written for Smarty 3, where an undefined variable, key or property is just empty:
 // keep that (no warnings printed into the pages); errors in PHP code are still shown
 $zSmarty->muteUndefinedOrNullWarnings();
-$zSmarty->force_compile = true;
+// compile a template only when its file changed (Smarty checks the file times), not on every request
+$zSmarty->force_compile = false;
+$zSmarty->setCompileCheck(\Smarty\Smarty::COMPILECHECK_ON);
 $zSmarty->debugging = false;
 $zSmarty->caching = false;
 $zSmarty->cache_lifetime = 120;
@@ -618,6 +622,7 @@ if (isset($_SERVER["REQUEST_URI"])) {
     $zSmarty->assign('zNotificationsEnabled', $notificationsEnabled);
     $zSmarty->assign('zNotificationsToken', $notificationsEnabled ? $_SESSION['zNotificationsToken'] : '');
     $zSmarty->assign("zAppMenu", isset($zUser) ? $zApps->menu($zUser, $z) : array());
+    $zSmarty->assign("zActiveApp", isset($zPage) ? $zApps->activeApp($zPage, $_GET, $_POST) : null);
     $zSmarty->assign("z", $z);
     $zSmarty->assign("zThis", $zThis);
     $zSmarty->assign("zAdmin", $zAdmin);
@@ -639,9 +644,10 @@ if (isset($_SERVER["REQUEST_URI"])) {
     $zSmarty->assign("tempDirectory", $tempDirectory);
     // the version, from $version in _starters/back/preferences/_starter.php
     $zSmarty->assign("zVersion", zUpdate::currentVersion());
-    $zSmarty->assign("zTableFilterVersion", substr(hash("sha256", hash_file("sha256", __DIR__ . "/_scripts/z-table-filters.js") . hash_file("sha256", __DIR__ . "/_scripts/z-table-filters.css")), 0, 16));
-    $zSmarty->assign("zNavVersion", substr(hash_file("sha256", __DIR__ . "/_scripts/admin-navigation.css"), 0, 12));
-    $zSmarty->assign("zSpaVersion", substr(hash_file("sha256", __DIR__ . "/_scripts/spa_v1.js"), 0, 12));
+    // "?v=" of shared scripts: the file time is enough to make browsers load a changed file
+    $zSmarty->assign("zTableFilterVersion", max(filemtime(__DIR__ . "/_scripts/z-table-filters.js"), filemtime(__DIR__ . "/_scripts/z-table-filters.css"), filemtime(__DIR__ . "/_scripts/z-table-columns.js")));
+    $zSmarty->assign("zNavVersion", filemtime(__DIR__ . "/_scripts/admin-navigation.css"));
+    $zSmarty->assign("zSpaVersion", filemtime(__DIR__ . "/_scripts/spa_v1.js"));
     $zSmarty->assign("zCanonical", $zCanonical);
     $zSmarty->assign("zAlternates", $zAlternates);
     if (isset($zPos)) {

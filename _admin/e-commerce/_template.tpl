@@ -17,11 +17,10 @@
 
 {block name="zContent" append}
     <div class="whiteBack rad-15 pad-20 zFont-md">
-        <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Product Features"}</h4>
-        <a href="#modalNewFeature" id="newFeatureClick" class="zButton primary">
-            <i class="fas fa-plus-square right-10"></i>
-            {zThis z="Add New Feature"}
-        </a>
+        <div class="z-list-head">
+            <a href="#modalNewFeature" id="newFeatureClick" class="zButton primary"><i class="fas fa-plus" aria-hidden="true"></i>{zThis z="New"}</a>
+            <h4 class="zFont-lg text4 boldText">{zThis z="Product Features"}</h4>
+        </div>
         <div id="productFeatures" class="top-30">
             {$names = array()}
             {foreach from=$zTools->zToolsGetAllLangs(true) item=l}

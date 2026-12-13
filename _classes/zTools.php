@@ -188,7 +188,7 @@ class zTools {
 
                 $final .= "<option value='" . $rank . "' "
                        . ((isset($id_rank) && $id_rank == $rank) ? "selected" : "")
-                       . ">".$trans[0]["value"]."</option>";
+                       . ">" . htmlspecialchars((string) $trans[0]["value"]) . "</option>";
             }
         }
 
@@ -199,13 +199,13 @@ class zTools {
     public function zToolsFormWarning($success = NULL, $error = NULL) {
         if(!empty($error)) {
         	echo "<div class='zShow-alert alertBack whiteText animation zAlert bottom-20 font-16'>" . $error
-                . "<div class='floatingTheRight'><i class='hollyMid far fa-times'></i></div>"
+                . "<div class='floatingTheRight'><i class='hollyMid fas fa-xmark'></i></div>"
                 . "<div class='zTog-alert pointThis floatingTheRight' style='z-index:5;height:100%;width:30px'></div></div>";
         }
 
         if(!empty($success)) {
         	echo "<div class='zShow-alert succBack whiteText animation zAlert bottom-20 font-16'>" . $success
-                . "<div class='floatingTheRight'><i class='hollyMid far fa-times'></i></div>"
+                . "<div class='floatingTheRight'><i class='hollyMid fas fa-xmark'></i></div>"
                 . "<div class='zTog-alert pointThis floatingTheRight' style='z-index:5;height:100%;width:30px'></div></div>";
         }
     }
@@ -248,123 +248,6 @@ class zTools {
                 $insert_total = $db->execute("INSERT INTO `zViewsTotal` (value, date) VALUES ('1', '$date')");
             }
         }
-    }
-
-    # get total page view number
-    public function zToolsViewsTotal() {
-        $db = zDB::get();
-
-        $total = $db->select("SELECT * FROM zViewsTotal");
-
-        $value = 0;
-
-        if (!empty($total)) {
-            foreach ($total as $i) {
-                $value = $value + $i["value"];
-            }
-        }
-
-        return $value;
-    }
-
-    public function zToolsViewsTotalForPeriod($period = NULL, $id_page = NULL, $specDate = NULL, $start = NULL) {
-        $db = zDb::get();
-
-        $result = array();
-        $date = date("Y-m-d");
-
-        if ($start) {
-            $specDate = date("Y-m-d", strtotime(($specDate ? $specDate . " " : "")."-".$start." days"));
-        }
-
-        if ($specDate) {
-            $date = date("Y-m-d", strtotime($specDate));
-        }
-
-        if (!$period) {
-            $period = 7;
-        }
-
-        for ($i = 1; $i <= $period; $i++) {
-            if (isset($id_page)) {
-                $query = $db->select("SELECT * FROM zViewsPage WHERE id_page = '$id_page' AND DATE_FORMAT(date, '%Y-%m-%d') = '$date'");
-            } else {
-                $query = $db->select("SELECT * FROM zViewsTotal WHERE DATE_FORMAT(date, '%Y-%m-%d') = '$date'");
-            }
-            array_push($result, (!empty($query) ? $query[0]["value"] : "0"));
-            $date = date("Y-m-d", strtotime(($specDate ? $specDate . " " : "")."-".$i." days"));
-        }
-
-        return $result;
-    }
-
-    public function zToolsViewsByPagesNumbers() {
-        $db = zDB::get();
-
-        $check_total = $db->select("SELECT * FROM zViewsPage WHERE id_page > '1000' ORDER BY id_page");
-
-        $result = array();
-        $ids = array();
-
-        if (!empty($check_total)) {
-            foreach ($check_total as $page) {
-                if ($ids[$page["id_page"]]) {
-                    $ids[$page["id_page"]] = $ids[$page["id_page"]] + $page["value"];
-                } else {
-                    $ids[$page["id_page"]] = $page["value"];
-                }
-            }
-        }
-
-        if (!empty($ids)) {
-            foreach ($ids as $id) {
-                array_push($result, $id);
-            }
-        }
-
-        return $result;
-    }
-
-    public function zToolsViewsByPagesNames($id_lang = NULL) {
-        $db = zDB::get();
-
-        $check_total = $db->select("SELECT DISTINCT id_page FROM zViewsPage WHERE id_page > '1000' ORDER BY id_page");
-
-        $result = array();
-        if (!empty($check_total)) {
-            foreach ($check_total as $page) {
-                $id_page = $page["id_page"];
-                $query = $db->select("SELECT * FROM zPages_tr WHERE id_page = '$id_page' AND id_lang = '$id_lang'");
-                if (!empty($query)) {
-                    array_push($result, $query[0]["value"]);
-                } else {
-                    $query = $db->select("SELECT * FROM zPages_tr WHERE id_page = '$id_page' AND id_lang = '1'");
-                    array_push($result, $query[0]["value"]);
-                }
-            }
-        }
-
-        return $result;
-    }
-
-    # get total user number
-    public function zToolsUsersTotal() {
-        $db = zDB::get();
-
-        $query = $db->select("SELECT count(id_user) cnt FROM zUsers");
-        if(!empty($query))$data=$query[0];
-
-        return $data["cnt"];
-    }
-
-    # get total user number
-    public function zToolsPagesTotal() {
-        $db = zDB::get();
-
-        $query = $db->select("SELECT count(id_page) cnt FROM zPages WHERE area = 'front'");
-        if(!empty($query))$data=$query[0];
-
-        return $data["cnt"];
     }
 
     # get total user number

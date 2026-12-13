@@ -170,8 +170,10 @@ class zUpdate {
         $created = array();
         $replaced = array();
         try {
+            // the applications that come with the new version, from its own manifests
+            $bundled = zApps::bundledIds(rtrim($dir, "/"));
             foreach ($this->files($dir) as $relative) {
-                if (!self::isCore($relative)) {
+                if (!self::isCore($relative, $bundled)) {
                     continue;
                 }
                 $target = $this->root . $relative;
@@ -191,7 +193,7 @@ class zUpdate {
             # files the new version does not have anymore (listed in _setup/obsolete.txt)
             foreach ($this->obsolete($dir) as $relative) {
                 $target = $this->root . $relative;
-                if (is_file($target) && self::isCore($relative)) {
+                if (is_file($target) && self::isCore($relative, $bundled)) {
                     $this->copy($target, $backup . $relative);
                     $replaced[] = $relative;
                     if (!@unlink($target)) {
@@ -225,13 +227,23 @@ class zUpdate {
     /*
         which files an update may write. everything else belongs to the site.
     */
-    public static function isCore($path) {
+    public static function isCore($path, array $bundledApps = null) {
         $path = str_replace("\\", "/", $path);
+        // applications: only the bundled ones (their app.json says "bundled": true) and the
+        // guard files of _apps are updated; applications installed on the site are never touched
+        if (strpos($path, "_apps/") === 0) {
+            if (preg_match('#^_apps/(index\.php|\.htaccess|web\.config)$#', $path)) {
+                return true;
+            }
+            $bundledApps = $bundledApps !== null ? $bundledApps : zApps::bundledIds(dirname(__DIR__));
+            if (!preg_match('#^_apps/([a-z][a-z0-9-]{0,63})/#', $path, $m) || !in_array($m[1], $bundledApps, true)) {
+                return false;
+            }
+        }
         if ($path === "" || strpos($path, "..") !== false || $path[0] === "/") {
             return false;
         }
         $never = array(
-            '#^_apps/(?!(?:app-store|categories|code-editor|dashboard|design|developer|ecommerce|media|pages|preferences|products|users|notifications|translations)/|(?:index\.php|\.htaccess|web\.config)$)#', // preserve independently installed applications
             '#^\.#',                                  // .htaccess, .gitignore, .github …
             '#^web\.config$#',
             '#^docker#',

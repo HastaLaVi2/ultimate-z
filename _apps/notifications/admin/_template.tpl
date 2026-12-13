@@ -2,7 +2,7 @@
 {block name="zContent"}
 <div class="whiteBack rad-big pad-24 text4 zFont-md">
     <h4 class="top-0">{zThis z="Notification history"}</h4>
-    <p>{zThis z="Your notifications are saved here."} · <span data-z-unread>{$notificationUnread}</span></p>
+    <p>{zThis z="Your notifications are saved here."}<span class="z-notification-unread" data-z-unread{if !$notificationUnread} hidden{/if}>{$notificationUnread}</span></p>
     <button type="button" class="zButton secondary" data-notification-read="all">{zThis z="Mark all as read"}</button>
 </div>
 <div class="z-notification-list text4 zFont-md">

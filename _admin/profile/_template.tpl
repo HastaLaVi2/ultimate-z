@@ -28,7 +28,7 @@
                 <input name="form_type" id="form_type" type="text" value="change-rank" style="display:none">
                 <select class="zSelect bottom-20" id="id_rank" name="id_rank">
                     <option disabled>{zThis z="Choose..."}</option>
-                    {$zTools->zToolsGetRanks($editUser->id_lang, $editUser->id_rank)}
+                    {$zTools->zToolsGetRanks($editUser->id_lang, $editUser->id_rank)|raw}
                 </select>
                 <button class="zButton primary block">{zThis z="Submit"}</button>
             </form>

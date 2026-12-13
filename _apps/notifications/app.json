@@ -3,6 +3,7 @@
   "name": "Notifications",
   "icon": "fas fa-bell",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/notifications",
   "pages": [
     42
@@ -31,5 +32,8 @@
       "template": "admin/_template.tpl",
       "starter": "starters/_starter.php"
     }
+  ],
+  "classes": [
+    "zNotifications"
   ]
 }

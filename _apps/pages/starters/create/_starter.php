@@ -40,7 +40,8 @@ class zPageStarter extends zPage {
             $blank->meta = "";
             $blank->url = "";
             $blank->status = 1;
-            $blank->is_product = 0;
+            // "New" on the products list: the page starts as a product page
+            $blank->is_product = (isset($_GET["is_product"]) && $_GET["is_product"] === "1") ? 1 : 0;
             $blank->is_all = 0;
             $blank->isSubpage = false;
             $blank->all_options = null;
@@ -73,7 +74,7 @@ class zPageStarter extends zPage {
                     $data = $zPageTools->zPageUpdate($data);
                     if ($data) {
                         $result["type"] = "success";
-                        $result["message"] = $zThis->value("Page created.") . " " . $zThis->value("Now go to the edit page.");
+                        $result["message"] = $zThis->value("Page created.");
                     }
                 } catch (Exception $e) {
                     $result["type"] = "error";

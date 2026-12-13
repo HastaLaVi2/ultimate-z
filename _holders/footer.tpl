@@ -34,7 +34,7 @@
 
 {if $zAdmin}
     <!-- toastify -->
-    <script src="{$zContent->srcFull["scripts"]}/toastify/toastify.js"></script>
+    <script src="{zLibrary id="toastify" file="assets/toastify.js"}"></script>
 
     {if !empty($zNotificationsEnabled)}
     <script>
@@ -45,12 +45,12 @@
 
     <!-- simple-datatables -->
     <script>
-    var entriesPerPage = {$zThis->value("entries per page")|json_encode};
-    var searchOn = {$zThis->value("Search...")|json_encode};
-    var searchTable = {$zThis->value("Search...")|json_encode};
-    var showingOf = {$zThis->value("Showing [start] to [end] of [rows] entries")|json_encode};
+    var entriesPerPage = {$zThis->value("entries per page")|json_encode|raw};
+    var searchOn = {$zThis->value("Search...")|json_encode|raw};
+    var searchTable = {$zThis->value("Search...")|json_encode|raw};
+    var showingOf = {$zThis->value("Showing [start] to [end] of [rows] entries")|json_encode|raw};
     showingOf = showingOf.replaceAll("[", "{literal}{{/literal}").replaceAll("]", "{literal}}{/literal}");
-    var noRowFound = {$zThis->value("No entries found")|json_encode};
+    var noRowFound = {$zThis->value("No entries found")|json_encode|raw};
     $("input[type=checkbox]").change(function() {
         var clas = $(this).attr("class");
         var clas = clas ? clas.split(" ")[1] : null;
@@ -58,7 +58,7 @@
         $("."+clas).prop("checked", checked);
     });
     </script>
-    <script src="{$zContent->srcFull["scripts"]}/simple-datatables/simple-datatables.js"></script>
+    <script src="{zLibrary id="simple-datatables" file="assets/simple-datatables.js"}"></script>
     <script>
     function zTable() {
         // create simple datatables
@@ -69,6 +69,7 @@
             var jItem = $(item);
             var columns = jItem.attr("no_sort") ? { select: jItem.attr("no_sort").split("-"), sortable: false} : {};
             var filterSchema = window.ZTableFilters ? ZTableFilters.describe(item, i) : null;
+            var columnSchema = window.ZTableColumns ? ZTableColumns.describe(item) : null;
             var dataTable = new simpleDatatables.DataTable(item, {
                 perPage: jItem.attr("per_page") ? parseInt(jItem.attr("per_page")) : 10,
                 columns: [columns]
@@ -85,6 +86,7 @@
             jItem.find("a").click(magicLinks);
             window.zTables.push(dataTable);
             if (filterSchema) { ZTableFilters.attach(dataTable, filterSchema); }
+            if (columnSchema) { ZTableColumns.attach(dataTable, columnSchema); }
 
             if (jItem.width() > $("#zContent").width()) {
                 jItem.css({

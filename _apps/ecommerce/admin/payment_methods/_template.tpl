@@ -16,7 +16,7 @@
 {extends file="_main.tpl"}
 
 {block name="zTop" append}
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/simple-datatables/style.css">
+    <link rel="stylesheet" href="{zLibrary id="simple-datatables" file="assets/style.css"}">
 {/block}
 
 {block name="zContent" append}
@@ -25,7 +25,7 @@
         <h4 class="zFont-lg top-0 text4 boldText index-3">{$zPage->name}</h4>
         <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>
         <div id="paymentTable">
-            {capture assign=zExtraFilters}[{ldelim}"key":"active","label":{$zThis->value("Status")|json_encode},"column":2,"type":"boolean","attribute":"data-active"{rdelim},{ldelim}"key":"haslink","label":{$zThis->value("External Link")|json_encode},"column":2,"type":"boolean","attribute":"data-haslink"{rdelim}]{/capture}
+            {capture assign=zExtraFilters}[{ldelim}"key":"active","label":{$zThis->value("Status")|json_encode|raw},"column":2,"type":"boolean","attribute":"data-active"{rdelim},{ldelim}"key":"haslink","label":{$zThis->value("External Link")|json_encode|raw},"column":2,"type":"boolean","attribute":"data-haslink"{rdelim}]{/capture}
             <table data-z-filters="{$zExtraFilters|escape:'html'}" class="zTable" no_sort="2-3">
                 <thead>
                     <tr>

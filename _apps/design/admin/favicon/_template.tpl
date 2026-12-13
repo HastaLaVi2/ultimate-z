@@ -33,9 +33,9 @@
 
 {block name="zTop" append}
     <!-- filepond -->
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/filepond/filepond.css">
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-image-preview.css">
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-media-preview/filepond-plugin-media-preview.min.css">
+    <link rel="stylesheet" href="{zLibrary id="filepond" file="assets/filepond.css"}">
+    <link rel="stylesheet" href="{zLibrary id="filepond" file="assets/filepond-plugin-image-preview.css"}">
+    <link rel="stylesheet" href="{zLibrary id="filepond" file="assets/filepond-plugin-media-preview/filepond-plugin-media-preview.min.css"}">
 {/block}
 
 {block name="zContent" append}
@@ -328,15 +328,15 @@
 
 {block name="zBottom" append}
     <!-- filepond plugins -->
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-file-validate-size.js"></script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-file-validate-type.js"></script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-file-rename.js"></script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-image-preview.js"></script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-media-preview/filepond-plugin-media-preview.min.js"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-file-validate-size.js"}"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-file-validate-type.js"}"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-file-rename.js"}"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-image-preview.js"}"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-media-preview/filepond-plugin-media-preview.min.js"}"></script>
 
     <!-- filepond -->
-    <script src="{$zContent->srcFull["scripts"]}/filepond/locale/{$zContent->language->four_code}.js"></script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond.js"></script>
+    <script src="{zLibrary id="filepond" file="assets/locale/`$zContent->language->four_code`.js"}"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond.js"}"></script>
     <script>
         /*
             EDITING PROCESS

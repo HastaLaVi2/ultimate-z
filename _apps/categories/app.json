@@ -3,6 +3,7 @@
   "name": "Categories",
   "icon": "fas fa-tags",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/layouts/categories",
   "pages": [
     7,

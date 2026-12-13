@@ -16,17 +16,16 @@
 {extends file="_main.tpl"}
 
 {block name="zTop" append}
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/simple-datatables/style.css">
+    <link rel="stylesheet" href="{zLibrary id="simple-datatables" file="assets/style.css"}">
 {/block}
 
 {block name="zContent" append}
     <div class="col-12">
         <div class="whiteBack rad-big pad-20 zFont-md">
-            <h4 class="zFont-lg top-0 text4 boldText">{zThis z="Category List"}</h4>
-            <a href="{$zContent->srcFull["_main"]}_admin/layouts/categories/create/" class="zButton zHov-zShadow5 primary sweet zFont-md">
-                <i class="fas fa-plus-square right-10"></i>
-                {zThis z="Add New Category"}
-            </a>
+            <div class="z-list-head">
+                <a href="{$zContent->srcFull["_main"]}_admin/layouts/categories/create/" class="zButton zHov-zShadow5 primary sweet zFont-md"><i class="fas fa-plus" aria-hidden="true"></i>{zThis z="New"}</a>
+                <h4 class="zFont-lg text4 boldText">{zThis z="Category List"}</h4>
+            </div>
             <div class="top-20"></div>
             <table class="zTable" no_sort="2-3">
                 <thead>

@@ -18,7 +18,7 @@
     (Preferences > E-mail). partial 1: the title above the form.
 *}
 <section class="zh zh-contact zt-card">
-    {if $_1}<h2 class="zh-contact-title">{$_1|escape|regex_replace:"/^(\\S+)/u":"<b>$1</b>"}</h2>{/if}
+    {if $_1}<h2 class="zh-contact-title">{$_1|escape|regex_replace:"/^(\\S+)/u":"<b>$1</b>"|raw}</h2>{/if}
     <form method="POST" action="{$zContent->base_uri}" class="zt-form" data-zt-form="json">
         <input type="hidden" name="form_type" value="contact-message">
         <input type="text" name="website" class="zh-hp" tabindex="-1" autocomplete="off" aria-hidden="true">

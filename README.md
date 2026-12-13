@@ -21,7 +21,7 @@ Development version: **0.4.9** (latest published release: **0.4.8** until the ne
 |---|---|
 | PHP | **8.2 or newer**; local checks run on PHP 8.2 with Smarty 5.9.1. |
 | Database | MySQL 5.7+ or MariaDB 10.3+ (InnoDB, `utf8mb4`) |
-| Web server | Apache or LiteSpeed with `mod_rewrite` and `.htaccess` support (for IIS, `web.config` is included) |
+| Web server | Apache or LiteSpeed with `mod_rewrite` and `.htaccess` support (for IIS, `web.config` is included; for nginx, see [nginx and Plesk](#nginx-and-plesk)) |
 | HTTPS | required: `.htaccess` redirects http → https and www → the bare domain |
 
 PHP extensions:
@@ -233,6 +233,45 @@ class of ultimate Z, so it still opens after a change has broken the site.
 - Admin starters send users without the right rank to the 403 page and stop there.
 - The setup wizard only works while `SETUP` is `false`.
 - Admin passwords are stored as MD5 hashes (as the login expects). Use long passwords.
+
+## nginx and Plesk
+
+nginx does not read `.htaccess`. This is the case on a Plesk site that runs "nginx only", and on any
+server where `AllowOverride` is off. There the routing and the protection of `_apps/` have to be set
+in the server's own configuration. In Plesk: **Domains → your domain → Apache & nginx Settings →
+Additional nginx directives**. Put these rules in (the order matters: the first match wins):
+
+```nginx
+# every address that is not a file goes to the router
+location / { try_files $uri $uri/ /index.php?$args; }
+
+# robots.txt and sitemap.xml are made by PHP
+location = /robots.txt  { rewrite ^ /robots.php last; }
+location = /sitemap.xml { rewrite ^ /sitemap.php last; }
+
+# applications are private: only the static files in their assets/ folder are served
+location ~* ^/_apps/[a-z][a-z0-9-]*/assets/.*\.(css|js|map|json|woff2?|ttf|otf|eot|png|jpe?g|gif|webp|ico)$ { try_files $uri =404; }
+location ~* ^/_apps/ { return 403; }
+
+# the old .htaccess denied these as well
+location ~* \.(pl|txt|tpl|inc)$ { return 403; }
+```
+
+The http → https and www → bare domain redirects of `.htaccess` are done in Plesk itself
+(*Hosting settings → Permanent SEO-safe 301 redirect*, and *SSL/TLS settings → Permanently redirect
+from HTTP to HTTPS*).
+
+Check it from a browser or `curl -I`:
+
+| Address | Must answer |
+|---|---|
+| `/_apps/dashboard/app.json` | 403 |
+| `/_apps/dashboard/classes/zDashboardStats.php` | 403 |
+| a CSS or JS file under `/_apps/jquery/assets/` | 200 |
+| `/robots.txt` | 200 |
+
+The admin dashboard also checks this whenever it opens: if `app.json` of an application can be
+opened from the web, it shows a warning at the top.
 
 ## License
 

@@ -17,13 +17,13 @@
 
 {block name="zTop" append}
     <!-- summernote -->
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/summernote/summernote-lite.min.css">
+    <link rel="stylesheet" href="{zLibrary id="summernote" file="assets/summernote-lite.min.css"}">
 
     <!-- filepond -->
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/filepond/filepond.css">
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-image-preview.css">
+    <link rel="stylesheet" href="{zLibrary id="filepond" file="assets/filepond.css"}">
+    <link rel="stylesheet" href="{zLibrary id="filepond" file="assets/filepond-plugin-image-preview.css"}">
     <link rel="stylesheet"
-        href="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-media-preview/filepond-plugin-media-preview.min.css">
+        href="{zLibrary id="filepond" file="assets/filepond-plugin-media-preview/filepond-plugin-media-preview.min.css"}">
     <style>
         .hideForAddTop .hideForAdd {
             display: none;
@@ -80,7 +80,7 @@
                         </h4>
                     </div>
                     {else}
-                    <h4 class="inLeft zFont-lg top-0 text4 boldText bottom-0">{zThis z="Add New Page"}</h4>
+                    <h4 class="inLeft zFont-lg top-0 text4 boldText bottom-0">{if $editPage[$zUser->id_lang_closest]->is_product}{zThis z="Add New Product"}{else}{zThis z="Add New Page"}{/if}</h4>
                     {/if}
                     <div class="rightText">
                         <div class="inLine width-350 zMob-widthAll">
@@ -384,7 +384,7 @@
                         <select class="zSelect pad-10 top-10 {if !$editPage[$l->id]->isSubpage}disabledInput{/if}"
                             id="change_subpage" name="change_subpage" autocomplete="off">
                             <option selected>{zThis z="Choose..."}</option>
-                            {$zPageTools->zPageGetSubpageSelector($editPage[$l->id]->id, $zUser->id_lang_closest)}
+                            {$zPageTools->zPageGetSubpageSelector($editPage[$l->id]->id, $zUser->id_lang_closest)|raw}
                         </select>
                         <script>
                             $("#not_a_subpage").change(function() {
@@ -418,10 +418,10 @@
                             {/for}
                         </div>
                     </div>
-                    <div class="ButtonPos2 zGroup whiteBack padB-10 zBottom-0 pos-sticky index-2">
+                    <div class="ButtonPos2 whiteBack padB-10 zBottom-0 pos-sticky index-2" style="margin-top:24px; display:flex; gap:12px">
                         {if $zPage->id == 4}
-                            <button id="save_and_edit" class="zButton primary left-0 flex-1 right-5 save_and_edit" style="flex:1" zMob-590="zFont-sm pad-5">{zThis z="Save and edit the page"}</button>
-                            <button class="zButton primary left-0 flex-1 left-5" style="flex:1" zMob-590="zFont-sm pad-5">{zThis z="Save and add a new page"}</button>
+                            <button id="save_and_edit" class="zButton primary save_and_edit" style="flex:1" zMob-590="zFont-sm pad-5">{zThis z="Save and edit the page"}</button>
+                            <button class="zButton primary" style="flex:1" zMob-590="zFont-sm pad-5">{zThis z="Save and add a new page"}</button>
                         {else}
                             <button class="zButton primary block">{zThis z="Save"}</button>
                         {/if}
@@ -435,29 +435,29 @@
 
 {block name="zBottom" append}
     <!-- summernote -->
-    <script src="{$zContent->srcFull["scripts"]}/summernote/summernote-lite.min.js"></script>
+    <script src="{zLibrary id="summernote" file="assets/summernote-lite.min.js"}"></script>
     {if $zContent->language->id !== "1"}
         <script
-            src="{$zContent->srcFull["scripts"]}/summernote/lang/summernote-{$zContent->language->four_code}.min.js">
+            src="{zLibrary id="summernote" file="assets/lang/summernote-`$zContent->language->four_code`.min.js"}">
             
         </script>
     {/if}
 
     <!-- filepond plugins -->
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-file-validate-size.js"></script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-file-validate-type.js"></script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-file-rename.js"></script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-image-preview.js"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-file-validate-size.js"}"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-file-validate-type.js"}"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-file-rename.js"}"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-image-preview.js"}"></script>
     <script
-        src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-media-preview/filepond-plugin-media-preview.min.js">
+        src="{zLibrary id="filepond" file="assets/filepond-plugin-media-preview/filepond-plugin-media-preview.min.js"}">
     </script>
 
     <!-- filepond -->
     <script
-        src="{$zContent->srcFull["scripts"]}/filepond/locale/{$zContent->language->four_code}.js">
+        src="{zLibrary id="filepond" file="assets/locale/`$zContent->language->four_code`.js"}">
         
     </script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond.js"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond.js"}"></script>
 
     <script>
     function dragulaEvery() {
@@ -870,6 +870,14 @@
 
     // start all summernotes
     function summernoteStart(element, code) {
+        // skip editors already started and elements of another document (after a page change in
+        // the admin, Safari can still give elements of the loaded page: summernote fails on them)
+        element = element.filter(function() {
+            return this.ownerDocument === document && !$(this).next().hasClass("note-editor");
+        });
+        if (!element.length) {
+            return;
+        }
         element.summernote({
             lang: "{$zContent->language->four_code}",
             fontSizes: ['8', '9', '10', '11', '12', '14', '18', '24', '36', '48', '64', '82', '150'],
@@ -1292,11 +1300,21 @@
                 form.append("<input name='save_and_edit'>");
                 post_data = form.serialize();
                 ajax_request("POST", post_url, post_data, function(data) {
-                    window.history.pushState("", "", window.location.href.replace("create/", "edit/index.php?id_page="+data["id_page"]));
-                    location.reload();
+                    save_and_edit.removeAttr("clicked");
+                    $("#save_and_edit").removeAttr("clicked");
+                    if (data["type"] !== "success" || !data["id_page"]) { return; }
+                    // open the editor of the new page without leaving the admin (holders appear there)
+                    var editUrl = location.origin + location.pathname.replace(/create\/?$/, "edit/index.php") + "?id_page=" + data["id_page"];
+                    window.history.pushState({}, "", editUrl);
+                    updatePage(editUrl);
                 });
             } else {
                 ajax_request("POST", post_url, post_data, function(data) {
+                    // "Save and add a new page": an empty form for the next page
+                    if (data["type"] === "success" && /\/create\/?$/.test(location.pathname)) {
+                        updatePage(location.href);
+                        return;
+                    }
                     $("#pageAddress").load(window.location.href + " #pageAddress > *");
                     $("#navig").load(window.location.href + " #navig > *", function() {
                         $("#navig").find("a").click(magicLinks);

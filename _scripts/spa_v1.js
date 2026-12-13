@@ -191,8 +191,13 @@ function updatePage(page_url) {
             while ((match = functionRegex.exec(scriptContent)) !== null) {
                 var functionName = match[1];
                 // Step 5: Check if the function name starts with "zPageJS" and execute it
-                if (functionName.startsWith("zPageJS")) {
-                    window[functionName]();
+                // a page script that fails must not leave the page behind the loader
+                if (functionName.startsWith("zPageJS") && typeof window[functionName] === "function") {
+                    try {
+                        window[functionName]();
+                    } catch (error) {
+                        console.error(functionName, error);
+                    }
                 }
             }
         });

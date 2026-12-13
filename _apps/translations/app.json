@@ -3,6 +3,7 @@
   "name": "Translations",
   "icon": "fas fa-language",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/translations",
   "pages": [
     43
@@ -26,5 +27,8 @@
       "template": "admin/_template.tpl",
       "starter": "starters/_starter.php"
     }
+  ],
+  "classes": [
+    "zTranslationOverrides"
   ]
 }

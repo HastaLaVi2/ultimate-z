@@ -9,6 +9,8 @@
         <input type="hidden" name="action" value="upload">
         <label for="app-package">{zThis z='Application ZIP'}</label>
         <input id="app-package" type="file" name="app_package" accept=".zip,application/zip" required>
+        <p class="zAlert z-app-warning">{zThis z="An application runs its own PHP code with the full rights of your site: it can read and change every page, user and order. Its code is not signed or checked. Install only applications whose author you trust."}</p>
+        <label class="z-app-trust"><input type="checkbox" class="zCheckbox" name="trust" value="1" required> {zThis z="I trust the author of this application"}</label>
         <button class="zButton primary" type="submit">{zThis z='Install Application'}</button>
     </form>
     <div class="z-app-filters top-20" role="group" aria-label="{zThis z='Filter applications'}">
@@ -40,7 +42,7 @@
         </article>
     {/foreach}
     </div>
-<style>.z-app-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; margin-top:20px; }.z-app-upload { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+<style>.z-app-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; margin-top:20px; }.z-app-upload { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }.z-app-warning { flex-basis:100%; margin:4px 0 0; font-weight:600; }.z-app-trust { display:flex; align-items:center; gap:8px; cursor:pointer; }.z-app-trust .zCheckbox { margin:0; }
 </style>
 {/block}
 

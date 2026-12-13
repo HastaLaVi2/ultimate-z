@@ -3,6 +3,7 @@
   "name": "Code Editor",
   "icon": "fas fa-code",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/code",
   "pages": [],
   "ranks": [
@@ -18,5 +19,8 @@
     "css": [],
     "js": []
   },
-  "routes": []
+  "routes": [],
+  "classes": [
+    "zAppEditorGuard"
+  ]
 }

@@ -40,16 +40,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;400;800&display=swap" rel="stylesheet">
 {/if}
 
+{* the JS/CSS libraries are applications of type "library" (_apps/<id>, App Store > Libraries) *}
 <!-- jquery -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+{zLibrary id="jquery"}
 
+{* font-awesome: its CSS is added after this comment when the page is ready, so it does not block the first paint *}
 <!-- font-awesome -->
 <script type="text/javascript">
 (function() {
     var urls = [
-        "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css",
-        "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/v5-font-face.min.css"
-    ];
+        "{zLibrary id="fontawesome" file="assets/css/all.min.css"}",
+        "{zLibrary id="fontawesome" file="assets/css/v5-font-face.min.css"}"
+    ].filter(Boolean);
     $(function() {
         $("head").contents().filter(function() {
             return this.nodeType == 8;
@@ -69,8 +71,7 @@
 </script>
 
 <!-- datepicker -->
-<link rel="stylesheet" type="text/css" href="{$zContent->srcFull.scripts}/vanillajs-datepicker/datepicker.css">
-<script src="{$zContent->srcFull.scripts}/vanillajs-datepicker/datepicker-full.min.js"></script>
+{zLibrary id="vanillajs-datepicker"}
 
 <!-- the ultimate z -->
 {* zStyle build: only the classes this area uses (_classes/zStyle.php). without a build, the full z.css *}
@@ -84,23 +85,18 @@
 {* not deferred: zEarly() at the end of <body> runs zDetect/zMob before the first paint (prevents layout shift) *}
 <script src="{$zContent->srcFull.scripts}/ultimate-z/z.min.js?v=2"></script>
 
-<!-- owl.carousel -->
-{if file_exists("{$tempDirectory}assets/owl.carousel.css")}
-    <link rel="stylesheet" href="{$zContent->srcFull["_main"]}{$tempDirectory}assets/owl.carousel.css" />
-{else}
-    <link href="{$zContent->srcFull.scripts}/owl.carousel/owl.carousel.css" rel="stylesheet" />
-{/if}
-{if file_exists("{$tempDirectory}assets/owl.theme.default.css")}
-    <link rel="stylesheet" href="{$zContent->srcFull["_main"]}{$tempDirectory}assets/owl.theme.default.css" />
-{else}
-    <link href="{$zContent->srcFull.scripts}/owl.carousel/owl.theme.default.css" rel="stylesheet" />
-{/if}
+<!-- owl.carousel: a theme can bring its own copy of each file in its assets folder -->
+{foreach ["owl.carousel.css", "owl.theme.default.css"] as $owlFile}
+    {if file_exists("{$tempDirectory}assets/{$owlFile}")}
+        <link rel="stylesheet" href="{$zContent->srcFull["_main"]}{$tempDirectory}assets/{$owlFile}" />
+    {else}
+        <link rel="stylesheet" href="{zLibrary id="owl-carousel" file="assets/`$owlFile`"}" />
+    {/if}
+{/foreach}
 {if file_exists("{$tempDirectory}assets/owl.carousel.min.js")}
-    <script defer src="{$zContent->srcFull["_main"]}{$tempDirectory}assets/owl.carousel.min.js">
-        
-    </script>
+    <script defer src="{$zContent->srcFull["_main"]}{$tempDirectory}assets/owl.carousel.min.js"></script>
 {else}
-    <script defer src="{$zContent->srcFull.scripts}/owl.carousel/owl.carousel.min.js"></script>
+    <script defer src="{zLibrary id="owl-carousel" file="assets/owl.carousel.min.js"}"></script>
 {/if}
 
 {if isset($zAdmin) && $zAdmin && isset($zPage) && $zPage}
@@ -115,7 +111,7 @@
 {/if}
 
 <!-- lazysizes -->
-<script defer src="{$zContent->srcFull.scripts}/lazysizes/lazysizes.min.js" async=""></script>
+{zLibrary id="lazysizes" defer=true}
 
 <!-- single-page application functions -->
 {if $zAdmin}<link data-z-admin-nav rel="stylesheet" href="{$zContent->srcFull.scripts}/admin-navigation.css?v={$zNavVersion}"><script>
@@ -125,16 +121,13 @@
 
 {if $zAdmin}
     <!-- calentim: date and date range pickers (orders, product dates); needs jquery and moment, loaded before the page scripts -->
-    <link rel="stylesheet" href="{$zContent->srcFull.scripts}/calentim/calentim.min.css" />
-    <script src="{$zContent->srcFull.scripts}/calentim/moment.min.js"></script>
-    <script src="{$zContent->srcFull.scripts}/calentim/calentim.min.js"></script>
+    {zLibrary id="calentim"}
 
     <!-- dragula -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.3/dragula.min.css" />
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.3/dragula.min.js"></script>
+    {zLibrary id="dragula" defer=true}
 
-    <!-- toastify -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.9.3/toastify.min.css">
+    <!-- toastify (its script is in footer.tpl) -->
+    <link rel="stylesheet" href="{zLibrary id="toastify" file="assets/toastify.css"}">
 
     <!-- common ajax requests -->
     <script>
@@ -228,17 +221,22 @@
 {if $zAdmin}
 <link rel="stylesheet" href="{$zContent->srcFull.scripts}/z-table-filters.css?v={$zTableFilterVersion}">
 <script src="{$zContent->srcFull.scripts}/z-table-filters.js?v={$zTableFilterVersion}"></script>
+<script src="{$zContent->srcFull.scripts}/z-table-columns.js?v={$zTableFilterVersion}"></script>
+<script>
+window.zTableUser = {$zUser->id|default:0|json_encode|raw};
+window.zTableColumnText = { 'Columns': {$zThis->value("Columns")|json_encode|raw}, 'Default columns': {$zThis->value("Default columns")|json_encode|raw} };
+</script>
 <script>
 window.zTableFilterText = {
-    'Filters': {$zThis->value("Filters")|json_encode}, 'Field': {$zThis->value("Field")|json_encode}, 'Condition': {$zThis->value("Condition")|json_encode},
-    'Value': {$zThis->value("Value")|json_encode}, 'Add filter': {$zThis->value("Add filter")|json_encode}, 'Clear filters': {$zThis->value("Clear filters")|json_encode},
-    'Apply filter': {$zThis->value("Apply filter")|json_encode}, 'Close': {$zThis->value("Close")|json_encode},
-    'Remove filter': {$zThis->value("Remove filter")|json_encode}, 'Choose a value': {$zThis->value("Choose a value")|json_encode},
-    'Yes': {$zThis->value("Yes")|json_encode}, 'No': {$zThis->value("No")|json_encode},
-    'eq': {$zThis->value("equals")|json_encode}, 'ne': {$zThis->value("does not equal")|json_encode}, 'contains': {$zThis->value("contains")|json_encode},
-    'starts': {$zThis->value("starts with")|json_encode}, 'gt': {$zThis->value("greater than / after")|json_encode}, 'gte': {$zThis->value("at least / on or after")|json_encode},
-    'lt': {$zThis->value("less than / before")|json_encode}, 'lte': {$zThis->value("at most / on or before")|json_encode},
-    'empty': {$zThis->value("is empty")|json_encode}, 'notempty': {$zThis->value("is not empty")|json_encode}
+    'Filters': {$zThis->value("Filters")|json_encode|raw}, 'Field': {$zThis->value("Field")|json_encode|raw}, 'Condition': {$zThis->value("Condition")|json_encode|raw},
+    'Value': {$zThis->value("Value")|json_encode|raw}, 'Add filter': {$zThis->value("Add filter")|json_encode|raw}, 'Clear filters': {$zThis->value("Clear filters")|json_encode|raw},
+    'Apply filter': {$zThis->value("Apply filter")|json_encode|raw}, 'Close': {$zThis->value("Close")|json_encode|raw},
+    'Remove filter': {$zThis->value("Remove filter")|json_encode|raw}, 'Choose a value': {$zThis->value("Choose a value")|json_encode|raw},
+    'Yes': {$zThis->value("Yes")|json_encode|raw}, 'No': {$zThis->value("No")|json_encode|raw},
+    'eq': {$zThis->value("equals")|json_encode|raw}, 'ne': {$zThis->value("does not equal")|json_encode|raw}, 'contains': {$zThis->value("contains")|json_encode|raw},
+    'starts': {$zThis->value("starts with")|json_encode|raw}, 'gt': {$zThis->value("greater than / after")|json_encode|raw}, 'gte': {$zThis->value("at least / on or after")|json_encode|raw},
+    'lt': {$zThis->value("less than / before")|json_encode|raw}, 'lte': {$zThis->value("at most / on or before")|json_encode|raw},
+    'empty': {$zThis->value("is empty")|json_encode|raw}, 'notempty': {$zThis->value("is not empty")|json_encode|raw}
 };
 </script>
 {/if}

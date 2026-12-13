@@ -14,3 +14,6 @@
  *}
 
 {extends file="pages/admin/_template.tpl"}
+{block name="zPageListTitle"}{zThis z="Product List"}{/block}
+{* "New" opens the page form with "This is a product page" switched on *}
+{block name="zPageListNewQuery"}?is_product=1{/block}

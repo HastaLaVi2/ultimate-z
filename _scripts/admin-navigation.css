@@ -33,7 +33,8 @@ body.z-admin-split .z-admin-content { padding-left:372px !important; }
     .z-sidebar-shell.is-open { transform:translateX(0); }
     body.z-admin-split .z-admin-content { padding-left:22px !important; }
     .z-sidebar-split .z-secondary-sidebar { width:calc(100vw - 132px); max-width:228px; }
-    .z-sidebar-close { display:block; position:absolute; top:8px; right:8px; border:0; background:transparent; color:var(--color6); cursor:pointer; }
+    .z-sidebar-shell .z-sidebar-close { display:flex; align-items:center; justify-content:center; position:absolute; top:10px; right:10px; width:44px; height:44px; min-width:44px; min-height:44px; padding:0; margin:0; border:0; border-radius:50%; background:var(--color5); color:#fff; font-size:20px; line-height:1; cursor:pointer; }
+    .z-sidebar-shell .z-sidebar-close:hover, .z-sidebar-shell .z-sidebar-close:focus-visible { background:var(--color1, var(--color5)); }
 }
 @media (forced-colors:active) { .z-app-scroll { scrollbar-color:auto; } }
 
@@ -41,3 +42,7 @@ body.z-admin-split .z-admin-content { padding-left:372px !important; }
 
 .z-sidebar-monogram { display:none; }
 .z-sidebar-split .z-sidebar-monogram { display:flex; align-items:center; justify-content:center; width:48px; height:48px; flex:none; margin:0 auto 16px; color:var(--color1); font-size:32px; font-weight:900; line-height:1; }
+/* list pages: the "New" button on the left of the title, on one line */
+.z-list-head { display:flex; align-items:center; gap:14px; flex-wrap:nowrap; min-width:0; }
+.z-list-head > h4 { margin:0; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.z-list-head > .zButton { flex:none; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }

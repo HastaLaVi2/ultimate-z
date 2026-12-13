@@ -32,7 +32,7 @@ class zPageStarter extends zPage {
         $allPagesCount = zDB::get()->select("SELECT * FROM zPages WHERE area = 'front' AND id_page > 1000");
 
         $id_lang = $zUser->id_lang_closest;
-        $sql = "SELECT p.id_page, p.id_template, p.sort, p.status, p.creation_date, t.value as page_name, f.value as template_name,
+        $sql = "SELECT p.id_page, p.url, p.id_template, p.sort, p.status, p.creation_date, t.value as page_name, f.value as template_name,
             (SELECT GROUP_CONCAT(pc.id_category) FROM zPagesCategories pc WHERE pc.id_page=p.id_page) AS category_ids
             FROM zPages p
             INNER JOIN zPages_tr t ON t.id_page=p.id_page AND t.id_lang='$id_lang'

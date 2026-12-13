@@ -3,6 +3,7 @@
   "name": "App Store",
   "icon": "fas fa-store",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/apps",
   "pages": [
     36
@@ -26,5 +27,8 @@
       "template": "admin/_template.tpl",
       "starter": "starters/_starter.php"
     }
+  ],
+  "classes": [
+    "zAppCatalog"
   ]
 }

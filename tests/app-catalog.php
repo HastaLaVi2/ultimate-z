@@ -3,7 +3,7 @@ require dirname(__DIR__) . '/_apps/app-store/classes/zAppCatalog.php';
 $apps=new class {public function all(){return array(array('id'=>'custom-library','name'=>'Custom Library','version'=>'1.0.0','type'=>'library','required'=>false));}};
 $entries=zAppCatalog::entries($apps);
 $byId=array_column($entries,null,'id');
-foreach(array('jquery','filepond','summernote','apexcharts','smarty','phpmailer','tr_virtual-pos') as $folder){
+foreach(array('smarty','phpmailer','tr_virtual-pos') as $folder){ // PHP libraries; the JS/CSS ones are library apps in _apps
  $item=$byId['core-script-'.$folder] ?? null;
  if(!$item || !$item['required'] || !$item['enabled'] || $item['type']!=='library'){throw new Exception('Missing bundled package: '.$folder);}
 }

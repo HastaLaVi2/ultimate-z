@@ -3,6 +3,7 @@
   "name": "Media",
   "icon": "fas fa-photo-video",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/media",
   "pages": [
     16
@@ -27,5 +28,9 @@
       "template": "admin/_template.tpl",
       "starter": "starters/_starter.php"
     }
+  ],
+  "dependencies": [
+    "filepond",
+    "apexcharts"
   ]
 }

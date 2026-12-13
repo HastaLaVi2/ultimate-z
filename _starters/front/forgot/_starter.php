@@ -37,7 +37,7 @@ class zPageStarterSpecial extends zPage {
         if (isset($email)) {
             // email comes from the request: escape it (SQL injection)
             $checkForUser = zDB::get()->select("SELECT * FROM zUsers WHERE email = '" . zDB::get()->trim((string) $email) . "'");
-            $zUser = new zUser($checkForUser[0]);
+            $zUser = new zUser(!empty($checkForUser) ? $checkForUser[0] : null);
 
             if (isset($token)) {
                 // the link is valid only with the token of this user, before it expires, once

@@ -32,7 +32,7 @@
                         <div class="help-box zShow-DBHelp whiteText animation pad-16 rad-small bottom-10 displayNone">
                             <span class="padR-50"></span>
                             <div class="zTog-DBHelp pointThis floatingTheRight row-12 pad-13 font-25_6">
-                                <i class="far fa-times"></i>
+                                <i class="fas fa-xmark"></i>
                             </div>
                         </div>
                         <input name="email" type="text" class="zInput display-none" value="{$smarty.get.email}">
@@ -59,7 +59,7 @@
                         <div class="help-box zShow-DBHelp whiteText animation pad-16 rad-small bottom-10 displayNone">
                             <span class="padR-50"></span>
                             <div class="zTog-DBHelp pointThis floatingTheRight row-12 pad-13 font-25_6">
-                                <i class="far fa-times"></i>
+                                <i class="fas fa-xmark"></i>
                             </div>
                         </div>
                         <input name="langcode" id="langcode" type="text" class="zInput display-none" value="{$zContent->language->iso_code}">
@@ -85,6 +85,8 @@
     <script>
     $(".zForm").submit(function(e){
         e.preventDefault();
+        // only the message box of this form (the boxes under the fields belong to the field checks)
+        var helpBox = $(this).find(".zShow-DBHelp");
 
         $.ajax({
             type: "POST",
@@ -92,14 +94,16 @@
             data: $(this).serialize(),
             success: function(response) {
                 var data = JSON.parse(response);
-                var helpBox = $(".help-box");
-                
-                if (data["type"] == "success") {
-                    helpBox.removeClass("displayNone").removeClass("alertBack").addClass("succBack");
-                } else {
-                    helpBox.removeClass("displayNone").removeClass("succBack").addClass("alertBack");
+                if (!data["message"]) {
+                    helpBox.addClass("displayNone");
+                    return;
                 }
                 helpBox.find("span").text(data["message"]);
+                if (data["type"] == "success") {
+                    helpBox.removeClass("displayNone alertBack").addClass("succBack");
+                } else {
+                    helpBox.removeClass("displayNone succBack").addClass("alertBack");
+                }
             }
         });
     });
