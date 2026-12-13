@@ -702,3 +702,4 @@ $lang["Default"] = "Default";
 $lang["An application runs its own PHP code with the full rights of your site: it can read and change every page, user and order. Its code is not signed or checked. Install only applications whose author you trust."] = "An application runs its own PHP code with the full rights of your site: it can read and change every page, user and order. Its code is not signed or checked. Install only applications whose author you trust.";
 $lang["I trust the author of this application"] = "I trust the author of this application";
 $lang["Confirm that you trust the author of this application before installing it."] = "Confirm that you trust the author of this application before installing it.";
+$lang["Add New Product"] = "Add New Product";

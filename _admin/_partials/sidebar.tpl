@@ -1,7 +1,9 @@
+{* the application of this page; a shared page (the page editor) belongs to "products" for a product *}
 {$activeApp = null}
 {foreach $zAppMenu as $app}
-    {if in_array($zPage->id, $app.pages)}{$activeApp = $app}{/if}
+    {if (!empty($zActiveApp) && $app.id == $zActiveApp) || (empty($zActiveApp) && in_array($zPage->id, $app.pages))}{$activeApp = $app}{/if}
 {/foreach}
+{$activeAppId = ($activeApp) ? $activeApp.id : ""}
 {$hasSubnav = $activeApp && !empty($activeApp.children)}
 <div id="zSidebar" class="z-sidebar-shell{if $hasSubnav} z-sidebar-split{/if}" data-split="{if $hasSubnav}1{else}0{/if}">
     <div class="z-primary-sidebar whiteBack rad-big">
@@ -14,10 +16,10 @@
                     <li class="top-0_5rem padTB-5">
                         <a data-z-app="{$app.id|escape}" href="{$zContent->srcFull['_main']}{$app.entry|ltrim:'/'}/"
                            aria-label="{$zThis->value($app.name)|escape}" title="{$zThis->value($app.name)|escape}"
-                           class="z-app-link pad-13 rad-mid blockThis {$zTools->zToolsSideColor($app.pages, $zPage->id)}{if !empty($app.standalone)} forceLink{/if}"
-                           {if in_array($zPage->id, $app.pages)}aria-current="page"{/if}
+                           class="z-app-link pad-13 rad-mid blockThis {if $app.id == $activeAppId}back5 color-white{else}zHov-grayBack1 animSlow text4{/if}{if !empty($app.standalone)} forceLink{/if}"
+                           {if $app.id == $activeAppId}aria-current="page"{/if}
                            {if !empty($app.standalone)}target="_blank" rel="noopener"{/if}>
-                            <i class="{$app.icon|escape} {$zTools->zToolsSideIconColor($app.pages, $zPage->id)}" aria-hidden="true"></i>
+                            <i class="{$app.icon|escape} {if $app.id == $activeAppId}whiteText{else}text6{/if}" aria-hidden="true"></i>
                             <span class="z-app-label padL-15">{$zThis->value($app.name)|escape}</span>
                         </a>
                     </li>

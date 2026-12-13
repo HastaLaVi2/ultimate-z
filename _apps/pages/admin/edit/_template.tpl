@@ -80,7 +80,7 @@
                         </h4>
                     </div>
                     {else}
-                    <h4 class="inLeft zFont-lg top-0 text4 boldText bottom-0">{zThis z="Add New Page"}</h4>
+                    <h4 class="inLeft zFont-lg top-0 text4 boldText bottom-0">{if $editPage[$zUser->id_lang_closest]->is_product}{zThis z="Add New Product"}{else}{zThis z="Add New Page"}{/if}</h4>
                     {/if}
                     <div class="rightText">
                         <div class="inLine width-350 zMob-widthAll">

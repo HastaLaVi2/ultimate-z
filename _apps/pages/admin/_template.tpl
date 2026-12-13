@@ -23,8 +23,9 @@
     <div class="col-12">
         <div class="whiteBack rad-big pad-20 zFont-md">
             <div class="z-list-head">
-                <a href="{$zContent->srcFull["_main"]}_admin/layouts/pages/create/" class="zButton index-3 zHov-zShadow5 primary sweet zFont-md"><i class="fas fa-plus" aria-hidden="true"></i>{zThis z="New"}</a>
-                <h4 class="zFont-lg text4 boldText index-3">{zThis z="Page List"}</h4>
+                {* the products list extends this template: it changes the title and opens a new product *}
+                <a href="{$zContent->srcFull["_main"]}_admin/layouts/pages/create/{block name="zPageListNewQuery"}{/block}" class="zButton index-3 zHov-zShadow5 primary sweet zFont-md"><i class="fas fa-plus" aria-hidden="true"></i>{zThis z="New"}</a>
+                <h4 class="zFont-lg text4 boldText index-3">{block name="zPageListTitle"}{zThis z="Page List"}{/block}</h4>
             </div>
             <div class="top-20"></div>
             <div class="whiteLoad floatingSpace whiteBack index-2 row-12 widthAll rad-big" style="display:none"></div>

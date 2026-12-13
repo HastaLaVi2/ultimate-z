@@ -622,6 +622,7 @@ if (isset($_SERVER["REQUEST_URI"])) {
     $zSmarty->assign('zNotificationsEnabled', $notificationsEnabled);
     $zSmarty->assign('zNotificationsToken', $notificationsEnabled ? $_SESSION['zNotificationsToken'] : '');
     $zSmarty->assign("zAppMenu", isset($zUser) ? $zApps->menu($zUser, $z) : array());
+    $zSmarty->assign("zActiveApp", isset($zPage) ? $zApps->activeApp($zPage, $_GET, $_POST) : null);
     $zSmarty->assign("z", $z);
     $zSmarty->assign("zThis", $zThis);
     $zSmarty->assign("zAdmin", $zAdmin);

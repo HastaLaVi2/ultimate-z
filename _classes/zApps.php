@@ -218,6 +218,12 @@ class zApps {
         return true;
     }
 
+    # the application to highlight in the admin menu (e.g. "products" while a product is edited)
+    public function activeApp($page, $query = array(), $data = array()) {
+        $owners = $this->owners((int) $page->id, $query, $data);
+        return $owners ? $owners[0] : null;
+    }
+
     # the applications that own an admin page for this request
     private function owners($id, $query, $data) {
         $base = array();
@@ -238,9 +244,10 @@ class zApps {
             foreach ($this->editedRecords($query, $data, $field) as $flag) {
                 $owners = array_merge($owners, $flag ? array($appId) : $base);
             }
-            if ($data && !$this->editedIds($query, $data)) {
-                // a new page: the form says what it is
-                $owners = array_merge($owners, isset($data[$field]) ? array($appId) : $base);
+            if (!$this->editedIds($query, $data) && ($data || !empty($query[$field]))) {
+                // a new page: the form says what it is ("?is_product=1" opens the form of a product)
+                $claimed = $data ? isset($data[$field]) : true;
+                $owners = array_merge($owners, $claimed ? array($appId) : $base);
             }
             return $owners ? array_values(array_unique($owners)) : $base;
         }
