@@ -13,7 +13,7 @@ class zPageStarter extends zPage {
             } else {
                 try {
                     if (($data['action'] ?? '') === 'upload') {
-                        (new zAppInstaller())->upload($_FILES['app_package'] ?? null, $user);
+                        (new zAppInstaller())->upload($_FILES['app_package'] ?? null, $user, ($data['trust'] ?? '') === '1');
                         $_SESSION['zAppsFlash'] = 'Application installed. Enable it when ready.';
                     } else {
                         if (!isset($data['app'], $data['enabled']) || !is_string($data['app']) || !in_array($data['enabled'], array('0', '1'), true)) {

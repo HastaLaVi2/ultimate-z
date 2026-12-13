@@ -3,6 +3,7 @@
   "name": "Advanced",
   "icon": "fas fa-server",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/advanced/database",
   "pages": [
     12,
@@ -43,5 +44,8 @@
       "template": "admin/database/table/_template.tpl",
       "starter": "starters/database/table/_starter.php"
     }
+  ],
+  "classes": [
+    "zDBAdmin"
   ]
 }

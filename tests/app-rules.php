@@ -1,0 +1,78 @@
+<?php
+/* Default-deny access, manifest-driven ownership and updater protection, upload privileges and trust. */
+require dirname(__DIR__) . '/_classes/zAppManifest.php';
+require dirname(__DIR__) . '/_classes/zApps.php';
+require dirname(__DIR__) . '/_classes/zAppInstaller.php';
+require dirname(__DIR__) . '/_classes/zUpdate.php';
+
+class RulesTestDB {
+    public $products = array(1004 => 1, 1001 => 0);
+    public function select($sql) {
+        if (preg_match('/FROM zPages WHERE id_page = (\d+)/', $sql, $m)) {
+            return isset($this->products[(int) $m[1]]) ? array(array('is_product' => $this->products[(int) $m[1]])) : array();
+        }
+        return array(); // zApps table: nothing changed, bundled defaults apply
+    }
+}
+function check($condition, $message) { if (!$condition) { throw new RuntimeException($message); } }
+
+$apps = new zApps(new RulesTestDB());
+$admin = (object) array('id_rank' => '1');
+$editor = (object) array('id_rank' => '2');
+$site = (object) array('eCommerce' => 'enabled');
+
+// default deny
+check(!$apps->allows((object) array('id' => 777), $admin, $site), 'A page that belongs to no application is denied');
+foreach (array(2, 3, 11) as $core) {
+    check($apps->allows((object) array('id' => $core), $editor, $site), 'Core page ' . $core . ' stays open');
+}
+
+// shared pages come from the products manifest
+check($apps->allows((object) array('id' => 5), $admin, $site, array('id_page' => 1004)), 'Product editor allowed');
+check($apps->allows((object) array('id' => 5), $admin, $site, array('id_page' => 1001)), 'Page editor allowed');
+check($apps->allows((object) array('id' => 4), $admin, $site, array(), array('is_product' => 'enabled', 'page_name' => 'x')), 'New product allowed');
+$noCommerce = (object) array('eCommerce' => '');
+check(!$apps->allows((object) array('id' => 5), $admin, $noCommerce, array('id_page' => 1004)), 'Products need e-commerce, also in the shared editor');
+check($apps->allows((object) array('id' => 5), $admin, $noCommerce, array('id_page' => 1001)), 'Pages do not need e-commerce');
+
+// bundled applications are read from the manifests
+$bundled = zApps::bundledIds(dirname(__DIR__));
+check(count($bundled) === 14 && in_array('pages', $bundled, true), 'Bundled applications come from app.json');
+check(zUpdate::isCore('_apps/pages/app.json', $bundled), 'Bundled application is updated');
+check(!zUpdate::isCore('_apps/site-tool/app.json', $bundled), 'Installed application is kept');
+check(!zUpdate::isCore('_apps/legacy-old-1234abcd/_build.php', $bundled), 'Converted build is kept');
+check(zUpdate::isCore('_apps/.htaccess', $bundled), 'The guard of _apps is updated');
+
+// classes come from the manifests, a core class always wins
+check(str_ends_with((string) zApps::classFile('zDBAdmin', dirname(__DIR__)), '/_apps/developer/classes/zDBAdmin.php'), 'Application class found');
+check(zApps::classFile('zFavicon', dirname(__DIR__)) === null, 'A class in _classes (here the zFavicon bridge) wins over an application class');
+check(zApps::classFile('zNotThere', dirname(__DIR__)) === null, 'Unknown class not mapped');
+
+// uploads: no bundled/shared/required claims, and only after the trust confirmation
+$dir = sys_get_temp_dir() . '/uz_rules_' . bin2hex(random_bytes(4));
+mkdir($dir);
+try {
+    $base = array('id' => 'rule-tool', 'name' => 'Rule Tool', 'version' => '1.0.0', 'entry' => '/_admin/apps/rule-tool',
+        'routes' => array(array('url' => '/_admin/apps/rule-tool', 'template' => 'admin/_template.tpl')));
+    foreach (array('bundled' => true, 'shared_pages' => array('5' => 'is_product'), 'required' => true) as $key => $value) {
+        $zip = new ZipArchive();
+        $file = $dir . '/' . $key . '.zip';
+        $zip->open($file, ZipArchive::CREATE);
+        $zip->addFromString('app.json', json_encode($base + array($key => $value)));
+        $zip->addFromString('admin/_template.tpl', 'x');
+        $zip->close();
+        try { zAppInstaller::inspect($file); throw new Exception('Package claiming ' . $key . ' accepted'); } catch (RuntimeException $e) {}
+    }
+    $installer = new zAppInstaller($dir, new RulesTestDB());
+    try {
+        $installer->upload(array('error' => UPLOAD_ERR_OK, 'tmp_name' => $dir . '/bundled.zip'), $admin, false);
+        throw new Exception('Upload without trust confirmation accepted');
+    } catch (RuntimeException $e) {
+        check(strpos($e->getMessage(), 'trust') !== false, 'Trust confirmation is asked first');
+    }
+} finally {
+    array_map('unlink', glob($dir . '/*'));
+    rmdir($dir);
+}
+
+echo "Default deny, manifest ownership, updater app protection, upload privileges and trust confirmation passed\n";

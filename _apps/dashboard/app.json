@@ -3,6 +3,7 @@
   "name": "Dashboard",
   "icon": "fas fa-th-large",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin",
   "pages": [
     1

@@ -3,6 +3,7 @@
   "name": "Pages",
   "icon": "fas fa-file-alt",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/layouts/pages",
   "pages": [
     4,

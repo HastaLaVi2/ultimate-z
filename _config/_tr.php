@@ -699,3 +699,6 @@ $lang["Use this key in templates with the zThis tag."] = "Bu anahtarı şablonla
 $lang["Translation saved."] = "Çeviri güncellendi.";
 $lang["Language"] = "Dil";
 $lang["Default"] = "Varsayılan";
+$lang["An application runs its own PHP code with the full rights of your site: it can read and change every page, user and order. Its code is not signed or checked. Install only applications whose author you trust."] = "Bir uygulama kendi PHP kodunu sitenizin tüm yetkileriyle çalıştırır: her sayfayı, kullanıcıyı ve siparişi okuyup değiştirebilir. Kodu imzalanmaz ve denetlenmez. Yalnızca yazarına güvendiğiniz uygulamaları kurun.";
+$lang["I trust the author of this application"] = "Bu uygulamanın yazarına güveniyorum";
+$lang["Confirm that you trust the author of this application before installing it."] = "Kurmadan önce bu uygulamanın yazarına güvendiğinizi onaylayın.";

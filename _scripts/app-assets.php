@@ -20,6 +20,6 @@ try {
     if($extension==='svg'){header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox");}
     header('Content-Type: '.$types[$extension]);header('X-Content-Type-Options: nosniff');
     header('Cache-Control: public, max-age=3600');
-    header('ETag: "'.hash_file('sha256',$file).'"');
+    header('ETag: "' . filemtime($file) . '-' . filesize($file) . '"');
     readfile($file);
 } catch(Throwable $e) { http_response_code(404); }

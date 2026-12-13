@@ -3,6 +3,7 @@
   "name": "Products",
   "icon": "fas fa-box",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/layouts/products",
   "pages": [
     32
@@ -28,5 +29,9 @@
       "template": "admin/_template.tpl",
       "starter": "starters/_starter.php"
     }
-  ]
+  ],
+  "shared_pages": {
+    "4": "is_product",
+    "5": "is_product"
+  }
 }

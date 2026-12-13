@@ -3,6 +3,7 @@
   "name": "Users",
   "icon": "fas fa-users",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/users",
   "pages": [
     15

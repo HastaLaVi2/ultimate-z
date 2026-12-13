@@ -3,6 +3,7 @@
   "name": "Preferences",
   "icon": "fas fa-cog",
   "version": "0.4.9",
+  "bundled": true,
   "entry": "/_admin/preferences",
   "pages": [
     10,
