@@ -37,7 +37,7 @@ check($apps->allows((object) array('id' => 5), $admin, $noCommerce, array('id_pa
 
 // bundled applications are read from the manifests
 $bundled = zApps::bundledIds(dirname(__DIR__));
-check(count($bundled) === 14 && in_array('pages', $bundled, true), 'Bundled applications come from app.json');
+check(count($bundled) === 31 && in_array('pages', $bundled, true) && in_array('jquery', $bundled, true), 'Bundled applications come from app.json');
 check(zUpdate::isCore('_apps/pages/app.json', $bundled), 'Bundled application is updated');
 check(!zUpdate::isCore('_apps/site-tool/app.json', $bundled), 'Installed application is kept');
 check(!zUpdate::isCore('_apps/legacy-old-1234abcd/_build.php', $bundled), 'Converted build is kept');
@@ -75,4 +75,13 @@ try {
     rmdir($dir);
 }
 
-echo "Default deny, manifest ownership, updater app protection, upload privileges and trust confirmation passed\n";
+// JS/CSS libraries are library apps: loaded only on request, with their dependencies, once
+$libs = new zApps(new RulesTestDB());
+$tags = $libs->libraryTags('owl-carousel', '/');
+check(strpos($tags, '/_apps/jquery/assets/jquery-3.6.4.min.js?v=') !== false && strpos($tags, 'owl.carousel.min.js') > strpos($tags, 'jquery-3.6.4'), 'Dependencies come first');
+check($libs->libraryTags('jquery', '/') === '', 'A library is printed once per page');
+$auto = $libs->assets(true);
+check(!preg_grep('~/(jquery|summernote|filepond)/~', $auto['js']), 'Libraries are not loaded on every page');
+check(strpos($libs->libraryUrl('filepond', 'assets/locale/xx-yy.js', '/'), '/_apps/filepond/assets/locale/xx-yy.js') === 0, 'Address of a file without a version when it is missing');
+
+echo "Default deny, manifest ownership, updater app protection, upload privileges, trust confirmation and library loading passed\n";

@@ -1,5 +1,5 @@
 {extends file="_main.tpl"}
-{block name="zTop" append}<link rel="stylesheet" href="{$zContent->srcFull.scripts}/simple-datatables/style.css">{/block}
+{block name="zTop" append}<link rel="stylesheet" href="{zLibrary id="simple-datatables" file="assets/style.css"}">{/block}
 {block name="zContent"}
 <div class="whiteBack rad-big pad-24 text4 zFont-md">
     <h4 class="top-0">{zThis z="Translations"}</h4>

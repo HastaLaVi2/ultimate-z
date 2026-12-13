@@ -16,7 +16,7 @@
 {extends file="_main.tpl"}
 
 {block name="zTop" append}
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/simple-datatables/style.css">
+    <link rel="stylesheet" href="{zLibrary id="simple-datatables" file="assets/style.css"}">
     <style>
         #actions span,
         #actions a {
@@ -372,7 +372,7 @@
     function formatTimestamp(unix_timestamp) {
         $.ajax({
             "async": false,
-            "url": "{$zContent->srcFull["scripts"]}/apexcharts/locales/{$zContent->language->iso_code}.json",
+            "url": "{zLibrary id="apexcharts" file="assets/locales/`$zContent->language->iso_code`.json"}",
             "dataType": "json",
             "success": function(data) {
                 window.apexLang = data;

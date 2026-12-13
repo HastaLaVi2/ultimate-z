@@ -17,13 +17,13 @@
 
 {block name="zTop" append}
     <!-- summernote -->
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/summernote/summernote-lite.min.css">
+    <link rel="stylesheet" href="{zLibrary id="summernote" file="assets/summernote-lite.min.css"}">
 
     <!-- filepond -->
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/filepond/filepond.css">
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-image-preview.css">
+    <link rel="stylesheet" href="{zLibrary id="filepond" file="assets/filepond.css"}">
+    <link rel="stylesheet" href="{zLibrary id="filepond" file="assets/filepond-plugin-image-preview.css"}">
     <link rel="stylesheet"
-        href="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-media-preview/filepond-plugin-media-preview.min.css">
+        href="{zLibrary id="filepond" file="assets/filepond-plugin-media-preview/filepond-plugin-media-preview.min.css"}">
     <style>
         .hideForAddTop .hideForAdd {
             display: none;
@@ -435,29 +435,29 @@
 
 {block name="zBottom" append}
     <!-- summernote -->
-    <script src="{$zContent->srcFull["scripts"]}/summernote/summernote-lite.min.js"></script>
+    <script src="{zLibrary id="summernote" file="assets/summernote-lite.min.js"}"></script>
     {if $zContent->language->id !== "1"}
         <script
-            src="{$zContent->srcFull["scripts"]}/summernote/lang/summernote-{$zContent->language->four_code}.min.js">
+            src="{zLibrary id="summernote" file="assets/lang/summernote-`$zContent->language->four_code`.min.js"}">
             
         </script>
     {/if}
 
     <!-- filepond plugins -->
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-file-validate-size.js"></script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-file-validate-type.js"></script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-file-rename.js"></script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-image-preview.js"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-file-validate-size.js"}"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-file-validate-type.js"}"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-file-rename.js"}"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond-plugin-image-preview.js"}"></script>
     <script
-        src="{$zContent->srcFull["scripts"]}/filepond/filepond-plugin-media-preview/filepond-plugin-media-preview.min.js">
+        src="{zLibrary id="filepond" file="assets/filepond-plugin-media-preview/filepond-plugin-media-preview.min.js"}">
     </script>
 
     <!-- filepond -->
     <script
-        src="{$zContent->srcFull["scripts"]}/filepond/locale/{$zContent->language->four_code}.js">
+        src="{zLibrary id="filepond" file="assets/locale/`$zContent->language->four_code`.js"}">
         
     </script>
-    <script src="{$zContent->srcFull["scripts"]}/filepond/filepond.js"></script>
+    <script src="{zLibrary id="filepond" file="assets/filepond.js"}"></script>
 
     <script>
     function dragulaEvery() {

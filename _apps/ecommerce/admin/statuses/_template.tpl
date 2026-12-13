@@ -16,7 +16,7 @@
 {extends file="_main.tpl"}
 
 {block name="zTop" append}
-    <link rel="stylesheet" href="{$zContent->srcFull["scripts"]}/simple-datatables/style.css">
+    <link rel="stylesheet" href="{zLibrary id="simple-datatables" file="assets/style.css"}">
 {/block}
 
 {block name="zContent" append}

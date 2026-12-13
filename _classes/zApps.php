@@ -38,9 +38,19 @@ class zApps {
     private $root;
     private static $registry = array();
 
+    # the instance of this request, for {zLibrary}
+    private static $current = null;
+    # libraries whose tags are already on the page
+    private $printed = array();
+
+    public static function current() {
+        return self::$current;
+    }
+
     public function __construct($db = null, $root = null) {
         $this->db = $db ?: zDB::get();
         $this->root = $root ?: dirname(__DIR__);
+        self::$current = $this;
 
         foreach (self::registry($this->root)['apps'] as $id => $app) {
             $app['enabled'] = $app['bundled'];
@@ -322,6 +332,61 @@ class zApps {
     /* ---------- assets and builds ---------- */
 
     # the css and js of the enabled applications for the admin panel or the site, dependencies first
+    /*
+        {zLibrary id="filepond"}: the <link>/<script> tags of a library and of the libraries it
+        needs, each only once per page. Nothing (only a comment) when the library is disabled.
+        $defer adds "defer" to the scripts.
+    */
+    public function libraryTags($id, $base, $defer = false) {
+        $html = '';
+        $visiting = array();
+        $add = function ($id) use (&$add, &$html, &$visiting, $base, $defer) {
+            if (isset($this->printed[$id]) || isset($visiting[$id])) {
+                return;
+            }
+            $app = isset($this->apps[$id]) ? $this->apps[$id] : null;
+            if (!$app || !$app['enabled']) {
+                $html .= '<!-- library ' . htmlspecialchars($id) . " is not enabled -->\n";
+                return;
+            }
+            $visiting[$id] = true;
+            foreach ($app['dependencies'] as $dependency) {
+                $add($dependency);
+            }
+            $this->printed[$id] = true;
+            foreach ($app['assets']['css'] as $asset) {
+                $html .= '<link rel="stylesheet" href="' . htmlspecialchars($base . $this->assetPath($id, $asset)) . "\">\n";
+            }
+            foreach ($app['assets']['js'] as $asset) {
+                $html .= '<script' . ($defer ? ' defer' : '') . ' src="' . htmlspecialchars($base . $this->assetPath($id, $asset)) . "\"></script>\n";
+            }
+        };
+        $add($id);
+        return $html;
+    }
+
+    # {zLibrary id="filepond" file="assets/locale/tr-tr.js"}: the address of one file of a library
+    public function libraryUrl($id, $file, $base) {
+        if (empty($this->apps[$id]['enabled'])) {
+            return '';
+        }
+        return $base . $this->assetPath($id, $file);
+    }
+
+    /*
+        _apps/<id>/assets/... is served by the web server as a plain file (see _apps/.htaccess);
+        the file time is enough to make browsers load a changed file.
+    */
+    private function assetPath($id, $asset) {
+        $path = implode('/', array_map('rawurlencode', explode('/', zAppManifest::path($asset))));
+        try {
+            $version = '?v=' . filemtime(zAppManifest::file($this->root, $id, $asset));
+        } catch (RuntimeException $e) {
+            $version = ''; // e.g. a translation file of a library that has none for this language
+        }
+        return '_apps/' . rawurlencode($id) . '/' . $path . $version;
+    }
+
     public function assets($admin) {
         $result = array('css' => array(), 'js' => array());
         $visited = array();
@@ -345,15 +410,12 @@ class zApps {
             unset($visiting[$id]);
             $visited[$id] = true;
 
-            if ($app['scope'] !== 'both' && $app['scope'] !== ($admin ? 'admin' : 'front')) {
+            if (!$app['autoload'] || ($app['scope'] !== 'both' && $app['scope'] !== ($admin ? 'admin' : 'front'))) {
                 return;
             }
             foreach (array('css', 'js') as $kind) {
                 foreach ($app['assets'][$kind] as $asset) {
-                    $file = zAppManifest::file($this->root, $id, $asset);
-                    $path = implode('/', array_map('rawurlencode', explode('/', $asset)));
-                    // the file time is enough to make browsers load a changed file
-                    $result[$kind][] = '_scripts/app-assets.php/' . rawurlencode($id) . '/' . $path . '?v=' . filemtime($file);
+                    $result[$kind][] = $this->assetPath($id, $asset);
                 }
             }
         };

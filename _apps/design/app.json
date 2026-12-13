@@ -56,5 +56,9 @@
   ],
   "classes": [
     "zFavicon"
+  ],
+  "dependencies": [
+    "filepond",
+    "simple-datatables"
   ]
 }

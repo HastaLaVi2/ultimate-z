@@ -10,3 +10,4 @@
 .z-notification-meta, .z-notification-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
 .z-notification-meta { color:var(--color6); font-size:var(--zFontSm); }
 .z-notification-actions .zButton { padding:7px 12px; margin:0; }
+.z-notification-unread::before { content:" · "; }

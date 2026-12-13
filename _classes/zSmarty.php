@@ -4,7 +4,7 @@ class zSmarty {
     public static function create() {
         require_once dirname(__DIR__) . '/_scripts/smarty/libs/Smarty.class.php';
         $smarty = new \Smarty\Smarty();
-        foreach (array('zThis', 'zBlock', 'zPageUrl', 'zPageName') as $name) {
+        foreach (array('zThis', 'zBlock', 'zPageUrl', 'zPageName', 'zLibrary') as $name) {
             require_once dirname(__DIR__) . '/_scripts/smarty/plugins/function.' . $name . '.php';
             $smarty->registerPlugin('function', $name, 'smarty_function_' . $name, false);
         }

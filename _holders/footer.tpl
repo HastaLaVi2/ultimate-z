@@ -34,7 +34,7 @@
 
 {if $zAdmin}
     <!-- toastify -->
-    <script src="{$zContent->srcFull["scripts"]}/toastify/toastify.js"></script>
+    <script src="{zLibrary id="toastify" file="assets/toastify.js"}"></script>
 
     {if !empty($zNotificationsEnabled)}
     <script>
@@ -58,7 +58,7 @@
         $("."+clas).prop("checked", checked);
     });
     </script>
-    <script src="{$zContent->srcFull["scripts"]}/simple-datatables/simple-datatables.js"></script>
+    <script src="{zLibrary id="simple-datatables" file="assets/simple-datatables.js"}"></script>
     <script>
     function zTable() {
         // create simple datatables

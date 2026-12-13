@@ -112,11 +112,11 @@
 {/block}
 
 {block name="zBottom" append}
-    <script src="{$zContent->srcFull["scripts"]}/apexcharts/apexcharts.min.js"></script>
+    <script src="{zLibrary id="apexcharts" file="assets/apexcharts.min.js"}"></script>
     <script>
     $.ajax({
         "async": false,
-        "url": "{$zContent->srcFull["scripts"]}/apexcharts/locales/{$zContent->language->iso_code}.json",
+        "url": "{zLibrary id="apexcharts" file="assets/locales/`$zContent->language->iso_code`.json"}",
         "dataType": "json",
         "success": function (data) {
             window.apexLang = data;

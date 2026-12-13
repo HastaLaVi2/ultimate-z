@@ -32,6 +32,8 @@
       classes                  PHP classes it ships in classes/<Class>.php (autoloaded)
       dependencies             ids of applications it needs
       scope, assets            css/js under assets/, for "admin", "front" or "both"
+      autoload                 false: the assets load only where a template asks for them with
+                               {zLibrary id="<id>"} (the bundled JS/CSS libraries)
       requires_ecommerce       only while e-commerce is on
       legacy                   the _build.php of a converted zBuild
 */
@@ -90,6 +92,7 @@ class zAppManifest {
             'dependencies' => array(),
             'scope' => 'admin',
             'assets' => array(),
+            'autoload' => true,
             'classes' => array(),
             'shared_pages' => array(),
         );
@@ -99,7 +102,7 @@ class zAppManifest {
             && is_array($app['ranks']) && is_array($app['pages']) && is_array($app['routes'])
             && is_array($app['children']) && is_array($app['dependencies']) && is_array($app['assets'])
             && is_array($app['classes']) && is_array($app['shared_pages'])
-            && is_bool($app['required']) && is_bool($app['bundled']) && is_int($app['order'])
+            && is_bool($app['required']) && is_bool($app['bundled']) && is_bool($app['autoload']) && is_int($app['order'])
             && is_string($app['icon']) && preg_match('/^[a-zA-Z0-9 -]+$/D', $app['icon'])
             && in_array($app['scope'], array('admin', 'front', 'both'), true);
         if (!$validOptions) {

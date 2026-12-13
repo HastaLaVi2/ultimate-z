@@ -27,5 +27,8 @@
       "url": "/_admin",
       "template": "admin/_template.tpl"
     }
+  ],
+  "dependencies": [
+    "apexcharts"
   ]
 }

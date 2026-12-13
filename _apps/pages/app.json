@@ -42,5 +42,10 @@
       "template": "admin/_template.tpl",
       "starter": "starters/_starter.php"
     }
+  ],
+  "dependencies": [
+    "summernote",
+    "dragula",
+    "filepond"
   ]
 }
