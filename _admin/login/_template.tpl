@@ -34,7 +34,7 @@
                     <div class="help-box zShow-DBHelp whiteText animation pad-16 rad-small bottom-10 displayNone">
                         <span class="padR-50"></span>
                         <div class="zTog-DBHelp pointThis floatingTheRight row-12 pad-13 font-25_6">
-                            <i class="far fa-times"></i>
+                            <i class="fas fa-xmark"></i>
                         </div>
                     </div>
                     {if $z->login_type == "namesurname"}
@@ -91,22 +91,25 @@
     <script>
     $(".zForm").submit(function(e){
         e.preventDefault();
+        var form = $(this);
+        // only the message box of this form (the boxes under the fields belong to the field checks)
+        var helpBox = form.find(".zShow-DBHelp");
 
         $.ajax({
             type: "POST",
-            url: $(this).attr("action"),
-            data: $(this).serialize(),
+            url: form.attr("action"),
+            data: form.serialize(),
             success: function(response) {
                 var data = JSON.parse(response);
-                var helpBox = $(".help-box");
-                
+
                 if (data["type"] == "success") {
+                    // logged in: open the panel, no message needed
+                    helpBox.addClass("displayNone");
                     window.location.href = window.location.href;
-                    helpBox.removeClass("displayNone").removeClass("alertBack").addClass("succBack");
-                } else {
-                    helpBox.removeClass("displayNone").removeClass("succBack").addClass("alertBack");
+                    return;
                 }
-                helpBox.find("span").text(data["message"]);
+                helpBox.find("span").text(data["message"] || "");
+                helpBox.removeClass("displayNone succBack").addClass("alertBack");
             }
         });
     });
