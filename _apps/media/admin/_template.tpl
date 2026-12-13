@@ -86,7 +86,27 @@
         <input id="copy_files" type="text" class="zInput display-none">
         <input id="cut_files" type="text" class="zInput display-none">
         <div id="upload_progress"></div>
-        <div id="actions" class="padB-10">
+        <style>
+            /* the file actions are buttons; their on/off state is still set by the classes the script toggles */
+            #actions { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 16px; }
+            #actions > .upload, #actions > .create, #actions > .copy, #actions > .cut, #actions > .paste,
+            #actions > .rename, #actions > .download, #actions > .delete {
+                box-sizing: border-box; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px !important; margin: 0;
+                border: 1px solid var(--color5); border-radius: 8px; background: transparent; color: var(--color5) !important;
+                font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; text-decoration: none; transition: background .15s, color .15s, opacity .15s;
+            }
+            #actions > .upload:not(.display-none), #actions > .create:not(.display-none), #actions > .copy:not(.display-none), #actions > .cut:not(.display-none),
+            #actions > .paste:not(.display-none), #actions > .rename:not(.display-none), #actions > .download:not(.display-none), #actions > .delete:not(.display-none) { display: inline-flex; }
+            #actions > .upload { background: var(--color5); color: #fff !important; }
+            #actions > .upload label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+            #actions i { padding: 0 !important; margin: 0; }
+            #actions > .create:hover, #actions > .copy:hover, #actions > .cut:hover, #actions > .paste:hover, #actions > .rename:hover, #actions > .download:hover { background: rgba(67, 94, 190, .1); }
+            #actions > .delete { border-color: #dc3545; color: #dc3545 !important; }
+            #actions > .delete:hover { background: #dc3545; color: #fff !important; }
+            /* not available now (nothing selected / nothing copied) */
+            #actions > .pointNo { opacity: .45; cursor: not-allowed; pointer-events: none; }
+        </style>
+        <div id="actions">
             {if $allow_upload}
                 <span class="upload pointThis text5 boldText padR-10">
                     <label for="fragdrop" class="pointThis">
