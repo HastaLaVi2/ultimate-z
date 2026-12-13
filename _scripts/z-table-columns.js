@@ -67,7 +67,8 @@
                 apply(column, box.checked);
             });
             boxes.push(box);
-            label.append(box, node('span', '', column.label));
+            const check = node('span', 'z-columns-check'); check.setAttribute('aria-hidden', 'true'); check.append(node('i', 'fas fa-check'));
+            label.append(box, check, node('span', 'z-columns-text', column.label));
             menu.append(label);
         });
         const reset = node('button', 'z-columns-reset', text('Default columns')); reset.type = 'button';

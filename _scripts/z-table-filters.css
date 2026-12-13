@@ -32,5 +32,14 @@
 .z-columns-menu[hidden] { display: none; }
 .z-columns-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; white-space: nowrap; }
 .z-columns-item:hover { background: rgba(67, 94, 190, .08); }
-.z-columns-item input { margin: 0; width: 16px; height: 16px; }
+.z-columns-item { position: relative; }
+/* the framework hides native check boxes: the box is drawn here, the input stays for the keyboard and screen readers */
+.z-columns-item input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.z-columns-check { flex: none; width: 20px; height: 20px; border: 2px solid #b8bfd0; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; transition: background .15s, border-color .15s; }
+.z-columns-check i { opacity: 0; }
+.z-columns-item input:checked + .z-columns-check { background: #435ebe; border-color: #435ebe; }
+.z-columns-item input:checked + .z-columns-check i { opacity: 1; }
+.z-columns-item input:focus-visible + .z-columns-check { outline: 2px solid #435ebe; outline-offset: 2px; }
+.z-columns-item input:not(:checked) ~ .z-columns-text { color: #8a94a6; }
+.z-columns-item input:checked ~ .z-columns-text { font-weight: 600; }
 .z-columns-reset { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; border: 0; border-top: 1px solid rgba(138, 148, 166, .25); background: transparent; text-align: left; font: inherit; font-size: 13px; font-weight: 600; color: #435ebe; cursor: pointer; }
