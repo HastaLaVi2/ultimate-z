@@ -754,3 +754,5 @@ $lang["No data for this period."] = "Bu dönem için veri yok.";
 $lang["Columns"] = "Sütunlar";
 $lang["Default columns"] = "Varsayılan sütunlar";
 $lang["Created"] = "Oluşturulma";
+$lang["Security warning"] = "Güvenlik uyarısı";
+$lang["The files of the applications (_apps) can be opened from the web. The web server does not read .htaccess: add the nginx rules from the README (nginx and Plesk)."] = "Uygulamaların dosyaları (_apps) internetten açılabiliyor. Web sunucusu .htaccess dosyasını okumuyor: README'deki nginx kurallarını (nginx and Plesk bölümü) ekleyin.";

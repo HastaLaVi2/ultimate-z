@@ -754,3 +754,5 @@ $lang["No data for this period."] = "No data for this period.";
 $lang["Columns"] = "Columns";
 $lang["Default columns"] = "Default columns";
 $lang["Created"] = "Created";
+$lang["Security warning"] = "Security warning";
+$lang["The files of the applications (_apps) can be opened from the web. The web server does not read .htaccess: add the nginx rules from the README (nginx and Plesk)."] = "The files of the applications (_apps) can be opened from the web. The web server does not read .htaccess: add the nginx rules from the README (nginx and Plesk).";

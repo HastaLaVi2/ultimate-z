@@ -75,6 +75,11 @@
     </style>
 
     <div class="widthAll zd">
+        {* shown by the script below when the web server does not protect _apps (nginx without the rules in the README) *}
+        <div id="zdAppsOpen" class="rad-big pad-20" role="alert" style="display:none; background:#fff4e5; border:1px solid #f0a500; color:#7a4b00">
+            <b><i class="fas fa-triangle-exclamation"></i> {zThis z="Security warning"}</b><br>
+            {zThis z="The files of the applications (_apps) can be opened from the web. The web server does not read .htaccess: add the nginx rules from the README (nginx and Plesk)."}
+        </div>
         <div class="zd-top">
         <div class="zd-user">{include file="dashboard/admin/_partials/user_card.tpl"}</div>
 
@@ -341,8 +346,21 @@
         window.zdCharts.push(chart);
     }
 
+    // is _apps open to the web? (an application's app.json must answer 403, never its content)
+    function zdCheckApps() {
+        var box = document.getElementById("zdAppsOpen");
+        if (!box || !window.fetch) { return; }
+        fetch("{$zContent->srcFull['_main']}_apps/dashboard/app.json", { cache: "no-store", credentials: "omit" })
+            .then(function(response) { return response.ok ? response.text() : ""; })
+            .then(function(body) {
+                try { if (JSON.parse(body).id === "dashboard") { box.style.display = "block"; } } catch (e) {}
+            })
+            .catch(function() {});
+    }
+
     function zPageJS() {
         if (!document.getElementById("zdData")) { return; }
+        zdCheckApps();
         (window.zdCharts || []).forEach(function(chart) { try { chart.destroy(); } catch (e) {} });
         window.zdCharts = [];
 
