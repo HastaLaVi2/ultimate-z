@@ -84,4 +84,15 @@ $auto = $libs->assets(true);
 check(!preg_grep('~/(jquery|summernote|filepond)/~', $auto['js']), 'Libraries are not loaded on every page');
 check(strpos($libs->libraryUrl('filepond', 'assets/locale/xx-yy.js', '/'), '/_apps/filepond/assets/locale/xx-yy.js') === 0, 'Address of a file without a version when it is missing');
 
+// every application shipped in this repository must be tracked by git: .gitignore ignores _apps/*/
+// except the listed ones, and an ignored manifest is missing from the release package
+if (is_dir(dirname(__DIR__) . '/.git') && function_exists('exec')) {
+    $root = escapeshellarg(dirname(__DIR__));
+    foreach (glob(dirname(__DIR__) . '/_apps/*/app.json') as $manifest) {
+        $relative = 'app.json' === basename($manifest) ? substr($manifest, strlen(dirname(__DIR__)) + 1) : '';
+        exec('git -C ' . $root . ' check-ignore -q ' . escapeshellarg($relative), $out, $code);
+        if ($code === 0 || $code === 1) { check($code === 1, 'The manifest is not ignored by git: ' . $relative); } // other codes: git is not installed here
+    }
+}
+
 echo "Default deny, manifest ownership, updater app protection, upload privileges, trust confirmation and library loading passed\n";

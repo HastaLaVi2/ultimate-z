@@ -1,0 +1,25 @@
+{
+  "id": "owl-carousel",
+  "name": "Owl Carousel",
+  "version": "2.3.4",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1005,
+  "required": true,
+  "scope": "both",
+  "autoload": false,
+  "license": "MIT",
+  "dependencies": [
+    "jquery"
+  ],
+  "assets": {
+    "css": [
+      "assets/owl.carousel.css",
+      "assets/owl.theme.default.css"
+    ],
+    "js": [
+      "assets/owl.carousel.min.js"
+    ]
+  }
+}

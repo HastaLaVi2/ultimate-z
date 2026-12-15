@@ -34,4 +34,22 @@ _apps/*/
 !_apps/users/
 !_apps/notifications/
 !_apps/translations/
+# the bundled JS/CSS libraries are library applications
+!_apps/apexcharts/
+!_apps/calentim/
+!_apps/credit-card/
+!_apps/dragula/
+!_apps/filepond/
+!_apps/fontawesome/
+!_apps/html2canvas/
+!_apps/imagetracer/
+!_apps/imask/
+!_apps/jquery/
+!_apps/lazysizes/
+!_apps/owl-carousel/
+!_apps/simple-datatables/
+!_apps/summernote/
+!_apps/toastify/
+!_apps/validation-js/
+!_apps/vanillajs-datepicker/
 _apps/.install-*/

@@ -1,0 +1,20 @@
+{
+  "id": "imask",
+  "name": "imaskjs",
+  "version": "6.6.3",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1020,
+  "required": false,
+  "scope": "both",
+  "autoload": false,
+  "license": "MIT",
+  "dependencies": [],
+  "assets": {
+    "css": [],
+    "js": [
+      "assets/imask.min.js"
+    ]
+  }
+}

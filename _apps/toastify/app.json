@@ -1,0 +1,22 @@
+{
+  "id": "toastify",
+  "name": "Toastify",
+  "version": "1.9.3",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1002,
+  "required": true,
+  "scope": "admin",
+  "autoload": false,
+  "license": "MIT",
+  "dependencies": [],
+  "assets": {
+    "css": [
+      "assets/toastify.css"
+    ],
+    "js": [
+      "assets/toastify.js"
+    ]
+  }
+}

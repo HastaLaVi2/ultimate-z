@@ -1,0 +1,22 @@
+{
+  "id": "dragula",
+  "name": "Dragula",
+  "version": "3.7.3",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1010,
+  "required": false,
+  "scope": "admin",
+  "autoload": false,
+  "license": "MIT",
+  "dependencies": [],
+  "assets": {
+    "css": [
+      "assets/dragula.min.css"
+    ],
+    "js": [
+      "assets/dragula.min.js"
+    ]
+  }
+}

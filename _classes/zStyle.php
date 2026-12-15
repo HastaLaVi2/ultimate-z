@@ -198,6 +198,19 @@ class zStyle {
 
     /* ---------- reading ---------- */
 
+    private $libraries = array();
+
+    private function isLibraryAsset($path) {
+        if (!preg_match('#/_apps/([a-z0-9-]+)/assets/#', str_replace("\\", "/", $path), $m)) {
+            return false;
+        }
+        if (!isset($this->libraries[$m[1]])) {
+            $manifest = json_decode((string) @file_get_contents($this->root . "_apps/" . $m[1] . "/app.json"), true);
+            $this->libraries[$m[1]] = is_array($manifest) && isset($manifest["type"]) && $manifest["type"] === "library";
+        }
+        return $this->libraries[$m[1]];
+    }
+
     private function readSources(array $sources) {
         $text = "";
         foreach ($sources as $source) {
@@ -213,6 +226,11 @@ class zStyle {
             foreach ($files as $file) {
                 $name = $file->getPathname();
                 if (strpos($name, "/cache/") !== false || !preg_match('/\.(tpl|php|js|html)$/', $name) || preg_match('/\.min\.js$/', $name)) {
+                    continue;
+                }
+                # third-party libraries (library applications) bring no classes of ours, and their files
+                # are big: scanning them used up the memory of small hosts
+                if ($this->isLibraryAsset($name)) {
                     continue;
                 }
                 $text .= file_get_contents($name) . "\n";

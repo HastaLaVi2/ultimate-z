@@ -1,0 +1,22 @@
+{
+  "id": "vanillajs-datepicker",
+  "name": "Vanilla JS Datepicker",
+  "version": "1.3.1",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1006,
+  "required": true,
+  "scope": "both",
+  "autoload": false,
+  "license": "MIT",
+  "dependencies": [],
+  "assets": {
+    "css": [
+      "assets/datepicker.css"
+    ],
+    "js": [
+      "assets/datepicker-full.min.js"
+    ]
+  }
+}

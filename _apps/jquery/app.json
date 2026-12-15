@@ -1,0 +1,20 @@
+{
+  "id": "jquery",
+  "name": "jQuery",
+  "version": "3.6.4",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1000,
+  "required": true,
+  "scope": "both",
+  "autoload": false,
+  "license": "MIT",
+  "dependencies": [],
+  "assets": {
+    "css": [],
+    "js": [
+      "assets/jquery-3.6.4.min.js"
+    ]
+  }
+}

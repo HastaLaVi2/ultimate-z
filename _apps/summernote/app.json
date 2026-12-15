@@ -1,0 +1,24 @@
+{
+  "id": "summernote",
+  "name": "Summernote",
+  "version": "0.8.18",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1011,
+  "required": false,
+  "scope": "admin",
+  "autoload": false,
+  "license": "MIT",
+  "dependencies": [
+    "jquery"
+  ],
+  "assets": {
+    "css": [
+      "assets/summernote-lite.min.css"
+    ],
+    "js": [
+      "assets/summernote-lite.min.js"
+    ]
+  }
+}

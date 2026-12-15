@@ -1,0 +1,20 @@
+{
+  "id": "validation-js",
+  "name": "validation.js",
+  "version": "1.0.0",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1024,
+  "required": false,
+  "scope": "both",
+  "autoload": false,
+  "license": "",
+  "dependencies": [],
+  "assets": {
+    "css": [],
+    "js": [
+      "assets/validation.js"
+    ]
+  }
+}

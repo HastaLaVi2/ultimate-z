@@ -1,0 +1,20 @@
+{
+  "id": "apexcharts",
+  "name": "ApexCharts",
+  "version": "3.23.1",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1013,
+  "required": false,
+  "scope": "admin",
+  "autoload": false,
+  "license": "MIT",
+  "dependencies": [],
+  "assets": {
+    "css": [],
+    "js": [
+      "assets/apexcharts.min.js"
+    ]
+  }
+}
