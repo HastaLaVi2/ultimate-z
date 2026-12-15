@@ -87,28 +87,17 @@
         <input id="cut_files" type="text" class="zInput display-none">
         <div id="upload_progress"></div>
         <style>
-            /* the file actions are buttons; their on/off state is still set by the classes the script toggles */
+            /* the file actions are zButtons; their on/off state is set by the classes the script toggles */
             #actions { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 16px; }
-            #actions > .upload, #actions > .create, #actions > .copy, #actions > .cut, #actions > .paste,
-            #actions > .rename, #actions > .download, #actions > .delete {
-                box-sizing: border-box; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px !important; margin: 0;
-                border: 1px solid var(--color5); border-radius: 8px; background: transparent; color: var(--color5) !important;
-                font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; text-decoration: none; transition: background .15s, color .15s, opacity .15s;
-            }
-            #actions > .upload:not(.display-none), #actions > .create:not(.display-none), #actions > .copy:not(.display-none), #actions > .cut:not(.display-none),
-            #actions > .paste:not(.display-none), #actions > .rename:not(.display-none), #actions > .download:not(.display-none), #actions > .delete:not(.display-none) { display: inline-flex; }
-            #actions > .upload { background: var(--color5); color: #fff !important; }
+            #actions > .display-none { display: none !important; }
             #actions > .upload label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
             #actions i { padding: 0 !important; margin: 0; }
-            #actions > .create:hover, #actions > .copy:hover, #actions > .cut:hover, #actions > .paste:hover, #actions > .rename:hover, #actions > .download:hover { background: rgba(67, 94, 190, .1); }
-            #actions > .delete { border-color: #dc3545; color: #dc3545 !important; }
-            #actions > .delete:hover { background: #dc3545; color: #fff !important; }
             /* not available now (nothing selected / nothing copied) */
             #actions > .pointNo { opacity: .45; cursor: not-allowed; pointer-events: none; }
         </style>
         <div id="actions">
             {if $allow_upload}
-                <span class="upload pointThis text5 boldText padR-10">
+                <span class="upload zButton primary pointThis">
                     <label for="fragdrop" class="pointThis">
                         <i class="fas fa-upload padR-5"></i> {zThis z="upload files"}
                     </label>
@@ -116,26 +105,26 @@
                 </span>
             {/if}
             {if $allow_create_folder}
-                <a class="create padR-10" href="#modalForCreate">
+                <a class="create zButton secondary" href="#modalForCreate">
                     <i class="fas fa-plus padR-5"></i> {zThis z="create folder"}
                 </a>
             {/if}
-            <span class="copy pointNo gray2 boldText padR-10">
+            <span class="copy zButton secondary pointNo">
                 <i class="fas fa-copy padR-5"></i> {zThis z="copy"}
             </span>
-            <span class="cut pointNo gray2 boldText padR-10">
+            <span class="cut zButton secondary pointNo">
                 <i class="fas fa-cut padR-5"></i> {zThis z="cut"}
             </span>
-            <span class="paste pointNo gray2 boldText padR-10">
+            <span class="paste zButton secondary pointNo">
                 <i class="fas fa-paste padR-5"></i> {zThis z="paste"}
             </span>
-            <a class="rename hideActions display-none padR-10" href="#modalForRename">
+            <a class="rename zButton secondary hideActions display-none" href="#modalForRename">
                 <i class="fas fa-pen padR-5"></i> {zThis z="rename"}
             </a>
-            <a class="download forceLink hideActions display-none padR-10">
+            <a class="download zButton secondary forceLink hideActions display-none">
                 <i class="fas fa-download padR-5"></i> {zThis z="download"}
             </a>
-            <span class="delete hideActions display-none pointThis text5 boldText">
+            <span class="delete zButton secondary danger hideActions display-none pointThis">
                 <i class="fas fa-trash-alt padR-5"></i> {zThis z="delete"}
             </span>
         </div>
