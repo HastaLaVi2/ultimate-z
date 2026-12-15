@@ -36,6 +36,8 @@ body.z-admin-split .z-admin-content { padding-left:372px !important; }
     .z-sidebar-shell .z-sidebar-close { display:flex; align-items:center; justify-content:center; position:absolute; top:10px; right:10px; width:44px; height:44px; min-width:44px; min-height:44px; padding:0; margin:0; border:0; border-radius:50%; background:var(--color5); color:#fff; font-size:20px; line-height:1; cursor:pointer; }
     .z-sidebar-shell .z-sidebar-close:hover, .z-sidebar-shell .z-sidebar-close:focus-visible { background:var(--color1, var(--color5)); }
 }
+/* small icon-only buttons (the x that deletes a card) are full circles */
+.zButton.zButton-circle { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; min-width:30px; min-height:30px; max-height:30px; padding:0 !important; margin:0; border-radius:50% !important; line-height:1; }
 @media (forced-colors:active) { .z-app-scroll { scrollbar-color:auto; } }
 
 @media (prefers-reduced-motion:reduce) { .z-sidebar-shell, .z-primary-sidebar, .z-secondary-sidebar, .z-admin-content { transition:none; } }

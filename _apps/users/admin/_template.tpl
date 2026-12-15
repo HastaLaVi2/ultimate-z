@@ -28,7 +28,7 @@
                 <div class="col-4 bottom-20">
                     {if $zUser->id !== $user->id}
                     <div class="floatingTheRight top--10">
-                        <a href="#modal{$user->id}" class="zButton primary index-2 rad-big padLR-9 padT-0 padB-2 centerText">
+                        <a href="#modal{$user->id}" class="zButton primary index-2 zButton-circle">
                             <i class="fas fa-times zFont-xs"></i>
                         </a>
                     </div>
