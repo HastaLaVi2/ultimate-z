@@ -169,6 +169,7 @@ class zUpdate {
         $backup = $this->work . "backup-" . $from . "-" . date("Ymd-His") . "/";
         $created = array();
         $replaced = array();
+        $emptied = array();
         try {
             // the applications that come with the new version, from its own manifests
             $bundled = zApps::bundledIds(rtrim($dir, "/"));
@@ -199,11 +200,19 @@ class zUpdate {
                     if (!@unlink($target)) {
                         throw new Exception("Cannot delete " . $relative . ".");
                     }
+                    $emptied[dirname($relative)] = true;
                 }
             }
         } catch (\Throwable $e) {
             $this->rollback($backup, $replaced, $created);
             throw new Exception("Update stopped, the old files are back: " . $e->getMessage());
+        }
+
+        # folders the deleted files leave empty go too (rmdir only removes an empty folder)
+        foreach (array_keys($emptied) as $folder) {
+            while ($folder !== "." && $folder !== "" && @rmdir($this->root . $folder)) {
+                $folder = dirname($folder);
+            }
         }
 
         if (function_exists("opcache_reset")) {

@@ -1178,3 +1178,6 @@ _scripts/vanillajs-datepicker/info.php
 _admin/stats.php
 _apps/dashboard/admin/_partials/statistics.tpl
 _apps/dashboard/api/stats.php
+
+# after 0.4.10: the _builds folder is gone (the 0.4.9 migration still moves old add-ons from it)
+_builds/index.php

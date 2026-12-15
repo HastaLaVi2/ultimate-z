@@ -81,7 +81,6 @@ The tables and default rows are in `_setup/schema.php`. When you add an admin pa
 | `_config/` | `z.php` (site settings), `zDB.php`, the admin language files `_en.php` / `_tr.php` |
 | `_media/` | uploaded images and videos; `upload.php` / `delete.php` are for admins only |
 | `_favicon/` | generated site icons |
-| `_builds/` | legacy import location; 0.4.9 moves installed builds to individual application folders |
 | `_scripts/` | bundled libraries (below) and `ultimate-z/` (`z.css`, `z.js`) |
 
 ## Bundled packages

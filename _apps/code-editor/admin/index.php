@@ -239,7 +239,7 @@ function ze_is_core($rel, $isDir) {
     if ($top === "_media") {
         return !$isDir && count($parts) === 2;
     }
-    return in_array($top, array("_admin", "_classes", "_starters", "_scripts", "_builds"), true);
+    return in_array($top, array("_admin", "_classes", "_starters", "_scripts"), true);
 }
 
 function ze_core_files() {
