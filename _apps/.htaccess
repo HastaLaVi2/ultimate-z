@@ -1,6 +1,6 @@
 # applications are not reachable from the web. Only the static files in their assets/ folder
 # (CSS, JS, fonts, pictures) are served; PHP, templates, app.json and SVG never are.
 Require all denied
-<If "%{REQUEST_URI} =~ m#/_apps/[a-z][a-z0-9-]{0,63}/assets/[^?]*\.(css|js|map|json|woff2?|ttf|otf|eot|png|jpe?g|gif|webp|ico)$#i">
+<If "%{REQUEST_URI} =~ m#/_apps/[a-z][a-z0-9-]{0,63}/assets/[^?]*\.(css|js|map|json|woff2?|ttf|otf|eot|png|jpe?g|gif|webp|ico)(\?.*)?$#i">
     Require all granted
 </If>
