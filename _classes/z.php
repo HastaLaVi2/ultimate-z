@@ -96,11 +96,13 @@ class z {
             # eCommerce settings 
             $this->eCommerce = $query[0]["e_commerce"];
 
+            # sites made by older versions may not have every setting: those get their usual value
             $settings = json_decode($query[0]["e_commerce_settings"], true);
-            $this->eCommerce_type = $settings["type"];
-            $this->eCommerce_pagination = $settings["pagination_type"];
-            $this->eCommerce_national_id = $settings["national_id"];
-            $this->eCommerce_maximum_products = $settings["maximum_products"];
+            $settings = is_array($settings) ? $settings : array();
+            $this->eCommerce_type = isset($settings["type"]) ? $settings["type"] : "product";
+            $this->eCommerce_pagination = isset($settings["pagination_type"]) ? $settings["pagination_type"] : "scroll";
+            $this->eCommerce_national_id = isset($settings["national_id"]) ? $settings["national_id"] : "0";
+            $this->eCommerce_maximum_products = isset($settings["maximum_products"]) ? $settings["maximum_products"] : "12";
 
             $time_cur = json_decode($query[0]["time_currency"], true);
             $this->date_js = $time_cur["date_format_js"];

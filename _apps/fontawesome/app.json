@@ -1,0 +1,21 @@
+{
+  "id": "fontawesome",
+  "name": "Font Awesome Free",
+  "version": "6.3.0",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1001,
+  "required": true,
+  "scope": "both",
+  "autoload": false,
+  "license": "Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT",
+  "dependencies": [],
+  "assets": {
+    "css": [
+      "assets/css/all.min.css",
+      "assets/css/v5-font-face.min.css"
+    ],
+    "js": []
+  }
+}

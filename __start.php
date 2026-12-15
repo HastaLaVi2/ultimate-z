@@ -110,6 +110,11 @@ define("SUBFOLDER", "/");
 */
 include "_config/zDB.php";
 
+// site-specific code that updates never touch (see "Site customizations" in the README)
+if (is_file(__DIR__ . "/_config/site.php")) {
+    include_once __DIR__ . "/_config/site.php";
+}
+
 spl_autoload_register(function ($class_name) {
     // the core classes in "_classes" first
     $classFile = str_replace("\\", "/", $class_name) . ".php";

@@ -1,0 +1,22 @@
+{
+  "id": "filepond",
+  "name": "FilePond",
+  "version": "4.28.2",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1012,
+  "required": false,
+  "scope": "admin",
+  "autoload": false,
+  "license": "MIT",
+  "dependencies": [],
+  "assets": {
+    "css": [
+      "assets/filepond.css"
+    ],
+    "js": [
+      "assets/filepond.js"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "lazysizes",
+  "name": "lazysizes",
+  "version": "5.3.2",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1004,
+  "required": true,
+  "scope": "both",
+  "autoload": false,
+  "license": "MIT",
+  "dependencies": [],
+  "assets": {
+    "css": [],
+    "js": [
+      "assets/lazysizes.min.js"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "credit-card",
+  "name": "Credit Card",
+  "version": "1.0.0",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1021,
+  "required": false,
+  "scope": "both",
+  "autoload": false,
+  "license": "",
+  "dependencies": [
+    "jquery"
+  ],
+  "assets": {
+    "css": [
+      "assets/credit_card.css"
+    ],
+    "js": [
+      "assets/credit_card.js"
+    ]
+  }
+}

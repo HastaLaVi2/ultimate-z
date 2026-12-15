@@ -1,0 +1,20 @@
+{
+  "id": "imagetracer",
+  "name": "ImageTracer",
+  "version": "1.2.6",
+  "bundled": true,
+  "type": "library",
+  "icon": "fas fa-code",
+  "order": 1023,
+  "required": false,
+  "scope": "both",
+  "autoload": false,
+  "license": "Unlicense",
+  "dependencies": [],
+  "assets": {
+    "css": [],
+    "js": [
+      "assets/imagetracer_v1.2.6.js"
+    ]
+  }
+}
