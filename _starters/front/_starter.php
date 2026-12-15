@@ -19,12 +19,26 @@ class zPageStarter extends zPage {
         parent::__construct($id_page, $id_lang);
     }
 
+    # a helper of the site: zSite_<name>($this, ...) from _config/site.php
+    public function __call($name, $arguments) {
+        $function = "zSite_" . $name;
+        if (!function_exists($function)) {
+            throw new BadMethodCallException("Call to undefined method zPageStarter::" . $name . "(); define " . $function . "() in _config/site.php");
+        }
+        return $function($this, ...$arguments);
+    }
+
     public function _zStarter(array $data = NULL, $zSmarty = NULL) {
         $zContent = $zSmarty->tpl_vars["zContent"]->value;
 
-        $mainMenu = new zCategory(1, $zContent->language->id);
+        // the category of the main menu: 1, or SITE_MAIN_MENU_CATEGORY from _config/site.php
+        $mainMenu = new zCategory(defined("SITE_MAIN_MENU_CATEGORY") ? (int) SITE_MAIN_MENU_CATEGORY : 1, $zContent->language->id);
         $mainMenuPages = $mainMenu->zCategoryGetPages($zContent->language->id);
         $zSmarty->assign("mainMenu", $mainMenuPages);
+
+        // themes can call their own helpers on it: {$zPageStarter->name(...)} runs zSite_name($starter, ...)
+        // of _config/site.php
+        $zSmarty->assign("zPageStarter", $this);
 
         $contact_page = new zPage(1002, $zContent->language->id);
         $zSmarty->assign("contact", $contact_page);

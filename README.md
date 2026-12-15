@@ -234,6 +234,24 @@ class of ultimate Z, so it still opens after a change has broken the site.
 - The setup wizard only works while `SETUP` is `false`.
 - Admin passwords are stored as MD5 hashes (as the login expects). Use long passwords.
 
+## Site customizations
+
+Updates replace the core files, so a site must not edit them. Code that belongs to one site goes in
+`_config/site.php` (the updater never touches it; it is loaded on every request when it exists):
+
+```php
+<?php
+// the category whose pages are the main menu (the default is 1)
+define("SITE_MAIN_MENU_CATEGORY", 12);
+
+// a helper for the theme: {$zPageStarter->getSpecial($id, $lang)} calls zSite_getSpecial($starter, $id, $lang)
+function zSite_getSpecial($starter, $id_category = null, $id_lang = null) {
+    return array(array(), array());
+}
+```
+
+Themes live in `_templates/<id>` and `_holders/<id>`, which are also kept across updates.
+
 ## nginx and Plesk
 
 nginx does not read `.htaccess`. This is the case on a Plesk site that runs "nginx only", and on any
