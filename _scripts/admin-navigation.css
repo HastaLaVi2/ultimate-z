@@ -29,7 +29,9 @@ body.z-admin-split .z-admin-content { padding-left:372px !important; }
 }
 @media (max-width:1199px) {
     body.z-admin-layout, body.z-admin-split { --z-loader-left:0px; }
-    .z-sidebar-shell { transform:translateX(calc(-100% - 40px)); max-width:calc(100vw - 40px); box-shadow:0 12px 48px rgba(37,57,111,.14); }
+    .z-sidebar-shell { transform:translateX(calc(-100% - 40px)); max-width:calc(100vw - 40px); }
+    /* the shadow belongs to the rounded panels: on the square shell it showed as a rectangle behind them */
+    .z-sidebar-shell .z-primary-sidebar, .z-sidebar-shell .z-secondary-sidebar { box-shadow:0 12px 48px rgba(37,57,111,.14); }
     .z-sidebar-shell.is-open { transform:translateX(0); }
     body.z-admin-split .z-admin-content { padding-left:22px !important; }
     .z-sidebar-split .z-secondary-sidebar { width:calc(100vw - 132px); max-width:228px; }
