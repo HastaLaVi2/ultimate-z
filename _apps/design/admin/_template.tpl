@@ -29,7 +29,7 @@
 
     <div class="left--10 right--10">
     {foreach from=$ordered item=sub}
-        <div class="zCol-3 padLR-10" zMob-1000="zCol-4" zMob-600="zCol-6">
+        <div class="zCol-3 padLR-10 bottom-20" zMob-1000="zCol-4" zMob-600="zCol-6">
             <a href="{zPageUrl ID=$sub->id}" class="animation">
                 <div class="whiteBack rad-big pad-20 zFont-md centerText">
                     {if $sub->id == 18}

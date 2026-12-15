@@ -4,11 +4,14 @@ body.z-admin-split { --z-loader-left:360px; }
 .z-sidebar-shell.z-sidebar-split { width:320px; gap:12px; }
 .z-primary-sidebar { display:flex; flex-direction:column; min-width:0; width:280px; flex:none; padding:32px 32px 20px; transition:width .28s ease, padding .28s ease; }
 .z-sidebar-brand { flex:none; }
+/* the App Store button is as far from the left and right edge of the panel as from the bottom one */
+.z-primary-sidebar > .z-app-link[data-z-app="app-store"] { margin-inline:-12px; }
+.z-sidebar-split .z-primary-sidebar > .z-app-link[data-z-app="app-store"] { margin-inline:auto; }
 .z-app-scroll { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; margin:-8px -20px -20px 0; padding:32px 20px 32px 0;
     /* the list fades out at both ends instead of being cut off sharply */
     -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%); mask-image:linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%); scrollbar-width:thin; scrollbar-color:var(--color6) var(--color7); scrollbar-gutter:stable; }
 .z-app-scroll:hover, .z-app-scroll:focus-within { scrollbar-color:var(--color5) var(--color7); }
-.z-sidebar-split .z-primary-sidebar { width:80px; padding:12px; }
+.z-sidebar-split .z-primary-sidebar { width:80px; padding:12px 12px 16px; }
 .z-sidebar-split .z-app-label, .z-sidebar-split .z-sidebar-brand { display:none; }
 .z-sidebar-split .z-app-link { display:flex; align-items:center; justify-content:center; width:48px; height:48px; aspect-ratio:1; padding:0 !important; margin-inline:auto; line-height:1; }
 .z-sidebar-split .z-app-scroll { margin-top:-32px; margin-right:-12px; padding-right:12px; }
@@ -37,7 +40,9 @@ body.z-admin-split .z-admin-content { padding-left:372px !important; }
     .z-sidebar-shell.is-open { transform:translateX(0); }
     /* tighter on small screens */
     .z-primary-sidebar { padding:20px 22px 12px; }
-    .z-sidebar-split .z-primary-sidebar { padding:12px; }
+    .z-primary-sidebar > .z-app-link[data-z-app="app-store"] { margin-inline:-10px; }
+    .z-sidebar-split .z-primary-sidebar { padding:12px 12px 16px; }
+    .z-sidebar-split .z-primary-sidebar > .z-app-link[data-z-app="app-store"] { margin-inline:auto; }
     .z-app-scroll { margin-top:-24px; margin-bottom:-24px; }
     .z-sidebar-split .z-app-scroll { margin-top:-32px; }
     body.z-admin-split .z-admin-content { padding-left:22px !important; }
