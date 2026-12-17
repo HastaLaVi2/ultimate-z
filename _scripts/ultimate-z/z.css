@@ -1745,9 +1745,11 @@ li.Y-ear {
     cursor: default;
 }
 
+/* one padding for every modal: the box has it, the wrapper inside has none */
+.zModalContent > .pad-20 { padding: 0 !important; }
 .zModalContent {
     position: absolute;
-    padding: 1rem;
+    padding: 25px;
     background-color: white;
     box-shadow: 0 2rem 4rem rgba(0, 0, 0, .2);
     display: block;

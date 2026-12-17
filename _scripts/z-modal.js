@@ -16,7 +16,8 @@
     style.textContent = [
         '.zModal.zOpen{opacity:1;visibility:visible}',
         '.zModal.zOpen .zModalContent{opacity:1;transform:translate(-50%,-50%) scale(1)}',
-        '.zModal .zmPad{padding:10px 12px 6px}',
+        '.zModal .zModalContent{padding:25px}',
+        '.zModal .zModalContent>.pad-20,.zModal .zModalContent>.zmPad{padding:0!important}',
         '.zModal .zmHead{margin:0 0 4px}',
         '.zModal .zmHead h5{margin:0;font-size:19px;font-weight:800;color:#4a4a4a}',
         '.zModal .zmBody{padding:14px 0 22px;font-size:15px;line-height:1.5;color:#a8aebb}',
