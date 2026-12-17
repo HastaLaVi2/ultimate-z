@@ -98,9 +98,9 @@
                 </div>
                 <form class="zd-custom" id="zdCustom" autocomplete="off">
                     <label for="zdFrom" class="text6">{zThis z="From"}</label>
-                    <input type="date" id="zdFrom" name="from" class="zInput" value="{$zDash->from}" max="{date('Y-m-d')}" required>
+                    <input type="text" id="zdFrom" name="from" class="zInput" data-iso="{$zDash->from}" autocomplete="off" readonly required>
                     <label for="zdTo" class="text6">{zThis z="To"}</label>
-                    <input type="date" id="zdTo" name="to" class="zInput" value="{$zDash->to}" max="{date('Y-m-d')}" required>
+                    <input type="text" id="zdTo" name="to" class="zInput" data-iso="{$zDash->to}" autocomplete="off" readonly required>
                     <button type="submit" class="zButton primary">{zThis z="Apply"}</button>
                 </form>
             </div>
@@ -454,7 +454,19 @@
         });
         $("#zdCustom").off("submit").on("submit", function(e) {
             e.preventDefault();
-            zdOpen({ from: $("#zdFrom").val(), to: $("#zdTo").val() });
+            zdOpen({ from: zdIso($("#zdFrom")), to: zdIso($("#zdTo")) });
+        });
+        // the date pickers of the site (calentim), the dates travel as Y-m-d
+        var zdFormat = "{$z->date_js|upper}";
+        function zdIso($input) { var m = moment($input.val(), zdFormat, true); return m.isValid() ? m.format("YYYY-MM-DD") : $input.attr("data-iso"); }
+        $("#zdFrom, #zdTo").each(function() {
+            var $input = $(this), date = moment($input.attr("data-iso"), "YYYY-MM-DD");
+            $input.val(date.format(zdFormat));
+            $input.calentim({
+                format: zdFormat, singleDate: true, calendarCount: 1, startDate: date, maxDate: moment(),
+                autoCloseOnSelect: true, showHeader: false, showFooter: false, showTimePickers: false,
+                locale: "{$zContent->language->iso_code}", startOnMonday: true, showOn: "bottom", autoAlign: true
+            });
         });
     }
     </script>

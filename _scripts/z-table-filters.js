@@ -76,6 +76,19 @@
     }
     function node(tag, cls, content) { const el = document.createElement(tag); if (cls) el.className = cls; if (content != null) el.textContent = content; return el; }
     function option(select, val, label) { const el = node('option', '', label); el.value = val; select.appendChild(el); }
+    // dates are chosen with the site's date picker (calentim); the value stays Y-m-d, which day() reads
+    function attachDatepicker(input) {
+        const $ = global.jQuery;
+        if (!$ || !$.fn || !$.fn.calentim || !global.moment) { input.type = 'date'; return; }
+        input.autocomplete = 'off'; input.placeholder = (global.zDateFormat || 'DD.MM.YYYY');
+        Object.defineProperty(input, 'value', {
+            get() { const raw = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').get.call(input); const m = global.moment(raw, global.zDateFormat || 'DD.MM.YYYY', true); return m.isValid() ? m.format('YYYY-MM-DD') : raw; },
+            set(v) { const m = global.moment(v, 'YYYY-MM-DD', true); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, m.isValid() ? m.format(global.zDateFormat || 'DD.MM.YYYY') : v); },
+            configurable: true
+        });
+        const start = () => $(input).calentim({ format: global.zDateFormat || 'DD.MM.YYYY', singleDate: true, calendarCount: 1, startEmpty: true, autoCloseOnSelect: true, showHeader: false, showFooter: false, showTimePickers: false, startOnMonday: true, showOn: 'bottom', autoAlign: true, locale: document.documentElement.lang || 'en' });
+        setTimeout(start, 0);
+    }
     function create(wrapper, fields, key, apply, optionsFor) {
         const state = states.get(key) || { clauses: [] }; states.set(key, state);
         state.clauses = state.clauses.filter(c => fields.some(f => f.key === c.field));
@@ -119,7 +132,8 @@
                 const choices = field.type === 'boolean' ? [{value:'1',label:text('Yes')},{value:'0',label:text('No')}] : optionsFor(field);
                 for (const choice of choices) option(input, String(choice.value), choice.label);
             } else {
-                input = node('input', 'zInput'); input.type = field.type === 'date' ? 'date' : field.type === 'number' && !field.size ? 'number' : 'text'; input.step = 'any';
+                input = node('input', 'zInput'); input.type = field.type === 'number' && !field.size ? 'number' : 'text'; input.step = 'any';
+                if (field.type === 'date') attachDatepicker(input);
             }
             input.setAttribute('aria-label', text('Value')); input.value = previous; input.disabled = ['empty','notempty'].includes(op.value);
             input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add.click(); } });

@@ -37,3 +37,5 @@
 .z-columns-item input:not(:checked) ~ .z-columns-text { color: #8a94a6; }
 .z-columns-item input:checked ~ .z-columns-text { font-weight: 600; }
 .z-columns-reset { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; border: 0; border-top: 1px solid rgba(138, 148, 166, .25); background: transparent; text-align: left; font: inherit; font-size: 13px; font-weight: 600; color: #435ebe; cursor: pointer; }
+/* the date picker opens above the filter modal */
+.calentim-container { z-index:10001 !important; }

@@ -225,6 +225,7 @@
 <script src="{$zContent->srcFull.scripts}/z-table-columns.js?v={$zTableFilterVersion}"></script>
 <script>
 window.zTableUser = {$zUser->id|default:0|json_encode|raw};
+window.zDateFormat = {$z->date_js|upper|json_encode|raw};
 window.zTableColumnText = { 'Columns': {$zThis->value("Columns")|json_encode|raw}, 'Default columns': {$zThis->value("Default columns")|json_encode|raw} };
 </script>
 <script>
