@@ -195,11 +195,17 @@ class zUpdate {
             foreach ($this->obsolete($dir) as $relative) {
                 $target = $this->root . $relative;
                 if (is_file($target) && self::isCore($relative, $bundled)) {
-                    $this->copy($target, $backup . $relative);
-                    $replaced[] = $relative;
-                    if (!@unlink($target)) {
-                        throw new Exception("Cannot delete " . $relative . ".");
+                    // an old file that cannot be backed up or deleted (permissions) stays where it is:
+                    // it does not matter to the new version and must not stop the update
+                    try {
+                        $this->copy($target, $backup . $relative);
+                    } catch (\Throwable $skip) {
+                        continue;
                     }
+                    if (!@unlink($target)) {
+                        continue;
+                    }
+                    $replaced[] = $relative;
                     $emptied[dirname($relative)] = true;
                 }
             }
