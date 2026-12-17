@@ -9,8 +9,8 @@ class zSmarty {
             $smarty->registerPlugin('function', $name, 'smarty_function_' . $name, false);
         }
         // Only explicitly supported PHP callbacks are exposed to templates.
-        foreach (array('array_key_exists', 'array_slice', 'date', 'file_exists', 'filemtime',
-            'gettype', 'intval', 'is_object', 'ltrim', 'min', 'str_replace', 'ucfirst') as $name) {
+        foreach (array('array_key_exists', 'array_reverse', 'array_slice', 'date', 'file_exists', 'filemtime',
+            'gettype', 'intval', 'is_object', 'ltrim', 'min', 'str_replace', 'strlen', 'strpos', 'strtolower', 'strtoupper', 'ucfirst') as $name) {
             $smarty->registerPlugin('modifier', $name, $name);
         }
         // Smarty 5 passes plugin arguments by value; array_shift requires a reference.
