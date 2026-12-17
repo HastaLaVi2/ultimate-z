@@ -1045,6 +1045,7 @@
             $(this).calentim({
                 format: "{$z->date_js|upper}", {* calentim reads moment tokens: dd.mm.yyyy is DD.MM.YYYY *}
                 singleDate: single,
+                calendarCount: single ? 1 : 2, {* a date: one calendar; a date range: two *}
                 startEmpty: true,
                 showHeader: false,
                 showFooter: false,

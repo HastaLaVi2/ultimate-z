@@ -97,10 +97,8 @@
                     </div>
                 </div>
                 <form class="zd-custom" id="zdCustom" autocomplete="off">
-                    <label for="zdFrom" class="text6">{zThis z="From"}</label>
-                    <input type="text" id="zdFrom" name="from" class="zInput" data-iso="{$zDash->from}" autocomplete="off" readonly required>
-                    <label for="zdTo" class="text6">{zThis z="To"}</label>
-                    <input type="text" id="zdTo" name="to" class="zInput" data-iso="{$zDash->to}" autocomplete="off" readonly required>
+                    <label for="zdRange" class="text6">{zThis z="Date range"}</label>
+                    <input type="text" id="zdRange" name="range" class="zInput" data-from="{$zDash->from}" data-to="{$zDash->to}" autocomplete="off" readonly required style="min-width:230px">
                     <button type="submit" class="zButton primary">{zThis z="Apply"}</button>
                 </form>
             </div>
@@ -454,19 +452,18 @@
         });
         $("#zdCustom").off("submit").on("submit", function(e) {
             e.preventDefault();
-            zdOpen({ from: zdIso($("#zdFrom")), to: zdIso($("#zdTo")) });
+            zdOpen({ from: $("#zdRange").attr("data-from"), to: $("#zdRange").attr("data-to") });
         });
-        // the date pickers of the site (calentim), the dates travel as Y-m-d
-        var zdFormat = "{$z->date_js|upper}";
-        function zdIso($input) { var m = moment($input.val(), zdFormat, true); return m.isValid() ? m.format("YYYY-MM-DD") : $input.attr("data-iso"); }
-        $("#zdFrom, #zdTo").each(function() {
-            var $input = $(this), date = moment($input.attr("data-iso"), "YYYY-MM-DD");
-            $input.val(date.format(zdFormat));
-            $input.calentim({
-                format: zdFormat, singleDate: true, calendarCount: 1, startDate: date, maxDate: moment(),
-                autoCloseOnSelect: true, showHeader: false, showFooter: false, showTimePickers: false,
-                locale: "{$zContent->language->iso_code}", startOnMonday: true, showOn: "bottom", autoAlign: true
-            });
+        // one input, two months: the date range picker of the site (calentim); the dates travel as Y-m-d
+        var zdFormat = "{$z->date_js|upper}", $range = $("#zdRange");
+        var zdFrom = moment($range.attr("data-from"), "YYYY-MM-DD"), zdTo = moment($range.attr("data-to"), "YYYY-MM-DD");
+        $range.calentim({
+            format: zdFormat, singleDate: false, calendarCount: 2, startDate: zdFrom, endDate: zdTo, maxDate: moment(),
+            autoCloseOnSelect: true, showHeader: false, showFooter: false, showClean: false, showTimePickers: false,
+            locale: "{$zContent->language->iso_code}", startOnMonday: true, showOn: "bottom", autoAlign: true,
+            onafterselect: function(instance, start, end) {
+                $range.attr("data-from", moment(start).format("YYYY-MM-DD")).attr("data-to", moment(end).format("YYYY-MM-DD"));
+            }
         });
     }
     </script>
