@@ -44,7 +44,7 @@
             {if !$dbPrimaryKey}
                 <div class="zdb-meta bottom-10">{zThis z="This table has no primary key: a row is matched by all of its values, and only the first match is changed."}</div>
             {/if}
-            <div class="zdb-scroll" id="zdbGrid"></div>
+            <div id="zdbGrid"></div>
         </div>
         <script type="application/json" id="zdbColumns">{$dbColumnsJson nofilter}</script>
     {/if}

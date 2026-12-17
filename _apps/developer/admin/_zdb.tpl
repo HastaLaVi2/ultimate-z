@@ -18,6 +18,8 @@
 .zdb-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .zdb-sql { min-height: 180px; line-height: 1.5; }
 .zdb-scroll { overflow-x: auto; }
+/* the database table: only the cells scroll sideways; search, page size, info and pagination stay in place */
+#zdbGrid .datatable-wrapper .datatable-container { margin-left: 0; width: 100%; overflow-x: auto; }
 .zdb-plain .dataTable-top, .zdb-plain .dataTable-bottom { display: none; }
 .zdb-cells td { max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; }
 .zdb-cells th { white-space: nowrap; }
