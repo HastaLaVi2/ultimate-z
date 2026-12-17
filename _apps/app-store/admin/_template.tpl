@@ -31,6 +31,8 @@
                 <span>{zThis z='Core library'}</span>
             {elseif $app.required}
                 <span>{zThis z="Required application"}</span>
+            {elseif !empty($app.off_by_setting)}
+                <span class="zFont-sm text6">{zThis z="Off while e-commerce is off in Preferences"}</span>
             {else}
                 <form method="post" action="{$zContent->srcFull['_main']}_admin/apps/">
                     <input type="hidden" name="token" value="{$appToken|escape}">

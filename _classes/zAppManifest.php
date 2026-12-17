@@ -34,7 +34,7 @@
       scope, assets            css/js under assets/, for "admin", "front" or "both"
       autoload                 false: the assets load only where a template asks for them with
                                {zLibrary id="<id>"} (the bundled JS/CSS libraries)
-      requires_ecommerce       only while e-commerce is on
+      requires_ecommerce       only while e-commerce is on: while it is off the application is not loaded at all
       legacy                   the _build.php of a converted zBuild
 */
 

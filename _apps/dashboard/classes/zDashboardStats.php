@@ -163,29 +163,78 @@ class zDashboardStats {
         return $this->z->eCommerce == "enabled";
     }
 
-    # current and previous value of every comparable figure
-    private function figures($previous) {
-        $views = $this->one("SELECT SUM(value) FROM zViewsTotal WHERE " . $this->between("date", $previous));
-        $visitors = $this->one("SELECT COUNT(DISTINCT ip_user) FROM zViewsPageByUser WHERE " . $this->between("date", $previous));
-        $orders = $this->one("SELECT COUNT(*) FROM zOrders WHERE " . $this->between("order_date", $previous));
-        $revenue = $this->one("SELECT SUM(price1) FROM zOrders WHERE " . $this->between("order_date", $previous));
+    public function members() {
+        return $this->z->members == "enabled";
+    }
 
-        return array(
-            "views" => $views,
-            "visitors" => $visitors,
-            "perDay" => $views / $this->days,
-            "perVisitor" => $visitors ? $views / $visitors : 0,
-            "users" => $this->one("SELECT COUNT(*) FROM zUsers WHERE " . $this->between("register_date", $previous)),
-            "pages" => $this->one("SELECT COUNT(*) FROM zPages WHERE id_page > 1000 AND is_product = 0 AND " . $this->between("creation_date", $previous)),
-            "products" => $this->one("SELECT COUNT(*) FROM zPages WHERE id_page > 1000 AND is_product = 1 AND " . $this->between("creation_date", $previous)),
-            "orders" => $orders,
-            "revenue" => $revenue,
-            "average" => $orders ? $revenue / $orders : 0,
-            "paid" => $this->one("SELECT SUM(price1) FROM zOrders WHERE " . $this->between("payment_date", $previous)),
-            "customers" => $this->one("SELECT COUNT(DISTINCT id_user) FROM zOrders WHERE " . $this->between("order_date", $previous)),
-            "conversion" => $visitors ? $orders / $visitors * 100 : 0,
-            "notifications" => $this->one("SELECT COUNT(*) FROM zNotifications WHERE " . $this->between("created_at", $previous)),
-        );
+    # one query for the current and the previous period of several figures of a table:
+    # $figures = name => [aggregate with %s, expression]; returns name => [current, previous]
+    private function pairs($table, $dateColumn, array $figures, $where = "") {
+        $current = $this->between($dateColumn, false);
+        $previous = $this->between($dateColumn, true);
+        $select = array();
+        foreach ($figures as $name => $figure) {
+            $select[] = sprintf($figure[0], "CASE WHEN $current THEN " . $figure[1] . " END") . " AS `{$name}_now`";
+            $select[] = sprintf($figure[0], "CASE WHEN $previous THEN " . $figure[1] . " END") . " AS `{$name}_before`";
+        }
+        $rows = $this->db->select("SELECT " . implode(", ", $select) . " FROM $table WHERE " . ($where ? "$where AND " : "")
+            . "$dateColumn >= '{$this->prevFrom} 00:00:00' AND $dateColumn <= '{$this->to} 23:59:59'");
+        $result = array();
+        foreach ($figures as $name => $figure) {
+            $result[$name] = array(
+                isset($rows[0][$name . "_now"]) ? $rows[0][$name . "_now"] + 0 : 0,
+                isset($rows[0][$name . "_before"]) ? $rows[0][$name . "_before"] + 0 : 0,
+            );
+        }
+        return $result;
+    }
+
+    # the figures of the current [0] and the previous [1] period; what a disabled module would
+    # show (orders, members) is not even asked from the database
+    private function figureSets() {
+        if (isset($this->cache["figures"])) {
+            return $this->cache["figures"];
+        }
+        $now = array();
+        $before = array();
+        $take = function(array $pairs) use (&$now, &$before) {
+            foreach ($pairs as $name => $pair) {
+                $now[$name] = $pair[0];
+                $before[$name] = $pair[1];
+            }
+        };
+
+        $take($this->pairs("zViewsTotal", "date", array("views" => array("SUM(%s)", "value"))));
+        $take($this->pairs("zViewsPageByUser", "date", array("visitors" => array("COUNT(DISTINCT %s)", "ip_user"))));
+        foreach (array(&$now, &$before) as &$set) {
+            $set["perDay"] = $set["views"] / $this->days;
+            $set["perVisitor"] = $set["visitors"] ? $set["views"] / $set["visitors"] : 0;
+        }
+        unset($set);
+        $pageFigures = array("pages" => array("COUNT(%s)", "CASE WHEN is_product = 0 THEN 1 END"));
+        if ($this->eCommerce()) {
+            $pageFigures["products"] = array("COUNT(%s)", "CASE WHEN is_product = 1 THEN 1 END");
+        }
+        $take($this->pairs("zPages", "creation_date", $pageFigures, "id_page > 1000"));
+        $take($this->pairs("zNotifications", "created_at", array("notifications" => array("COUNT(%s)", "1"))));
+        if ($this->members()) {
+            $take($this->pairs("zUsers", "register_date", array("users" => array("COUNT(%s)", "1"))));
+        }
+        if ($this->eCommerce()) {
+            $take($this->pairs("zOrders", "order_date", array(
+                "orders" => array("COUNT(%s)", "1"),
+                "revenue" => array("SUM(%s)", "price1"),
+                "customers" => array("COUNT(DISTINCT %s)", "id_user"),
+            )));
+            $take($this->pairs("zOrders", "payment_date", array("paid" => array("SUM(%s)", "price1"))));
+            foreach (array(&$now, &$before) as &$set) {
+                $set["average"] = $set["orders"] ? $set["revenue"] / $set["orders"] : 0;
+            }
+            unset($set);
+            $now["conversion"] = $now["visitors"] ? $now["orders"] / $now["visitors"] * 100 : 0;
+            $before["conversion"] = $before["visitors"] ? $before["orders"] / $before["visitors"] * 100 : 0;
+        }
+        return $this->cache["figures"] = array($now, $before);
     }
 
     private static function change($now, $before) {
@@ -200,8 +249,7 @@ class zDashboardStats {
      * [label, icon, color, value, change in % (null: nothing to compare with, false: not compared), hint].
      */
     public function boxes() {
-        $now = $this->figures(false);
-        $before = $this->figures(true);
+        list($now, $before) = $this->figureSets();
         $box = function($label, $icon, $color, $key, $value, $hint = "") use ($now, $before) {
             return array(
                 "label" => $this->t($label),
@@ -223,15 +271,18 @@ class zDashboardStats {
             $box("Most Viewed Page", "fas fa-crown", "#f0a500", null, !empty($top) ? $top[0]["name"] : "—",
                 !empty($top) ? $this->number($top[0]["views"]) . " " . $this->t("views") : ""),
         ));
-        $groups[] = array("title" => $this->t("Users and Content"), "boxes" => array(
-            $box("New Users", "fas fa-user-plus", "#ff7976", "users", $this->number($now["users"])),
-            $box("Total Users", "fas fa-users", "#57caeb", null, $this->number($this->one("SELECT COUNT(*) FROM zUsers"))),
+        $content = array();
+        if ($this->members()) {
+            $content[] = $box("New Users", "fas fa-user-plus", "#ff7976", "users", $this->number($now["users"]));
+            $content[] = $box("Total Users", "fas fa-users", "#57caeb", null, $this->number($this->one("SELECT COUNT(*) FROM zUsers")));
+        }
+        $groups[] = array("title" => $this->t("Users and Content"), "boxes" => array_merge($content, array(
             $box("New Pages", "fas fa-file-circle-plus", "#9694ff", "pages", $this->number($now["pages"])),
             $box("Published Pages", "fas fa-bookmark", "#008b75", null,
                 $this->number($this->one("SELECT COUNT(*) FROM zPages WHERE id_page > 1000 AND status = 1")),
                 $this->number($this->one("SELECT COUNT(*) FROM zPages WHERE id_page > 1000")) . " " . $this->t("in total")),
             $box("Notifications", "fas fa-bell", "#f0a500", "notifications", $this->number($now["notifications"])),
-        ));
+        )));
         if ($this->eCommerce()) {
             $groups[] = array("title" => $this->t("Sales"), "boxes" => array(
                 $box("Orders", "fas fa-bag-shopping", "#5350e9", "orders", $this->number($now["orders"])),
@@ -293,11 +344,13 @@ class zDashboardStats {
             "viewsPrevious" => $views(true),
             "visitors" => $this->series("SELECT " . $this->bucketSql("date") . " AS k, COUNT(DISTINCT ip_user) AS v FROM zViewsPageByUser WHERE "
                 . $this->between("date") . " GROUP BY k"),
-            "users" => $this->series("SELECT " . $this->bucketSql("register_date") . " AS k, COUNT(*) AS v FROM zUsers WHERE "
-                . $this->between("register_date") . " GROUP BY k"),
             "weekdays" => $this->weekdays(),
             "topPages" => $this->topPages(8),
         );
+        if ($this->members()) {
+            $charts["users"] = $this->series("SELECT " . $this->bucketSql("register_date") . " AS k, COUNT(*) AS v FROM zUsers WHERE "
+                . $this->between("register_date") . " GROUP BY k");
+        }
         if ($this->eCommerce()) {
             $charts["currency"] = $this->currency();
             $charts["orders"] = $this->series("SELECT " . $this->bucketSql("order_date") . " AS k, COUNT(*) AS v FROM zOrders WHERE "
@@ -342,12 +395,11 @@ class zDashboardStats {
     }
 
     public function topPages($limit = 8) {
-        $key = "top" . $limit;
-        if (!isset($this->cache[$key])) {
-            $limit = (int) $limit;
+        $limit = (int) $limit;
+        if (!isset($this->cache["top"])) {
             $rows = $this->db->select("SELECT v.id_page, SUM(v.value) AS views, p.url, " . $this->pageName("v") . " AS name
                 FROM zViewsPage v LEFT JOIN zPages p ON p.id_page = v.id_page
-                WHERE " . $this->between("v.date") . " GROUP BY v.id_page, p.url ORDER BY views DESC LIMIT $limit");
+                WHERE " . $this->between("v.date") . " GROUP BY v.id_page, p.url ORDER BY views DESC LIMIT 8");
             $total = $this->one("SELECT SUM(value) FROM zViewsPage WHERE " . $this->between("date"));
             $result = array();
             foreach ($rows ?: array() as $row) {
@@ -359,9 +411,9 @@ class zDashboardStats {
                     "share" => $total ? round($row["views"] / $total * 100, 1) : 0,
                 );
             }
-            $this->cache[$key] = $result;
+            $this->cache["top"] = $result;
         }
-        return $this->cache[$key];
+        return array_slice($this->cache["top"], 0, $limit);
     }
 
     public function topProducts($limit = 5) {

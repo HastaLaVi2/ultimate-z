@@ -162,6 +162,8 @@ $zSmarty->cache_lifetime = 120;
 # DEVELOP THIS "Z"
 $z = new z(1);
 $zApps = new zApps();
+// applications of a module that is switched off in Preferences (e-commerce) do not load
+$zApps->applySite($z);
 
 $subfolder = SUBFOLDER;
 $zAdmin = false;

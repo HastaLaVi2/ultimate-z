@@ -126,7 +126,8 @@ $tables = array(
         `currency` varchar(255) NOT NULL,
         `dates` text NOT NULL,
         `reference_key` varchar(255) NOT NULL,
-        PRIMARY KEY (`id_order`)",
+        PRIMARY KEY (`id_order`),
+        KEY `order_date` (`order_date`)",
     "zOrdersFeatures" => "
         `id_order_feature` int(11) NOT NULL AUTO_INCREMENT,
         `id_order` int(11) NOT NULL,
@@ -253,20 +254,23 @@ $tables = array(
         `value` text NOT NULL,
         `date` datetime NOT NULL,
         PRIMARY KEY (`id_views_page`),
-        KEY `id_page_date` (`id_page`, `date`)",
+        KEY `id_page_date` (`id_page`, `date`),
+        KEY `date_page` (`date`, `id_page`)",
     "zViewsPageByUser" => "
         `id_views_page_by_user` int(11) NOT NULL AUTO_INCREMENT,
         `id_page` int(11) NOT NULL,
-        `ip_user` text NOT NULL,
+        `ip_user` varchar(191) NOT NULL,
         `value` text NOT NULL,
         `date` datetime NOT NULL,
         PRIMARY KEY (`id_views_page_by_user`),
-        KEY `id_page_ip_user` (`id_page`, `ip_user`(32))",
+        KEY `id_page_ip_user` (`id_page`, `ip_user`(32)),
+        KEY `date_ip` (`date`, `ip_user`)",
     "zViewsTotal" => "
         `id_views_total` int(11) NOT NULL AUTO_INCREMENT,
         `value` text NOT NULL,
         `date` datetime NOT NULL,
-        PRIMARY KEY (`id_views_total`)"
+        PRIMARY KEY (`id_views_total`),
+        KEY `date_key` (`date`)"
 );
 
 /*

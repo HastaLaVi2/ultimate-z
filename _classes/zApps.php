@@ -170,6 +170,20 @@ class zApps {
         return isset($this->apps[$id]) ? $this->apps[$id] : null;
     }
 
+    /*
+        applications that belong to a site setting are off while the setting is off (e-commerce):
+        they are not in the menu, their pages, assets and libraries are not loaded and nothing of
+        them runs. The choice in the zApps table is kept, so turning the setting on brings them back.
+    */
+    public function applySite($site) {
+        foreach ($this->apps as $id => $app) {
+            if (!empty($app['requires_ecommerce']) && $site->eCommerce !== 'enabled') {
+                $this->apps[$id]['enabled'] = false;
+                $this->apps[$id]['off_by_setting'] = 'e-commerce';
+            }
+        }
+    }
+
     # may this user use this application on this site?
     public function available($app, $user, $site) {
         return $user

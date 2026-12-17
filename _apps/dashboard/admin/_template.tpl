@@ -170,7 +170,7 @@
         {/if}
 
         <div class="zd-row">
-            <div class="whiteBack rad-big zd-card zd-span-6">
+            <div class="whiteBack rad-big zd-card zd-span-{if $zDash->members()}6{else}12{/if}">
                 <h4 class="zFont-lg text4 boldText">{zThis z="Top Pages"}</h4>
                 {$topPages = $zDash->topPages(8)}
                 {if $topPages}
@@ -193,6 +193,7 @@
                     <div class="zd-empty">{zThis z="No data for this period."}</div>
                 {/if}
             </div>
+            {if $zDash->members()}
             <div class="whiteBack rad-big zd-card zd-span-6">
                 <h4 class="zFont-lg text4 boldText">{zThis z="New Users"}</h4>
                 <div id="zdUsers"></div>
@@ -212,6 +213,7 @@
                     </ul>
                 {/if}
             </div>
+            {/if}
         </div>
 
         {if $zDash->eCommerce()}
@@ -395,16 +397,18 @@
             yaxis: { labels: { formatter: function(v) { return Math.round(v); } } }
         });
 
-        zdChart("zdUsers", {
-            chart: { type: "bar", height: 200 },
-            series: [{ name: "{zThis z="New Users"}", data: data.users }],
-            colors: ["#ff7976"],
-            plotOptions: { bar: { borderRadius: 3, columnWidth: "60%" } },
-            dataLabels: { enabled: false },
-            xaxis: zdAxis(labels, 8),
-            tooltip: { x: { formatter: function(v, o) { return labels[o.dataPointIndex]; } } },
-            yaxis: { min: 0, forceNiceScale: true, labels: { formatter: function(v) { return Math.round(v); } } }
-        });
+        if (data.users) {
+            zdChart("zdUsers", {
+                chart: { type: "bar", height: 200 },
+                series: [{ name: "{zThis z="New Users"}", data: data.users }],
+                colors: ["#ff7976"],
+                plotOptions: { bar: { borderRadius: 3, columnWidth: "60%" } },
+                dataLabels: { enabled: false },
+                xaxis: zdAxis(labels, 8),
+                tooltip: { x: { formatter: function(v, o) { return labels[o.dataPointIndex]; } } },
+                yaxis: { min: 0, forceNiceScale: true, labels: { formatter: function(v) { return Math.round(v); } } }
+            });
+        }
 
         if (data.orders) {
             zdChart("zdOrders", {

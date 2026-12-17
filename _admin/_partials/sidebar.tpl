@@ -26,18 +26,21 @@
                     {/if}
                 {/foreach}
                 {foreach from=$zArea.Menu item=child}{$child|raw}{/foreach}
+                {* the last app of the list, not a fixed button: it shows when the list is scrolled down *}
+                {foreach $zAppMenu as $app}
+                    {if $app.id == 'app-store'}
+                    <li class="top-0_5rem padTB-5">
+                        <a data-z-app="app-store" href="{$zContent->srcFull['_main']}_admin/apps/"
+                           aria-label="{zThis z='App Store'}" title="{zThis z='App Store'}"
+                           class="z-app-link pad-13 rad-mid blockThis {$zTools->zToolsSideColor([36], $zPage->id)}"
+                           {if $zPage->id == 36}aria-current="page"{/if}>
+                            <i class="fas fa-store {$zTools->zToolsSideIconColor([36], $zPage->id)}" aria-hidden="true"></i><span class="z-app-label padL-15">{zThis z="App Store"}</span>
+                        </a>
+                    </li>
+                    {/if}
+                {/foreach}
             </ul>
         </nav>
-        {foreach $zAppMenu as $app}
-            {if $app.id == 'app-store'}
-            <a data-z-app="app-store" href="{$zContent->srcFull['_main']}_admin/apps/"
-               aria-label="{zThis z='App Store'}" title="{zThis z='App Store'}"
-               class="z-app-link pad-13 rad-mid blockThis {$zTools->zToolsSideColor([36], $zPage->id)}"
-               {if $zPage->id == 36}aria-current="page"{/if}>
-                <i class="fas fa-store {$zTools->zToolsSideIconColor([36], $zPage->id)}" aria-hidden="true"></i><span class="z-app-label padL-15">{zThis z="App Store"}</span>
-            </a>
-            {/if}
-        {/foreach}
     </div>
     <nav class="z-secondary-sidebar whiteBack rad-big zFont-md{if !$hasSubnav} is-empty{/if}" {if $hasSubnav}aria-label="{$zThis->value($activeApp.name)|escape}"{else}aria-hidden="true"{/if}>
     {if $hasSubnav}

@@ -84,6 +84,15 @@ $auto = $libs->assets(true);
 check(!preg_grep('~/(jquery|summernote|filepond)/~', $auto['js']), 'Libraries are not loaded on every page');
 check(strpos($libs->libraryUrl('filepond', 'assets/locale/xx-yy.js', '/'), '/_apps/filepond/assets/locale/xx-yy.js') === 0, 'Address of a file without a version when it is missing');
 
+// applications of a module that is off in Preferences (e-commerce) are not loaded at all
+$off = new zApps(new RulesTestDB());
+$off->applySite((object) array('eCommerce' => 'disabled'));
+check(empty($off->get('ecommerce')['enabled']) && empty($off->get('products')['enabled']), 'E-commerce applications are off while e-commerce is off');
+check(!empty($off->get('dashboard')['enabled']), 'Other applications stay on');
+$on = new zApps(new RulesTestDB());
+$on->applySite((object) array('eCommerce' => 'enabled'));
+check(!empty($on->get('ecommerce')['enabled']), 'E-commerce applications are on while e-commerce is on');
+
 // every application shipped in this repository must be tracked by git: .gitignore ignores _apps/*/
 // except the listed ones, and an ignored manifest is missing from the release package
 if (is_dir(dirname(__DIR__) . '/.git') && function_exists('exec')) {
