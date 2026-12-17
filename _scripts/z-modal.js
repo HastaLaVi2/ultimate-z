@@ -11,6 +11,21 @@
     'use strict';
     var open = [];
 
+    // the layout does not depend on utility classes (pages like the code editor do not load them)
+    var style = document.createElement('style');
+    style.textContent = [
+        '.zModal .zmPad{padding:26px 28px 22px}',
+        '.zModal .zmHead{margin:0 0 4px}',
+        '.zModal .zmHead h5{margin:0;font-size:19px;font-weight:800;color:#4a4a4a}',
+        '.zModal .zmBody{padding:14px 0 22px;font-size:15px;line-height:1.5;color:#a8aebb}',
+        '.zModal .zmBody .zInput,.zModal .zmBody .zSelect,.zModal .zmBody .zTextarea{width:100%;box-sizing:border-box}',
+        '.zModal .zmBody input[type=text]{margin-top:12px}',
+        '.zModal .zmBar{display:flex;justify-content:flex-end;align-items:center;gap:14px;flex-wrap:wrap}',
+        '.zModal .zmBar .zButton{margin:0}',
+        '.zModal .zmBar .zmClose{background:transparent;border:0;box-shadow:none;color:#2c3a47;font-weight:800;cursor:pointer}'
+    ].join('');
+    document.head.appendChild(style);
+
     function t(text) { return (global.zModalText && global.zModalText[text]) || text; }
     function node(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
 
@@ -32,7 +47,7 @@
         var cancel = node('div', 'zCancel');
         var box = node('div', 'zModalContent rad-big');
         box.style.width = 'min(' + (options.wide ? 760 : 480) + 'px, 92vw)';
-        var pad = node('div', 'pad-20');
+        var pad = node('div', 'zmPad');
         var done = false, resolve;
 
         function close(value) {
@@ -45,11 +60,11 @@
         }
 
         if (options.title) {
-            var head = node('div', 'modal-header bg-primary');
-            head.appendChild(node('h5', 'top-0 bottom-0 zFont-lg', options.title));
+            var head = node('div', 'zmHead modal-header');
+            head.appendChild(node('h5', 'zFont-lg', options.title));
             pad.appendChild(head);
         }
-        var body = node('div', 'zInside gray2 zFont-sm padTB-20');
+        var body = node('div', 'zmBody zInside');
         if (options.content) { body.appendChild(options.content); }
         else if (options.html != null) { body.innerHTML = options.html; }
         else if (options.text != null) { body.textContent = options.text; body.style.whiteSpace = 'pre-line'; }
@@ -57,9 +72,9 @@
 
         var buttons = options.buttons;
         if (buttons !== false) {
-            var bar = node('div', 'rightText');
+            var bar = node('div', 'zmBar');
             (buttons || [{ label: t('Close'), value: null }]).forEach(function (b) {
-                var el2 = node(b.primary ? 'button' : 'span', b.primary ? 'zButton primary' : 'zButton pointThis boldText backTrans boldMin-0 zFont-md', b.label);
+                var el2 = node(b.primary ? 'button' : 'span', b.primary ? 'zButton primary' : 'zButton zmClose', b.label);
                 if (b.primary) { el2.type = 'button'; }
                 if (b.danger) { el2.style.background = '#c0392b'; }
                 el2.addEventListener('click', function () {
@@ -91,8 +106,8 @@
     }
     function prompt(text, value, options) {
         options = options || {};
-        var wrap = node('div'), label = node('div', '', text); label.style.marginBottom = '10px'; label.style.whiteSpace = 'pre-line';
-        var input = node('input', 'zInput'); input.type = 'text'; input.value = value || ''; input.setAttribute('autofocus', ''); input.style.width = '100%'; input.style.boxSizing = 'border-box';
+        var wrap = node('div'), label = node('div', '', text); label.style.whiteSpace = 'pre-line';
+        var input = node('input', 'zInput'); input.type = 'text'; input.value = value || ''; input.setAttribute('autofocus', ''); 
         wrap.append(label, input);
         var api = build({
             title: options.title || text, content: wrap, dismissValue: null,
