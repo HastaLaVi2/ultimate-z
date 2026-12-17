@@ -199,7 +199,7 @@
     }
     function calentim(el, range) {
         $(el).calentim({
-            format: "{$z->date_js}",
+            format: "{$z->date_js|upper}", {* calentim reads moment tokens: dd.mm.yyyy is DD.MM.YYYY *}
             singleDate: range ? false : true,
             calendarCount: 1,
             autoCloseOnSelect: true,
