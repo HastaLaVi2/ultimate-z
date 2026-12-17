@@ -14,6 +14,8 @@
     // the layout does not depend on utility classes (pages like the code editor do not load them)
     var style = document.createElement('style');
     style.textContent = [
+        '.zModal.zOpen{opacity:1;visibility:visible}',
+        '.zModal.zOpen .zModalContent{opacity:1;transform:translate(-50%,-50%) scale(1)}',
         '.zModal .zmPad{padding:26px 28px 22px}',
         '.zModal .zmHead{margin:0 0 4px}',
         '.zModal .zmHead h5{margin:0;font-size:19px;font-weight:800;color:#4a4a4a}',
