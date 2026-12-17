@@ -652,7 +652,7 @@ if (isset($_SERVER["REQUEST_URI"])) {
     // the version, from $version in _starters/back/preferences/_starter.php
     $zSmarty->assign("zVersion", zUpdate::currentVersion());
     // "?v=" of shared scripts: the file time is enough to make browsers load a changed file
-    $zSmarty->assign("zTableFilterVersion", max(filemtime(__DIR__ . "/_scripts/z-table-filters.js"), filemtime(__DIR__ . "/_scripts/z-table-filters.css"), filemtime(__DIR__ . "/_scripts/z-table-columns.js"), filemtime(__DIR__ . "/_scripts/z-modal.js")));
+    $zSmarty->assign("zTableFilterVersion", max(filemtime(__DIR__ . "/_scripts/z-table-filters.js"), filemtime(__DIR__ . "/_scripts/z-table-filters.css"), filemtime(__DIR__ . "/_scripts/z-table-columns.js"), filemtime(__DIR__ . "/_scripts/z-modal.js"), filemtime(__DIR__ . "/_scripts/ultimate-z/z.min.css")));
     $zSmarty->assign("zNavVersion", filemtime(__DIR__ . "/_scripts/admin-navigation.css"));
     $zSmarty->assign("zSpaVersion", filemtime(__DIR__ . "/_scripts/spa_v1.js"));
     $zSmarty->assign("zCanonical", $zCanonical);
