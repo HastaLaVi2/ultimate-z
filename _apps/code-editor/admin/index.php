@@ -673,8 +673,8 @@ $cm = "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16";
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <?php /* the admin panel's own stylesheet: a static file, so it loads even when PHP of the site is broken */ ?>
-<link rel="stylesheet" href="../../_scripts/ultimate-z/z.min.css">
-<script src="../../_scripts/z-modal.js"></script>
+<link rel="stylesheet" href="../../_scripts/ultimate-z/z.min.css?v=<?php echo (int) @filemtime(dirname(__DIR__, 3) . "/_scripts/ultimate-z/z.min.css"); ?>">
+<script src="../../_scripts/z-modal.js?v=<?php echo (int) @filemtime(dirname(__DIR__, 3) . "/_scripts/z-modal.js"); ?>"></script>
 <style>
 /* colors, radii and form styles come from the admin panel (z.css variables, zButton / zInput / zSelect) */
 * { box-sizing: border-box; }
