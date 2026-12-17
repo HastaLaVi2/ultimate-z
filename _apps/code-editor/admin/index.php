@@ -679,7 +679,7 @@ $cm = "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16";
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; font-family: var(--textFamily, "Nunito", system-ui, sans-serif); font-size: 15px; line-height: 1.45; color: var(--gray4, #555); background: var(--color7, #f2f7ff); }
 h1, h2 { font-family: var(--headFamily, inherit); color: var(--color4, #25396f); font-weight: 800; }
-select.zSelect.ze-select { width: auto; padding: 9px 12px; border-width: 1px; border-radius: var(--radiusSmall, 4px); font: inherit; }
+select.zSelect.ze-select { width: auto; padding: 9px 40px 9px 12px; border-width: 1px; border-radius: var(--radiusSmall, 4px); font: inherit; }
 .login { max-width: 460px; margin: 12vh auto; background: #fff; border-radius: var(--radiusBig, 20px); padding: 32px; }
 .login h1 { font-size: 22px; margin: 0 0 8px; }
 .login p { color: var(--color6, #7c8db5); margin: 0 0 16px; }

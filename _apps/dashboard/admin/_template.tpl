@@ -24,19 +24,19 @@
         /* the name sits in the middle of the free space, the log out bar at the bottom */
         .zd-user > div > div:first-child { margin: auto 0; padding-bottom: 40px; }
         .zd-top .zd-filter { flex: 1 1 520px; min-width: 0; align-content: center; }
-        .zd-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
-        .zd-filter-title { display: flex; align-items: center; gap: 14px; min-width: 240px; }
-        .zd-filter-title i { font-size: 20px; }
-        .zd-filter-title h4 { margin: 0; }
-        .zd-filter-title .zd-period { margin-top: 4px; }
-        .zd-presets { display: flex; flex-wrap: wrap; gap: 8px; }
-        .zd-preset { border: 1px solid rgba(67, 94, 190, .25); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; line-height: 1.2; }
+        .zd-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 18px !important; }
+        .zd-filter-title { display: flex; align-items: center; gap: 12px; min-width: 200px; }
+        .zd-filter-title .zd-icon { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px; font-size: 15px; }
+        .zd-filter-title h4 { margin: 0; font-size: 15px; line-height: 1.2; }
+        .zd-filter-title .zd-period { margin-top: 2px; font-size: 12.5px; line-height: 1.3; }
+        .zd-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+        .zd-preset { border: 1px solid rgba(67, 94, 190, .25); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; cursor: pointer; line-height: 1.3; }
         .zd-preset.is-active { border-color: transparent; }
-        .zd-custom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-        #zdCustom input.zInput { width: 160px; margin: 0; }
-        .zd-custom .zButton { width: auto; margin: 0; padding-left: 18px; padding-right: 18px; }
-        .zd-custom label { font-size: 13px; font-weight: 600; }
-        .zd-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; width: 100%; }
+        .zd-custom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        #zdCustom input.zInput { width: 130px; margin: 0; height: 34px; min-height: 34px; padding: 0 10px; font-size: 13px; }
+        .zd-custom .zButton { width: auto; margin: 0; min-height: 34px; height: 34px; padding: 0 16px; font-size: 13px; }
+        .zd-custom label { font-size: 12px; font-weight: 600; margin: 0; }
+        .zd-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; width: 100%; }
         .zd-group-title { margin: 6px 0 -6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
         .zd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
         .zd-box { display: flex; align-items: flex-start; gap: 14px; padding: 18px; min-width: 0; }
@@ -71,7 +71,7 @@
         .zd-empty { color: #8a94a6; font-size: 14px; padding: 24px 0; text-align: center; }
         .zd-badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(67, 94, 190, .12); color: #435ebe; white-space: nowrap; }
         @media (max-width: 1200px) { .zd-span-4 { grid-column: span 6; } .zd-span-8 { grid-column: span 12; } }
-        @media (max-width: 800px) { .zd-span-4, .zd-span-6, .zd-span-8 { grid-column: span 12; } #zdCustom input.zInput { width: 140px; } }
+        @media (max-width: 800px) { .zd-span-4, .zd-span-6, .zd-span-8 { grid-column: span 12; } #zdCustom input.zInput { width: 120px; } }
     </style>
 
     <div class="widthAll zd">
@@ -84,16 +84,15 @@
         <div class="zd-user">{include file="dashboard/admin/_partials/user_card.tpl"}</div>
 
         {* the date range: every box, chart and list below follows it *}
-        <div class="whiteBack rad-big pad-20 zd-filter">
+        <div class="whiteBack rad-big zd-filter">
             <div class="zd-filter-row">
                 <div class="zd-filter-title">
                     <span class="zd-icon back5"><i class="fas fa-calendar-days"></i></span>
                     <div>
                         <h4 class="zFont-lg text4 boldText">{zThis z="Date Range"}</h4>
-                        <div class="zd-period zFont-sm text6">
+                        <div class="zd-period text6" title="{zThis z="Previous period"}: {$zDash->prevFrom|date_format:"%d.%m.%Y"} – {$zDash->prevTo|date_format:"%d.%m.%Y"}">
                             <b>{$zDash->from|date_format:"%d.%m.%Y"} – {$zDash->to|date_format:"%d.%m.%Y"}</b>
                             · {$zDash->days} {zThis z="days"}
-                            · {zThis z="Previous period"}: {$zDash->prevFrom|date_format:"%d.%m.%Y"} – {$zDash->prevTo|date_format:"%d.%m.%Y"}
                         </div>
                     </div>
                 </div>
