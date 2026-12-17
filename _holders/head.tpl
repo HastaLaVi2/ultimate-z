@@ -220,6 +220,7 @@
 
 {if $zAdmin}
 <link rel="stylesheet" href="{$zContent->srcFull.scripts}/z-table-filters.css?v={$zTableFilterVersion}">
+<script src="{$zContent->srcFull.scripts}/z-modal.js?v={$zTableFilterVersion}"></script>
 <script src="{$zContent->srcFull.scripts}/z-table-filters.js?v={$zTableFilterVersion}"></script>
 <script src="{$zContent->srcFull.scripts}/z-table-columns.js?v={$zTableFilterVersion}"></script>
 <script>

@@ -27,43 +27,46 @@
         </tr>{/foreach}</tbody>
     </table>
 </div>
-<dialog id="translation-dialog" class="z-translation-dialog text4 zFont-md">
-    <div class="z-translation-dialog-header"><h4>{zThis z="Edit translation"}</h4><button type="button" class="z-translation-close" data-translation-close aria-label="{zThis z='Close'}"><i class="fas fa-xmark" aria-hidden="true"></i></button></div>
-    <form method="post" action="{$zContent->srcFull['_main']}_admin/translations/?locale={$translationLocale|escape}">
-        <input type="hidden" name="token" value="{$translationToken|escape}">
-        <label>{zThis z="Translation key"}<input type="text" class="zInput" name="key" id="translation-key" maxlength="190" required></label>
-        <label>{zThis z="Current value"}<textarea class="zTextarea" name="value" id="translation-value" rows="5"></textarea></label>
-        <p class="zFont-sm text6">{zThis z="Use this key in templates with the zThis tag."}</p>
-        <div class="z-translation-actions">
-            <button class="zButton primary" type="submit" name="action" value="save">{zThis z="Save"}</button>
-            <button class="zButton secondary" type="submit" name="action" value="reset" id="translation-reset">{zThis z="Restore default"}</button>
-        </div>
-    </form>
-</dialog>
-<dialog id="translation-reset-dialog" class="z-translation-dialog text4 zFont-md">
-    <h4>{zThis z="Restore language defaults"}</h4><p>{zThis z="This removes overrides and custom keys for this language. PHP defaults stay unchanged."}</p>
-    <form method="post" action="{$zContent->srcFull['_main']}_admin/translations/?locale={$translationLocale|escape}">
-        <input type="hidden" name="token" value="{$translationToken|escape}">
-        <div class="z-translation-actions">
-            <button type="submit" class="zButton primary" name="action" value="reset-all">{zThis z="Restore defaults"}</button>
-            <button type="button" class="zButton secondary" data-translation-close>{zThis z="Cancel"}</button>
-        </div>
-    </form>
-</dialog>
+<div class="zModal" id="translation-dialog" role="dialog" aria-modal="true">
+    <div class="zCancel"></div>
+    <div class="zModalContent rad-big" style="width:min(520px,92vw)">
+        <form class="pad-20 z-translation-dialog" method="post" action="{$zContent->srcFull['_main']}_admin/translations/?locale={$translationLocale|escape}">
+            <div class="modal-header bg-primary"><h5 class="top-0 bottom-0 zFont-lg">{zThis z="Edit translation"}</h5></div>
+            <div class="zInside gray2 zFont-sm padTB-20">
+                <input type="hidden" name="token" value="{$translationToken|escape}">
+                <label>{zThis z="Translation key"}<input type="text" class="zInput" name="key" id="translation-key" maxlength="190" required></label>
+                <label>{zThis z="Current value"}<textarea class="zTextarea" name="value" id="translation-value" rows="5"></textarea></label>
+                <p class="zFont-sm text6">{zThis z="Use this key in templates with the zThis tag."}</p>
+            </div>
+            <div class="rightText">
+                <span class="zButton pointThis boldText backTrans boldMin-0 zFont-md" data-zmodal-close>{zThis z="Close"}</span>
+                <button class="zButton secondary" type="submit" name="action" value="reset" id="translation-reset">{zThis z="Restore default"}</button>
+                <button class="zButton primary" type="submit" name="action" value="save">{zThis z="Save"}</button>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="zModal" id="translation-reset-dialog" role="dialog" aria-modal="true">
+    <div class="zCancel"></div>
+    <div class="zModalContent rad-big" style="width:min(480px,92vw)">
+        <form class="pad-20 z-translation-dialog" method="post" action="{$zContent->srcFull['_main']}_admin/translations/?locale={$translationLocale|escape}">
+            <div class="modal-header bg-primary"><h5 class="top-0 bottom-0 zFont-lg">{zThis z="Restore language defaults"}</h5></div>
+            <div class="zInside gray2 zFont-sm padTB-20">
+                <input type="hidden" name="token" value="{$translationToken|escape}">
+                {zThis z="This removes overrides and custom keys for this language. PHP defaults stay unchanged."}
+            </div>
+            <div class="rightText">
+                <span class="zButton pointThis boldText backTrans boldMin-0 zFont-md" data-zmodal-close>{zThis z="Cancel"}</span>
+                <button type="submit" class="zButton primary" name="action" value="reset-all">{zThis z="Restore defaults"}</button>
+            </div>
+        </form>
+    </div>
+</div>
 <style>
 .z-translation-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }.z-translation-toolbar .z-translation-locale { flex:0 1 340px; width:auto; margin:0; }
-.z-translation-dialog { width:520px; max-width:calc(100vw - 32px); box-sizing:border-box; max-height:calc(100dvh - 32px); overflow:auto; padding:24px; border:0; border-radius:var(--radiusMiddle); background:white; }
 .z-translation-dialog [hidden] { display:none; }
-.z-translation-dialog::backdrop { background:var(--modalBack); }
-.z-translation-dialog { box-shadow:0 2rem 4rem rgba(0,0,0,.2); }
-.z-translation-dialog h4 { margin:0; font-size:var(--zFontLg); }
-.z-translation-dialog p { margin:0 0 16px; }
 .z-translation-dialog label { display:block; margin-bottom:16px; font-weight:700; color:var(--color4); }
 .z-translation-dialog label .zInput, .z-translation-dialog label .zTextarea { display:block; width:100%; box-sizing:border-box; margin-top:8px; font-weight:400; }
-.z-translation-dialog-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
-.z-translation-close { display:flex; align-items:center; justify-content:center; width:40px; height:40px; margin-right:-8px; border:0; border-radius:var(--radiusMiddle); background:none; color:var(--color6); font-size:20px; cursor:pointer; }
-.z-translation-close:hover, .z-translation-close:focus-visible { background:var(--color7); color:var(--color4); }
-.z-translation-actions { display:flex; flex-wrap:wrap; gap:10px; }
 #translation-table td { max-width:340px; overflow-wrap:anywhere; white-space:normal; }
 </style>
 {/block}
@@ -72,11 +75,10 @@
 function zPageJSTranslations() {
     var dialog=document.getElementById('translation-dialog');
     $("#translation-table").off('click.translations').on('click.translations','[data-translation-edit]',function(){
-        $('#translation-key').val(this.getAttribute('data-key')).prop('readOnly',true);$('#translation-value').val(this.getAttribute('data-value'));$('#translation-reset').prop('hidden',this.getAttribute('data-overridden')!=='1');dialog.showModal();
+        $('#translation-key').val(this.getAttribute('data-key')).prop('readOnly',true);$('#translation-value').val(this.getAttribute('data-value'));$('#translation-reset').prop('hidden',this.getAttribute('data-overridden')!=='1');zModal.show(dialog);
     });
-    $('#translation-new').off('click.translations').on('click.translations',function(){$('#translation-key').val('').prop('readOnly',false);$('#translation-value').val('');$('#translation-reset').prop('hidden',true);dialog.showModal();});
-    $('[data-translation-close]').off('click.translations').on('click.translations',function(){this.closest('dialog').close();});
-    $('#translation-reset-all').off('click.translations').on('click.translations',function(){document.getElementById('translation-reset-dialog').showModal();});
+    $('#translation-new').off('click.translations').on('click.translations',function(){$('#translation-key').val('').prop('readOnly',false);$('#translation-value').val('');$('#translation-reset').prop('hidden',true);zModal.show(dialog);});
+    $('#translation-reset-all').off('click.translations').on('click.translations',function(){zModal.show(document.getElementById('translation-reset-dialog'));});
     $('#translation-locale').off('change.translations').on('change.translations',function(){var url=new URL(location.href);url.searchParams.set('locale',this.value);history.pushState({},'',url);updatePage(url.href);});
 }
 {/literal}</script>

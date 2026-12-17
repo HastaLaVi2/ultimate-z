@@ -84,28 +84,25 @@
         const row = node('div', 'z-filter-controls');
         const trigger = node('button', 'zButton secondary z-filter-trigger', '+ ' + text('Add filter')); trigger.type = 'button';
         trigger.setAttribute('aria-label', text('Add filter')); trigger.setAttribute('aria-haspopup', 'dialog');
-        const popup = node('dialog', 'z-filter-popup'); popup.setAttribute('aria-label', text('Add filter'));
-        const popupHeader = node('div', 'z-filter-popup-header');
-        const heading = node('strong', '', text('Add filter'));
-        const close = node('button', 'z-filter-close', '×'); close.type = 'button'; close.setAttribute('aria-label', text('Close'));
-        popupHeader.append(heading, close);
+        if (wrapper._zFilterModal) wrapper._zFilterModal.el.remove();   // the table is built again: no popup is left behind
+        const popupBody = node('div', 'z-filter-popup');
+        let add; const modal = global.zModal.create({title: text('Add filter'), content: popupBody, buttons: [{label: text('Close'), value: null}, {label: text('Apply filter'), primary: true, onClick: () => { add.click(); return false; }}]});
         const fieldSelect = node('select', 'zSelect'); fieldSelect.setAttribute('aria-label', text('Field'));
         for (const field of fields) option(fieldSelect, field.key, field.label);
         const op = node('select', 'zSelect'); op.setAttribute('aria-label', text('Condition'));
         const valueSlot = node('div', 'z-filter-value');
-        const add = node('button', 'zButton primary', text('Apply filter')); add.type = 'button';
+        add = node('button', 'zButton primary', text('Apply filter')); add.type = 'button';
         const reset = node('button', 'zButton ghost z-filter-reset', text('Clear filters')); reset.type = 'button';
         const chips = node('div', 'z-filter-chips'); chips.setAttribute('aria-live', 'polite');
         function labeled(label, control) { const wrap=node('label','z-filter-popup-field'); wrap.append(node('span','',text(label)),control); return wrap; }
-        popup.append(popupHeader,labeled('Field',fieldSelect),labeled('Condition',op),labeled('Value',valueSlot),add);
-        row.append(trigger); bar.append(row, chips, popup); wrapper.prepend(bar);
+        wrapper._zFilterModal = modal;
+        popupBody.append(labeled('Field',fieldSelect),labeled('Condition',op),labeled('Value',valueSlot));
+        row.append(trigger); bar.append(row, chips); wrapper.prepend(bar);
         const search = wrapper.querySelector('.datatable-search'); if (search) { search.classList.add('z-filter-search'); row.prepend(search); }
         const dropdown = wrapper.querySelector('.datatable-dropdown'); if (dropdown) row.append(dropdown);
         const top = wrapper.querySelector('.datatable-top'); if (top && !top.children.length) top.classList.add('z-filter-empty-top');
         chips.append(reset);
-        trigger.addEventListener('click', () => { popup.showModal(); fieldSelect.focus(); });
-        close.addEventListener('click', () => popup.close());
-        popup.addEventListener('click', e => { if (e.target === popup) { const r=popup.getBoundingClientRect(); if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) popup.close(); } });
+        trigger.addEventListener('click', () => { modal.show(); fieldSelect.focus(); });
         let input;
         function selected() { return fields.find(f => f.key === fieldSelect.value); }
         function operators() {
@@ -143,7 +140,7 @@
         add.addEventListener('click', () => {
             const field = selected(); if (!field || state.clauses.length >= 20) return;
             if (!input.disabled && (!input.value.trim() || !input.checkValidity())) { input.reportValidity(); input.focus(); return; }
-            state.clauses.push({field:field.key, op:op.value, value:input.disabled ? '' : input.value.trim()}); redraw(); popup.close(); apply(state.clauses);
+            state.clauses.push({field:field.key, op:op.value, value:input.disabled ? '' : input.value.trim()}); redraw(); modal.close(); apply(state.clauses);
         });
         reset.addEventListener('click', () => { state.clauses = []; redraw(); apply([]); });
         operators(); redraw();

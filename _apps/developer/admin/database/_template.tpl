@@ -78,12 +78,13 @@
         // delegated: the table pages its rows, so buttons on later pages are new elements
         $(document).off("click.zdbDrop").on("click.zdbDrop", ".zdbDrop", function() {
             var table = $(this).attr("data-table");
-            var typed = prompt("{zThis z="This table and all of its rows will be deleted. Type the table name to confirm:"}\n\n" + table);
-            if (typed === null) { return; }
-            if (typed !== table) { zDB.toast("{zThis z="The table name does not match."}", true); return; }
-            zDB.post({ "do": "drop", table: table }).then(function(r) {
-                if (r.ok) { zDB.toast(r.message); setTimeout(function() { window.location.reload(); }, 800); } else { zDB.toast(r.error, true); }
-            }, function(message) { zDB.toast(message, true); });
+            zModal.prompt("{zThis z="This table and all of its rows will be deleted. Type the table name to confirm:"}\n\n" + table, "", { title: "{zThis z="Delete"}", ok: "{zThis z="Delete"}" }).then(function(typed) {
+                if (typed === null) { return; }
+                if (typed !== table) { zDB.toast("{zThis z="The table name does not match."}", true); return; }
+                zDB.post({ "do": "drop", table: table }).then(function(r) {
+                    if (r.ok) { zDB.toast(r.message); setTimeout(function() { window.location.reload(); }, 800); } else { zDB.toast(r.error, true); }
+                }, function(message) { zDB.toast(message, true); });
+            });
         });
     }
     </script>

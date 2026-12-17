@@ -67,7 +67,7 @@
             }
         {/foreach}
     </div>
-    <a class="zButton primary index-2 block" href="#modalzCreate">
+    <a class="zButton primary index-2" href="#modalzCreate">
         {zThis z="Add a User"}
     </a>
     {include file="_partials/modal.tpl"

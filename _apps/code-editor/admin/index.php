@@ -674,6 +674,7 @@ $cm = "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16";
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <?php /* the admin panel's own stylesheet: a static file, so it loads even when PHP of the site is broken */ ?>
 <link rel="stylesheet" href="../../_scripts/ultimate-z/z.min.css">
+<script src="../../_scripts/z-modal.js"></script>
 <style>
 /* colors, radii and form styles come from the admin panel (z.css variables, zButton / zInput / zSelect) */
 * { box-sizing: border-box; }
@@ -704,14 +705,10 @@ code { background: var(--color7, #f2f7ff); padding: 1px 5px; border-radius: var(
 textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospace, Consolas, monospace; resize: none; }
 .empty { margin: auto; color: var(--color6, #7c8db5); }
 .CodeMirror { border-top: 0; }
-.overlay { position: fixed; inset: 0; background: var(--modalBack, rgba(50, 65, 97, .5)); display: flex; align-items: center; justify-content: center; z-index: 50; }
-.panel { background: #fff; border-radius: var(--radiusBig, 20px); width: min(760px, 94vw); max-height: 86vh; display: flex; flex-direction: column; padding: 24px; gap: 12px; }
-.panel h2 { margin: 0; font-size: 19px; }
-.panel p { margin: 0; color: var(--color6, #7c8db5); }
-.panel .list { overflow: auto; border: 1px solid var(--zFormBorderColor, #dce7f1); border-radius: var(--radiusMiddle, 10px); padding: 8px 12px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; min-height: 60px; }
-.panel .list label { display: block; padding: 2px 0; cursor: pointer; }
-.panel .tag { font-family: inherit; font-size: 11px; color: var(--alertColor, #f3616d); margin-left: 6px; }
-.panel .row { display: flex; gap: 8px; justify-content: flex-end; }
+.ze-factory p { margin: 0; color: var(--color6, #7c8db5); }
+.ze-factory .list { overflow: auto; border: 1px solid var(--zFormBorderColor, #dce7f1); border-radius: var(--radiusMiddle, 10px); padding: 8px 12px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; min-height: 60px; }
+.ze-factory .list label { display: block; padding: 2px 0; cursor: pointer; }
+.ze-factory .tag { font-family: inherit; font-size: 11px; color: var(--alertColor, #f3616d); margin-left: 6px; }
 </style>
 <?php if ($loggedIn): ?>
 <link rel="stylesheet" href="<?= $cm ?>/codemirror.min.css">
@@ -906,7 +903,14 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
         }
 
         function open(path) {
-            if (state.dirty && !confirm("Discard unsaved changes in " + state.path + "?")) { return; }
+            if (state.dirty) {
+                zModal.confirm("Discard unsaved changes in " + state.path + "?", { title: "Unsaved changes", ok: "Discard" }).then(function(yes) { if (yes) { loadFile(path); } });
+                return;
+            }
+            loadFile(path);
+        }
+
+        function loadFile(path) {
             status("Opening…");
             api("read", { path: path }).then(function(r) {
                 if (!r.ok) { status(r.error, true); return; }
@@ -948,8 +952,10 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
                     fillBackups(r.backups || [], state.factory);
                     setDirty(false);
                     status("Saved " + new Date().toLocaleTimeString());
-                } else if ((r.syntax || r.conflict) && confirm(r.error + "\n\nSave anyway?")) {
-                    save(true);
+                } else if (r.syntax || r.conflict) {
+                    zModal.confirm(r.error + "\n\nSave anyway?", { title: "Save", ok: "Save anyway" }).then(function(yes) {
+                        if (yes) { save(true); } else { status(r.error, true); }
+                    });
                 } else {
                     status(r.error, true);
                 }
@@ -959,8 +965,6 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
         $("save").addEventListener("click", function() { save(); });
         document.addEventListener("keydown", function(e) {
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); }
-            // Esc closes the window in front (factory files, messages)
-            if (e.key === "Escape") { var ov = document.querySelectorAll(".overlay"); if (ov.length) { e.preventDefault(); ov[ov.length - 1].remove(); } }
         });
         window.addEventListener("beforeunload", function(e) { if (state.dirty) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -971,35 +975,41 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
             var req = id === "factory" ? api("factory_file", { path: state.path }) : api("backup", { path: state.path, id: id });
             req.then(function(r) {
                 if (!r.ok) { status(r.error, true); return; }
-                if (!confirm("Load this " + (id === "factory" ? "factory original" : "version") + " into the editor? It is saved only when you press Save.")) { return; }
-                if (state.editor) { state.editor.setValue(r.content); } else { $("plain").value = r.content; }
-                setDirty(true);
-                status("Old version loaded, not saved yet.");
+                zModal.confirm("Load this " + (id === "factory" ? "factory original" : "version") + " into the editor? It is saved only when you press Save.", { title: "Versions", ok: "Load" }).then(function(yes) {
+                    if (!yes) { return; }
+                    if (state.editor) { state.editor.setValue(r.content); } else { $("plain").value = r.content; }
+                    setDirty(true);
+                    status("Old version loaded, not saved yet.");
+                });
             });
         });
 
         function create(isDir) {
-            var name = prompt((isDir ? "New folder" : "New file") + " in /" + state.dir);
-            if (!name) { return; }
-            var path = (state.dir ? state.dir + "/" : "") + name;
-            api("create", { path: path, dir: isDir ? "1" : "" }).then(function(r) {
-                if (!r.ok) { status(r.error, true); return; }
-                reloadTree();
-                if (!isDir) { open(r.path); }
+            zModal.prompt((isDir ? "New folder" : "New file") + " in /" + state.dir, "", { title: isDir ? "New folder" : "New file", ok: "Create" }).then(function(name) {
+                if (!name) { return; }
+                var path = (state.dir ? state.dir + "/" : "") + name;
+                api("create", { path: path, dir: isDir ? "1" : "" }).then(function(r) {
+                    if (!r.ok) { status(r.error, true); return; }
+                    reloadTree();
+                    if (!isDir) { open(r.path); }
+                });
             });
         }
         $("newFile").addEventListener("click", function() { create(false); });
         $("newDir").addEventListener("click", function() { create(true); });
         $("del").addEventListener("click", function() {
-            if (!state.path || !confirm("Delete /" + state.path + "?\nA copy is kept in the versions.")) { return; }
-            api("delete", { path: state.path }).then(function(r) {
-                if (!r.ok) { status(r.error, true); return; }
-                state.path = null;
-                setDirty(false);
-                $("main").innerHTML = '<div class="empty">Deleted.</div>';
-                $("path").textContent = "—";
-                fillBackups([]);
-                reloadTree();
+            if (!state.path) { return; }
+            zModal.confirm("Delete /" + state.path + "?\nA copy is kept in the versions.", { title: "Delete", ok: "Delete", danger: true }).then(function(yes) {
+                if (!yes) { return; }
+                api("delete", { path: state.path }).then(function(r) {
+                    if (!r.ok) { status(r.error, true); return; }
+                    state.path = null;
+                    setDirty(false);
+                    $("main").innerHTML = '<div class="empty">Deleted.</div>';
+                    $("path").textContent = "—";
+                    fillBackups([]);
+                    reloadTree();
+                });
             });
         });
 
@@ -1008,14 +1018,10 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
             status("Comparing with the factory originals…");
             api("factory_status", {}).then(function(r) {
                 status("");
-                if (!r.ok) { alert(r.error); return; }
+                if (!r.ok) { zModal.alert(r.error); return; }
                 var all = r.changed.map(function(p) { return [p, "changed"]; }).concat(r.missing.map(function(p) { return [p, "missing"]; }));
-                var ov = document.createElement("div");
-                ov.className = "overlay";
-                var panel = document.createElement("div");
-                panel.className = "panel";
-                var h = document.createElement("h2");
-                h.textContent = "Factory originals · ultimate Z " + r.version;
+                var wrap = document.createElement("div");
+                wrap.className = "ze-factory";
                 var p = document.createElement("p");
                 p.textContent = "Saved " + new Date(r.created * 1000).toLocaleString() + ", " + r.total + " core files (theme, holders and uploads are not included). "
                     + (all.length ? all.length + " differ from the original. Restoring keeps the current file in Versions." : "Every core file matches the original.")
@@ -1033,32 +1039,27 @@ textarea.plain { width: 100%; border: 0; padding: 10px; font-family: ui-monospac
                     l.appendChild(t);
                     list.appendChild(l);
                 });
-                var row = document.createElement("div");
-                row.className = "row";
-                var close = document.createElement("button");
-                close.className = "zButton secondary"; close.textContent = "Close";
-                close.onclick = function() { ov.remove(); };
-                var go = document.createElement("button");
-                go.className = "zButton primary"; go.textContent = "Restore selected"; go.disabled = !all.length;
-                go.onclick = function() {
-                    var paths = Array.prototype.map.call(list.querySelectorAll("input:checked"), function(c) { return c.value; });
-                    if (!paths.length || !confirm("Restore " + paths.length + " file(s) to the factory original?")) { return; }
-                    go.disabled = true;
-                    api("factory_restore", { paths: JSON.stringify(paths) }).then(function(x) {
-                        ov.remove();
-                        if (x.error) { alert(x.error); }
-                        status(x.restored + " file(s) restored.", !x.ok);
-                        reloadTree();
-                        if (state.path && paths.indexOf(state.path) > -1) { state.dirty = false; open(state.path); }
-                    });
-                };
-                row.appendChild(close);
-                row.appendChild(go);
-                [h, p, list, row].forEach(function(e) { panel.appendChild(e); });
-                if (!all.length) { list.remove(); }
-                ov.appendChild(panel);
-                ov.addEventListener("click", function(e) { if (e.target === ov) { ov.remove(); } });
-                document.body.appendChild(ov);
+                wrap.appendChild(p);
+                if (all.length) { wrap.appendChild(list); }
+                var buttons = [{ label: "Close", value: null }];
+                if (all.length) {
+                    buttons.push({ label: "Restore selected", primary: true, onClick: function(close) {
+                        var paths = Array.prototype.map.call(list.querySelectorAll("input:checked"), function(c) { return c.value; });
+                        if (!paths.length) { return false; }
+                        zModal.confirm("Restore " + paths.length + " file(s) to the factory original?", { title: "Factory originals", ok: "Restore" }).then(function(yes) {
+                            if (!yes) { return; }
+                            close(true);
+                            api("factory_restore", { paths: JSON.stringify(paths) }).then(function(x) {
+                                if (x.error) { zModal.alert(x.error); }
+                                status(x.restored + " file(s) restored.", !x.ok);
+                                reloadTree();
+                                if (state.path && paths.indexOf(state.path) > -1) { state.dirty = false; open(state.path); }
+                            });
+                        });
+                        return false;
+                    } });
+                }
+                zModal.open({ title: "Factory originals · ultimate Z " + r.version, content: wrap, wide: true, buttons: buttons });
             });
         });
 

@@ -618,13 +618,13 @@
 
                 // a case for each action. your actions here.
                 case "first":
-                    alert("first");
+                    zModal.alert("first");
                     break;
                 case "second":
-                    alert("second");
+                    zModal.alert("second");
                     break;
                 case "third":
-                    alert("third");
+                    zModal.alert("third");
                     break;
             }
 

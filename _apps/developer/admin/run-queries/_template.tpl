@@ -99,9 +99,14 @@
         function run() {
             var q = $sql.val().trim();
             if (!q) { return; }
-            if (/\b(drop|delete|truncate|update|alter|rename|replace|insert)\b/i.test(q) && !confirm(t.confirm)) {
+            if (/\b(drop|delete|truncate|update|alter|rename|replace|insert)\b/i.test(q)) {
+                zModal.confirm(t.confirm, { title: "{zThis z="Run"}" }).then(function(yes) { if (yes) { execute(q); } });
                 return;
             }
+            execute(q);
+        }
+
+        function execute(q) {
             $run.prop("disabled", true);
             $status.text("…");
             zDB.post({ "do": "run", sql: q }).then(function(response) {

@@ -94,7 +94,7 @@
 
         // edit / add dialog; row = null means a new row
         function dialog(row) {
-            var html = '<div class="zdb-dialog"><div class="zdb-dialog-box"><h3 class="top-0">' + (row ? t.editRow : t.addRow) + "</h3><form>";
+            var html = "<form>";
             columns.forEach(function(c, i) {
                 var v = row ? row[c.name] : (c["default"] !== null ? c["default"] : "");
                 var isNull = row ? v === null : false;
@@ -113,16 +113,18 @@
                 }
                 html += "</div>";
             });
-            html += '<div class="zdb-bar" style="justify-content:flex-end"><button type="button" class="zButton secondary zdbClose">' + t.close + '</button><button type="submit" class="zButton primary">' + t.save + "</button></div></form></div></div>";
+            html += "</form>";
 
-            var $d = $(html).appendTo("body");
+            var modal = zModal.open({
+                title: row ? t.editRow : t.addRow, html: html, wide: true,
+                buttons: [{ label: t.close, value: null }, { label: t.save, primary: true, onClick: function() { modal.el.querySelector("form").requestSubmit(); return false; } }]
+            });
+            var $d = $(modal.el);
             $d.find("[data-null]").each(function() {
                 var $f = $d.find('[name="' + $(this).attr("data-null") + '"]');
                 $f.prop("disabled", this.checked);
                 $(this).on("change", function() { $f.prop("disabled", this.checked); });
             });
-            $d.on("click", function(e) { if (e.target === this) { $d.remove(); } });
-            $d.find(".zdbClose").on("click", function() { $d.remove(); });
             $d.find("form").on("submit", function(e) {
                 e.preventDefault();
                 var payload = { "do": row ? "update" : "insert" };
@@ -134,10 +136,9 @@
                 });
                 if (row) { addOriginal(payload, row); }
                 zDB.post(payload).then(function(r) {
-                    if (r.ok) { zDB.toast(r.message); $d.remove(); load(); } else { zDB.toast(r.error, true); }
+                    if (r.ok) { zDB.toast(r.message); modal.close(true); load(); } else { zDB.toast(r.error, true); }
                 }, function(message) { zDB.toast(message, true); });
             });
-            $d.find("input:not([disabled]),textarea").first().focus();
         }
 
         // the original values identify the row (primary key, or every column)
@@ -152,12 +153,14 @@
             dialog(state.rows[$(this).attr("data-i")]);
         }).on("click.zdbRow", ".zdbDel", function() {
             var row = state.rows[$(this).attr("data-i")];
-            if (!confirm(t.confirmDelete)) { return; }
-            var payload = { "do": "delete" };
-            addOriginal(payload, row);
-            zDB.post(payload).then(function(r) {
-                if (r.ok) { zDB.toast(r.message); load(); } else { zDB.toast(r.error, true); }
-            }, function(message) { zDB.toast(message, true); });
+            zModal.confirm(t.confirmDelete, { title: t.del }).then(function(yes) {
+                if (!yes) { return; }
+                var payload = { "do": "delete" };
+                addOriginal(payload, row);
+                zDB.post(payload).then(function(r) {
+                    if (r.ok) { zDB.toast(r.message); load(); } else { zDB.toast(r.error, true); }
+                }, function(message) { zDB.toast(message, true); });
+            });
         });
         $("#zdbAdd").off("click").on("click", function(e) { e.preventDefault(); dialog(null); });
     }

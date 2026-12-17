@@ -1762,12 +1762,14 @@ li.Y-ear {
     transition: all .4s .2s;
 }
 
-.zModal:target {
+.zModal:target,
+.zModal.zOpen {
     opacity: 1;
     visibility: visible;
 }
 
-.zModal:target .zModalContent {
+.zModal:target .zModalContent,
+.zModal.zOpen .zModalContent {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
 }

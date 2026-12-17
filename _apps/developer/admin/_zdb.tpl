@@ -34,8 +34,6 @@
 .zdb-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .zdb-inline { width: auto !important; min-width: 220px; display: inline-block; }
 .zdb-meta { color: #6b7385; font-size: 13px; }
-.zdb-dialog { position: fixed; inset: 0; background: rgba(20, 24, 33, .45); display: flex; align-items: flex-start; justify-content: center; z-index: 9999; overflow: auto; padding: 40px 12px; }
-.zdb-dialog-box { background: #fff; border-radius: 10px; width: 100%; max-width: 720px; padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,.2); }
 .zdb-field { margin-bottom: 14px; }
 .zdb-field label { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 13px; margin-bottom: 4px; }
 .zdb-field label small { font-weight: 400; color: #6b7385; }
@@ -181,7 +179,7 @@ window.zDB = {
         if (typeof Toastify === "function") {
             Toastify({ text: text, duration: 3500, backgroundColor: isError ? "#f3616d" : undefined }).showToast();
         } else {
-            alert(text);
+            zModal.alert(text);
         }
     },
     // rows: array of arrays (run queries) or array of objects (table page)
