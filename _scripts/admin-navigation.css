@@ -4,13 +4,14 @@ body.z-admin-split { --z-loader-left:360px; }
 .z-sidebar-shell.z-sidebar-split { width:320px; gap:12px; }
 .z-primary-sidebar { display:flex; flex-direction:column; min-width:0; width:280px; flex:none; padding:32px 24px 24px; transition:width .28s ease, padding .28s ease; }
 .z-sidebar-brand { flex:none; }
-.z-app-scroll { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; margin:-8px -20px -12px 0; padding:32px 12px 12px 0;
+.z-app-scroll { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; margin:-8px -20px -12px 0; padding:32px 12px 0 0;
     /* the list fades in at the top instead of being cut off sharply; the bottom is not faded */
     -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 32px); mask-image:linear-gradient(to bottom, transparent 0, #000 32px); scrollbar-width:thin; scrollbar-color:var(--color6) var(--color7); scrollbar-gutter:stable; }
 .z-app-scroll:hover, .z-app-scroll:focus-within { scrollbar-color:var(--color5) var(--color7); }
 .z-sidebar-split .z-primary-sidebar { width:80px; padding:12px 12px 16px; }
 .z-sidebar-split .z-app-label, .z-sidebar-split .z-sidebar-brand { display:none; }
 .z-sidebar-split .z-app-link { display:flex; align-items:center; justify-content:center; width:48px; height:48px; aspect-ratio:1; padding:0 !important; margin-inline:auto; line-height:1; }
+.z-app-scroll > ul { margin-bottom:0; padding-bottom:20px; }  /* inside the list: the end of a scroll area ignores its own padding in some browsers */
 .z-sidebar-split .z-app-scroll { margin-top:-32px; margin-right:-12px; padding-right:12px; }
 .z-secondary-sidebar { flex:none; width:0; min-width:0; padding:24px 0; opacity:0; overflow:hidden; pointer-events:none; transform:translateX(-8px); transition:width .28s ease, padding .28s ease, opacity .2s ease, transform .28s ease; }
 .z-sidebar-split .z-secondary-sidebar { width:228px; padding:24px 16px; opacity:1; overflow-y:auto; pointer-events:auto; transform:translateX(0); }
