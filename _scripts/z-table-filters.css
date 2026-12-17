@@ -13,7 +13,7 @@
 .z-filter-chip:hover { background:var(--color2); }
 .z-filter-chips .z-filter-reset { border:0; background:transparent; color:var(--color5); padding:5px 8px; margin:0; font:inherit; cursor:pointer; }
 .z-filter-popup-field { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; font-size:var(--zFontSm); }
-.z-filter-popup-field > span { font-weight:700; }
+.z-filter-popup-field > span { font-weight:700; color:var(--color4); }
 .z-filter-popup .zSelect, .z-filter-popup .zInput { box-sizing:border-box; width:100%; height:42px; margin:0; padding:8px 12px; }
 @media(max-width:600px) { .z-filter-search { flex:1 1 140px; } .z-filter-controls .datatable-dropdown { width:100%; margin-left:0; } }
 

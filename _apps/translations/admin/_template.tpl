@@ -30,7 +30,7 @@
 <div class="zModal" id="translation-dialog" role="dialog" aria-modal="true">
     <div class="zCancel"></div>
     <div class="zModalContent rad-big" style="width:min(520px,92vw)">
-        <form class="pad-20 z-translation-dialog" method="post" action="{$zContent->srcFull['_main']}_admin/translations/?locale={$translationLocale|escape}">
+        <form class="zmPad z-translation-dialog" method="post" action="{$zContent->srcFull['_main']}_admin/translations/?locale={$translationLocale|escape}">
             <div class="modal-header bg-primary"><h5 class="top-0 bottom-0 zFont-lg">{zThis z="Edit translation"}</h5></div>
             <div class="zInside gray2 zFont-sm padTB-20">
                 <input type="hidden" name="token" value="{$translationToken|escape}">
@@ -49,7 +49,7 @@
 <div class="zModal" id="translation-reset-dialog" role="dialog" aria-modal="true">
     <div class="zCancel"></div>
     <div class="zModalContent rad-big" style="width:min(480px,92vw)">
-        <form class="pad-20 z-translation-dialog" method="post" action="{$zContent->srcFull['_main']}_admin/translations/?locale={$translationLocale|escape}">
+        <form class="zmPad z-translation-dialog" method="post" action="{$zContent->srcFull['_main']}_admin/translations/?locale={$translationLocale|escape}">
             <div class="modal-header bg-primary"><h5 class="top-0 bottom-0 zFont-lg">{zThis z="Restore language defaults"}</h5></div>
             <div class="zInside gray2 zFont-sm padTB-20">
                 <input type="hidden" name="token" value="{$translationToken|escape}">
