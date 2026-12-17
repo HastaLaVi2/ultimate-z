@@ -165,6 +165,12 @@ $zApps = new zApps();
 // applications of a module that is switched off in Preferences (e-commerce) do not load
 $zApps->applySite($z);
 
+// page cache for visitors: any write empties it, a fresh copy of a front page is sent as it is
+if (($_SERVER["REQUEST_METHOD"] ?? "GET") === "POST") {
+    zPageCache::purge();
+}
+zPageCache::serve($z, $zTools);
+
 $subfolder = SUBFOLDER;
 $zAdmin = false;
 
@@ -672,6 +678,7 @@ if (isset($_SERVER["REQUEST_URI"])) {
         foreach ($zPage->zPageGetStarters() as $starter) {
             if (file_exists($src["main"] . $starter)) {
                 include_once ($src["main"] . $starter);
+                if ($starter !== "_starters/front/_starter.php") { $zStarterRan = true; }   // the shared starter of the site only reads the request: a page with a starter of its own is not kept in the page cache
 
                 $zStarter = new zPageStarter($zPage->id, $zContent->language->id);
                 $zStarter->_zStarter($_POST, $zSmarty);
@@ -761,7 +768,15 @@ if (isset($_SERVER["REQUEST_URI"])) {
 
     // and if we have a template file to show on the page, include it
     if (file_exists($tempDirectory . "_template.tpl")) {
-        $zSmarty->display($tempDirectory . "_template.tpl");
+        if (!$zAdmin && isset($zPage) && $zPage->area === "front") {
+            $zHtml = zFrontSpeed::images($zSmarty->fetch($tempDirectory . "_template.tpl"));
+            echo $zHtml;
+            if (empty($zStarterRan) && !isset($zUser)) {
+                zPageCache::store($z, $zPage, $zHtml);
+            }
+        } else {
+            $zSmarty->display($tempDirectory . "_template.tpl");
+        }
     }
 
     if (isset($zPage) && isset($zPage->id)) {
