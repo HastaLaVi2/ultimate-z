@@ -153,14 +153,16 @@ function updatePage(page_url) {
         // as it turns out, we have zTop, which holds each page's assets,
         // zBottom, which holds if we need some assets at the end,
         // and zContent, which actually holds the page's contents.
+        // the parts of the theme around the content (header, hero, footer) change with the page and
+        // the language too. They are replaced first: the scripts in zTop and the setup that runs after
+        // zContent (zAnimate, zTog, ...) must find the new header and footer, not the removed ones
+        stringHTMLParse(doc, "zBefore");
+        stringHTMLParse(doc, "zAfter");
+        stringHTMLParse(doc, "zFooter");
         stringHTMLParse(doc, "zTop");
         stringHTMLParse(doc, "zBottom");
         stringHTMLParse(doc, "zPages");
         stringHTMLParse(doc, "zContent", response);
-        // the parts of the theme around the content (hero, footer) change with the page and the language too
-        stringHTMLParse(doc, "zBefore");
-        stringHTMLParse(doc, "zAfter");
-        stringHTMLParse(doc, "zFooter");
         if (doc.documentElement.lang) {
             document.documentElement.lang = doc.documentElement.lang;
         }
