@@ -492,7 +492,7 @@ if (isset($_SERVER["REQUEST_URI"])) {
         foreach ($zBuilds as $object) {
             if ($object->secondLogin) {
                 foreach ($object->pagesToBeSkipped as $url) {
-                    $skippingBuildPages = (!isset($skippingBuildPages) || $skippingBuildPages) && $zPage->url !== $url;
+                    $skippingBuildPages = (!isset($skippingBuildPages) || $skippingBuildPages) && (!isset($zPage) || $zPage->url !== $url);
                 }
             }
         }
