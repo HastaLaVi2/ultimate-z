@@ -518,7 +518,8 @@ if (isset($_SERVER["REQUEST_URI"])) {
         if ($controlRed) {
             // if we have a different link let"s cache it
             $redirectURL = str_replace("/_admin/", "", $direct) . (isset($params) ? "index.php?" . $params : "");
-            $zUserTools->zUserPermission($src["admin"] . "/login/", $z->key, $redirectURL);
+            // an absolute URL: a relative "_admin/login/" broke on admin pages served through the root index.php (/_admin/antrepo/)
+            $zUserTools->zUserPermission($srcFull["admin"] . "/login/", $z->key, $redirectURL);
         }
 
         if (isset($_SESSION["zUser-" . $z->key])) {
