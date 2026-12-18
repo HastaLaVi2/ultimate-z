@@ -35,9 +35,16 @@ return function ($db) {
         if(preg_match('/\$this->createdPages\s*=\s*(?:array\s*\((.*?)\)|\[(.*?)\])/s',$code,$match)) {
             preg_match_all('/\b[0-9]+\b/',implode(' ',$match),$ids);$pages=array_values(array_filter(array_unique(array_map('intval',$ids[0])),function($id){return $id>=100 && $id<=999;}));
         }
+        // createdPages may list page addresses ("/_admin/antrepo") instead of ids
+        if(isset($match[0]) && preg_match_all('/[\'"](\/[^\'"]+)[\'"]/',$match[0],$urls)) {
+            foreach($urls[1] as $url){$rows=$db->select("SELECT id_page FROM zPages WHERE url='" . $db->trim($url) . "'");if($rows && !in_array((int)$rows[0]['id_page'],$pages,true)){$pages[]=(int)$rows[0]['id_page'];}}
+        }
+        // an old add-on was open to every rank: keep that, the administrator can narrow it later
+        $ranks=array_map(function($r){return (int)$r['id_rank'];},$db->select('SELECT id_rank FROM zRanks') ?: array());
+        if(!$ranks){$ranks=array(1);}
         $name=$old;
         if(preg_match('/\$this->(?:nameStarter|name)\s*=\s*[\'"]([^\'"]+)[\'"]/',$code,$match)){$name=$match[1];}
-        $app=array('id'=>$id,'name'=>$name,'version'=>'1.0.0','type'=>'application','icon'=>'fas fa-puzzle-piece','ranks'=>array(1),'pages'=>$pages,'entry'=>null,'order'=>200,'required'=>false,'menu'=>false,'children'=>array(),'routes'=>array(),'legacy'=>'_build.php','assets'=>array('css'=>array(),'js'=>array()));
+        $app=array('id'=>$id,'name'=>$name,'version'=>'1.0.0','type'=>'application','icon'=>'fas fa-puzzle-piece','ranks'=>$ranks,'pages'=>$pages,'entry'=>null,'order'=>200,'required'=>false,'menu'=>false,'children'=>array(),'routes'=>array(),'legacy'=>'_build.php','assets'=>array('css'=>array(),'js'=>array()));
         foreach($pages as $page) {
             $rows=$db->select('SELECT id_page,url,area FROM zPages WHERE id_page=' . $page);
             if(!$rows || $rows[0]['area']!=='back'){continue;}
