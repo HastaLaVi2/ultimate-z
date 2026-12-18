@@ -221,31 +221,33 @@ class zTools {
             $user = $_SERVER["REMOTE_ADDR"];
         }
 
-        $check_idp = $db->select("SELECT * FROM zPages WHERE id_page = '$id_page' AND area = 'front'");
+        $id_page = (int) $id_page;
+        $user = mysqli_real_escape_string($db->conn, $user);
+        // a date range (not DATE_FORMAT(date)) so the date indexes are used: no full table scan per visit
+        $today = "date >= '$date' AND date < '$date' + INTERVAL 1 DAY";
+
+        $check_idp = $db->select("SELECT id_page FROM zPages WHERE id_page = '$id_page' AND area = 'front'");
 
         if (!empty($check_idp)) {
-            $id_page = $check_idp[0]["id_page"];
-
-            $check_page_by_user = $db->select("SELECT * FROM zViewsPageByUser WHERE id_page = '$id_page' AND ip_user = '$user' AND DATE_FORMAT(date, '%Y-%m-%d') = '$date'");
+            $check_page_by_user = $db->select("SELECT id_views_page_by_user FROM zViewsPageByUser WHERE $today AND ip_user = '$user' AND id_page = '$id_page' LIMIT 1");
             if (!empty($check_page_by_user)) {
-                $update_page_by_user = $db->execute("UPDATE `zViewsPageByUser` SET value = value+1 WHERE id_page = '$id_page' AND ip_user = '$user' AND DATE_FORMAT(date, '%Y-%m-%d') = '$date'");
+                $db->execute("UPDATE `zViewsPageByUser` SET value = value+1 WHERE id_views_page_by_user = '" . (int) $check_page_by_user[0]["id_views_page_by_user"] . "'");
             } else {
-                $insert_page_by_user = $db->execute("INSERT INTO `zViewsPageByUser` (id_page, ip_user, value, date) VALUES ('$id_page', '$user', '1', '$date')");
+                $db->execute("INSERT INTO `zViewsPageByUser` (id_page, ip_user, value, date) VALUES ('$id_page', '$user', '1', '$date')");
             }
 
-            $check_page = $db->select("SELECT * FROM zViewsPage WHERE id_page = '$id_page' AND DATE_FORMAT(date, '%Y-%m-%d') = '$date'");
+            $check_page = $db->select("SELECT id_views_page FROM zViewsPage WHERE $today AND id_page = '$id_page' LIMIT 1");
             if (!empty($check_page)) {
-                $update_page = $db->execute("UPDATE `zViewsPage` SET value = value+1 WHERE id_page = '$id_page' AND DATE_FORMAT(date, '%Y-%m-%d') = '$date'");
+                $db->execute("UPDATE `zViewsPage` SET value = value+1 WHERE id_views_page = '" . (int) $check_page[0]["id_views_page"] . "'");
             } else {
-                $insert_page = $db->execute("INSERT INTO `zViewsPage` (id_page, value, date) VALUES ('$id_page', '1', '$date')");
+                $db->execute("INSERT INTO `zViewsPage` (id_page, value, date) VALUES ('$id_page', '1', '$date')");
             }
 
-            $check_total = $db->select("SELECT * FROM zViewsTotal WHERE DATE_FORMAT(date, '%Y-%m-%d') = '$date'");
+            $check_total = $db->select("SELECT id_views_total FROM zViewsTotal WHERE $today LIMIT 1");
             if (!empty($check_total)) {
-                $id_views_total = $check_total[0]["id_views_total"];
-                $update_total = $db->execute("UPDATE `zViewsTotal` SET value = value+1 WHERE id_views_total = '$id_views_total'");
+                $db->execute("UPDATE `zViewsTotal` SET value = value+1 WHERE id_views_total = '" . (int) $check_total[0]["id_views_total"] . "'");
             } else {
-                $insert_total = $db->execute("INSERT INTO `zViewsTotal` (value, date) VALUES ('1', '$date')");
+                $db->execute("INSERT INTO `zViewsTotal` (value, date) VALUES ('1', '$date')");
             }
         }
     }
