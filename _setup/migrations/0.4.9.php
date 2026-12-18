@@ -39,8 +39,8 @@ return function ($db) {
         if(isset($match[0]) && preg_match_all('/[\'"](\/[^\'"]+)[\'"]/',$match[0],$urls)) {
             foreach($urls[1] as $url){$rows=$db->select("SELECT id_page FROM zPages WHERE url='" . $db->trim($url) . "'");if($rows && !in_array((int)$rows[0]['id_page'],$pages,true)){$pages[]=(int)$rows[0]['id_page'];}}
         }
-        // an old add-on was open to every rank: keep that, the administrator can narrow it later
-        $ranks=array_map(function($r){return (int)$r['id_rank'];},$db->select('SELECT id_rank FROM zRanks') ?: array());
+        // an old add-on was open to every admin rank (members never use the admin panel)
+        $ranks=array_values(array_filter(array_map(function($r){return (int)$r['id_rank'];},$db->select('SELECT id_rank FROM zRanks') ?: array()),function($r){return $r>0 && $r!==3;}));
         if(!$ranks){$ranks=array(1);}
         $name=$old;
         if(preg_match('/\$this->(?:nameStarter|name)\s*=\s*[\'"]([^\'"]+)[\'"]/',$code,$match)){$name=$match[1];}

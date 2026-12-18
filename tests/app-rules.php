@@ -93,6 +93,14 @@ $on = new zApps(new RulesTestDB());
 $on->applySite((object) array('eCommerce' => 'enabled'));
 check(!empty($on->get('ecommerce')['enabled']), 'E-commerce applications are on while e-commerce is on');
 
+// ranks: administrator, editor and ranks a site added (an old add-on for its customers); never members
+$rankApp = json_decode(file_get_contents(dirname(__DIR__) . '/_apps/dashboard/app.json'), true);
+foreach (array(array(array(1, 2, 100), true), array(array(3), false), array(array(0), false), array(array('1'), false)) as $case) {
+    $rankApp['ranks'] = $case[0];
+    try { zAppManifest::validate($rankApp, 'dashboard'); $ok = true; } catch (InvalidArgumentException $e) { $ok = false; }
+    check($ok === $case[1], 'Application ranks ' . json_encode($case[0]) . ($case[1] ? ' are accepted' : ' are refused'));
+}
+
 // every application shipped in this repository must be tracked by git: .gitignore ignores _apps/*/
 // except the listed ones, and an ignored manifest is missing from the release package
 if (is_dir(dirname(__DIR__) . '/.git') && function_exists('exec')) {

@@ -109,7 +109,9 @@ class zAppManifest {
             throw new InvalidArgumentException('Invalid application options.');
         }
         foreach ($app['ranks'] as $rank) {
-            if (!in_array($rank, array(1, 2), true)) {
+            // administrator, editor or a rank the site added itself (e.g. 100 for warehouse customers);
+            // never the member rank (3) or anything that is not a positive whole number
+            if (!is_int($rank) || $rank < 1 || $rank === 3) {
                 throw new InvalidArgumentException('Invalid application rank.');
             }
         }
