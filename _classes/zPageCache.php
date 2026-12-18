@@ -91,8 +91,11 @@ class zPageCache {
         }
         $file = $dir . self::key($z) . ".html";
         $tmp = $file . "." . getmypid() . ".tmp";
-        if (@file_put_contents($tmp, json_encode(array("id" => $page->id)) . "\n" . $html) !== false) {
-            @rename($tmp, $file);
+        $data = json_encode(array("id" => $page->id)) . "\n" . $html;
+        if (@file_put_contents($tmp, $data) !== false && !@rename($tmp, $file)) {
+            // some Windows/IIS hosts refuse rename(): write the file in place instead
+            @unlink($tmp);
+            @file_put_contents($file, $data, LOCK_EX);
         }
     }
 

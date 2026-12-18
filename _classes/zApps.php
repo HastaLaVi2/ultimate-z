@@ -118,8 +118,13 @@ class zApps {
 
         if (is_dir(dirname($cache)) && is_writable(dirname($cache))) {
             $tmp = $cache . '.' . getmypid() . '.tmp';
-            if (@file_put_contents($tmp, "<?php\nreturn " . var_export($registry, true) . ";\n", LOCK_EX) !== false) {
-                @rename($tmp, $cache);
+            $data = "<?php\nreturn " . var_export($registry, true) . ";\n";
+            if (@file_put_contents($tmp, $data, LOCK_EX) !== false) {
+                if (!@rename($tmp, $cache)) {
+                    // some Windows/IIS hosts refuse rename(): write the file in place instead
+                    @unlink($tmp);
+                    @file_put_contents($cache, $data, LOCK_EX);
+                }
                 if (function_exists('opcache_invalidate')) {
                     @opcache_invalidate($cache, true);
                 }

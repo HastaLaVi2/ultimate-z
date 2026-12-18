@@ -536,7 +536,10 @@ class zStyle {
     private function write($file, $content) {
         $tmp = $file . "." . getmypid() . ".tmp";
         if (@file_put_contents($tmp, $content, LOCK_EX) !== false) {
-            @rename($tmp, $file);
+            if (@rename($tmp, $file)) { return true; }
+            // some Windows/IIS hosts refuse rename(): write the file in place instead
+            @unlink($tmp);
         }
+        return @file_put_contents($file, $content, LOCK_EX) !== false;
     }
 }
