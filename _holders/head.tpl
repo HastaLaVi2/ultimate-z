@@ -83,7 +83,7 @@
     <link rel="stylesheet" type="text/css" href="{$zContent->srcFull.scripts}/ultimate-z/z.min.css?v={$zTableFilterVersion}" />
 {/if}
 {* not deferred: zEarly() at the end of <body> runs zDetect/zMob before the first paint (prevents layout shift) *}
-<script src="{$zContent->srcFull.scripts}/ultimate-z/z.min.js?v=2"></script>
+<script src="{$zContent->srcFull.scripts}/ultimate-z/z.min.js?v={filemtime("{$zContent->src["scripts"]}/ultimate-z/z.min.js")}"></script>
 
 <!-- owl.carousel: a theme can bring its own copy of each file in its assets folder -->
 {foreach ["owl.carousel.css", "owl.theme.default.css"] as $owlFile}

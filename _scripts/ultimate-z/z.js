@@ -780,6 +780,11 @@ function zTogglePath(path) {
 
         if (sidebarItem.getAttribute("zToggle-" + zProperty) !== "true") {
         	sidebarItem.addEventListener("click", function(e) {
+                // a link inside the toggle (a submenu item) is followed, not swallowed by the toggle
+                let link = e.target.closest ? e.target.closest("a") : null;
+                if (link && link !== sidebarItem && sidebarItem.contains(link)) {
+                    return;
+                }
                 e.preventDefault();
 
                 let submenu = document.querySelectorAll(".zShow-" + zProperty);
