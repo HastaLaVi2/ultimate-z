@@ -10,6 +10,22 @@ return function ($db) {
         }
         $db->execute("INSERT IGNORE INTO zApps (app_id,enabled) VALUES ('$app',1)");
     }
+    // rename() between folders fails on some hosts (Windows/IIS permissions): copy and delete instead
+    $move=function($from,$to){
+        if(@rename($from,$to)){return true;}
+        if(!@mkdir($to,0755,true)){return false;}
+        $length=strlen(rtrim($from,'/\\'))+1;
+        foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($from,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::SELF_FIRST) as $item){
+            $target=$to.'/'.str_replace('\\','/',substr($item->getPathname(),$length));
+            if($item->isDir()){if(!is_dir($target)&&!@mkdir($target,0755,true)){return false;}}
+            elseif(!@copy($item->getPathname(),$target)){return false;}
+        }
+        foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($from,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST) as $item){
+            $item->isDir()?@rmdir($item->getPathname()):@unlink($item->getPathname());
+        }
+        @rmdir($from);
+        return true;
+    };
     foreach(glob($root . '/_builds/*/_build.php') as $entry) {
         $folder=dirname($entry);$old=basename($folder);
         $id='legacy-' . substr(trim(preg_replace('/[^a-z0-9-]+/','-',strtolower($old)),'-'),0,42) . '-' . substr(hash('sha256',$old),0,8);
@@ -28,7 +44,7 @@ return function ($db) {
             $app['entry']=$app['entry'] ?: $rows[0]['url'];$app['menu']=true;
         }
         $enabled=preg_match('/\$this->active\s*=\s*false\b/',$code)?0:1;
-        if(!rename($folder,$destination)){throw new RuntimeException('Cannot move legacy application: ' . $old);}
+        if(!$move($folder,$destination)){throw new RuntimeException('Cannot move legacy application: ' . $old);}
         if(file_put_contents($destination.'/app.json',json_encode($app,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)."\n")===false){rename($destination,$folder);throw new RuntimeException('Cannot write legacy application manifest.');}
         $safe=$db->trim($id);$db->execute("INSERT IGNORE INTO zApps (app_id,enabled) VALUES ('$safe',$enabled)");
     }
